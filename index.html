@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Yangame 可愛 Q 版小遊戲大廳 — 電腦、手機有網址就能立即開玩，收錄球球大吞噬與多款輕鬆小遊戲！" />
+  <title>Yangame — 可愛 Q 版小遊戲大廳</title>
+  <link rel="icon" href="./assets/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./core/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="container top-bar-inner">
+        <button id="btn-home-logo" type="button" class="brand-btn" aria-label="回到 Yangame 首頁">
+          <img src="./assets/logo.jpg" alt="Yangame 吉祥物" class="brand-avatar" />
+          <div class="brand-text">
+            <h1 class="brand-title">Yangame</h1>
+            <span class="brand-sub">可愛 Q 版小遊戲樂園</span>
+          </div>
+        </button>
+
+        <div class="top-actions">
+          <button id="btn-sound-toggle" type="button" class="btn btn-icon" aria-label="切換音效" title="切換音效">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-toggle-fav-filter" type="button" class="btn btn-cream" aria-pressed="false">
+            <span id="fav-filter-icon">♡</span>
+            <span class="hide-sm">收藏</span>
+            <span id="fav-count" class="count-pill">0</span>
+          </button>
+          <button id="btn-random-game" type="button" class="btn btn-coral">
+            🎲 <span class="hide-xs">隨機玩</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <main id="lobby-view" class="container lobby-main">
+      <!-- Featured Hero Banner -->
+      <section id="featured-banner" class="featured-card" aria-label="本週主打遊戲">
+        <div class="featured-media">
+          <img src="./assets/cover-ball-eat.jpg" alt="Q 球大吞噬封面圖" class="featured-img" />
+        </div>
+        <div class="featured-body">
+          <span class="featured-tag">✨ 主打新登場</span>
+          <h2 class="featured-title">Q 球大吞噬</h2>
+          <p class="featured-desc">
+            化身可愛小球球！吃掉比自己小的球球慢慢長大，小心閃避超巨大的貪吃大球，等你變超大就能反吃回來！
+          </p>
+          <div class="featured-actions">
+            <button id="btn-play-featured" type="button" class="btn btn-coral btn-lg">
+              馬上開玩！
+            </button>
+            <span id="featured-best" class="featured-best"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Category Bar -->
+      <section class="controls-bar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="search-input" type="search" class="search-input" placeholder="搜尋小遊戲（例如：球球、2048、反應…）" />
+        </div>
+        <div class="stats-inline">
+          <span>可遊玩 <strong id="playable-count">4</strong> 款</span>
+          <span>製作中 <strong id="upcoming-count">4</strong> 款</span>
+        </div>
+      </section>
+
+      <nav aria-label="遊戲分類" id="category-tabs" class="category-tabs"></nav>
+
+      <!-- Recent Games -->
+      <section id="recent-section" class="section-block hidden">
+        <div class="section-head">
+          <h2>🕒 最近玩過</h2>
+          <button id="btn-clear-recent" type="button" class="text-btn">清除紀錄</button>
+        </div>
+        <div id="recent-list" class="recent-strip"></div>
+      </section>
+
+      <!-- Game Catalog Grid -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2 id="catalog-heading">全部小遊戲</h2>
+          <span id="result-count" class="muted-text"></span>
+        </div>
+        <div id="game-grid" class="game-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-emoji">🫧</div>
+          <p class="empty-title">找不到這款遊戲耶～</p>
+          <p class="muted-text">換個關鍵字試試，或點下方重設篩選</p>
+          <button id="btn-reset-filters" type="button" class="btn btn-mint">顯示全部遊戲</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- GAME STAGE VIEW -->
+    <section id="stage-view" class="stage-view hidden">
+      <div class="stage-bar">
+        <div class="container stage-bar-inner">
+          <div class="stage-left">
+            <button id="btn-back-lobby" type="button" class="btn btn-cream">← 大廳</button>
+            <h2 id="stage-title" class="stage-title"></h2>
+          </div>
+          <div class="stage-right">
+            <select id="quick-switcher" class="switcher-select" aria-label="快速切換遊戲"></select>
+            <button id="btn-stage-restart" type="button" class="btn btn-sunny">重來</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="game-mount" class="game-mount"></div>
+    </section>
+
+    <footer id="lobby-footer" class="site-footer">
+      <div class="container footer-inner">
+        <span>Yangame · 可愛 Q 版小遊戲樂園</span>
+        <span>電腦滑鼠鍵盤 / 手機觸控皆可遊玩</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./core/lobby.js"></script>
+</body>
+</html>
