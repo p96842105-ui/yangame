@@ -1,8 +1,8 @@
 // ============================================================================
-// Yangame Game Registry — Single Source of Truth
+// Yangame Game Registry — Single Source of Truth (Style 08 Collectible Cards)
 // 新增一款小遊戲只要：
 // 1. 在 games/<game-id>/game.js 匯出 mount(container, ctx) 並回傳 destroy()
-// 2. 在下方 GAMES 陣列加一筆設定即可自動出現在大廳！
+// 2. 在上方 import 並在 GAMES 陣列加一筆卡片設定即可自動出現在大廳！
 // ============================================================================
 
 import * as ballEat from './ball-eat/game.js';
@@ -11,7 +11,8 @@ import * as gameReaction from './game-reaction/game.js';
 import * as gameMemory from './game-memory/game.js';
 
 export const CATEGORIES = [
-  { id: 'all', label: '全部遊戲' },
+  { id: 'all', label: '全部卡牌' },
+  { id: 'physics', label: '物理手感' },
   { id: 'action', label: '動作吞噬' },
   { id: 'puzzle', label: '益智動腦' },
   { id: 'reflex', label: '反應挑戰' },
@@ -23,14 +24,18 @@ export const GAMES = [
     id: 'ball-eat',
     title: 'Q 球大吞噬',
     category: 'action',
-    categoryLabel: '動作吞噬',
+    categoryLabel: '吞噬',
+    stars: '★★★',
     status: 'playable',
     featured: true,
+    edgeToEdge: true,
     coverImg: './assets/cover-ball-eat.jpg',
     bgColor: '#FFE8D6',
+    borderColor: '#FF9A76',
+    footerBg: '#FFE8D6',
+    footerColor: '#C84B24',
     emoji: '🫧',
-    description: '化身可愛小球球！吃掉比自己小的球球變大，小心閃開巨大球，長大後把全場通通吸光！',
-    tags: ['主打', '滑鼠 / 觸控', '成長吞噬'],
+    description: '吃掉小球球慢慢長大，小心閃開超大球，長大後把全場通通吸光！',
     bestFormat: (v) => `最大尺寸 ${v}`,
     module: ballEat
   },
@@ -38,12 +43,15 @@ export const GAMES = [
     id: 'game-2048',
     title: 'Q 萌 2048',
     category: 'puzzle',
-    categoryLabel: '益智動腦',
+    categoryLabel: '益智',
+    stars: '★★☆',
     status: 'playable',
     bgColor: '#E3F4FF',
+    borderColor: '#72C8F0',
+    footerBg: '#E3F4FF',
+    footerColor: '#2579A8',
     emoji: '🧁',
-    description: '滑動合併相同數字方塊，挑戰合成 2048！支援電腦方向鍵與手機直接滑動。',
-    tags: ['益智', '滑動操作'],
+    description: '滑動合併相同數字方塊，挑戰合成 2048！',
     bestFormat: (v) => `最高 ${v} 分`,
     module: game2048
   },
@@ -51,12 +59,15 @@ export const GAMES = [
     id: 'game-reaction',
     title: '閃電反應王',
     category: 'reflex',
-    categoryLabel: '反應挑戰',
+    categoryLabel: '反應',
+    stars: '★★☆',
     status: 'playable',
     bgColor: '#E0F9F1',
+    borderColor: '#6ED4B4',
+    footerBg: '#E0F9F1',
+    footerColor: '#1B8265',
     emoji: '⚡',
-    description: '盯緊螢幕！變綠色的瞬間馬上點下去，測測看你的毫秒反應神經有多快！',
-    tags: ['毫秒計時', '超紓壓'],
+    description: '變薄荷綠的瞬間立刻點下去，測出你的毫秒極限！',
     bestFormat: (v) => `最快 ${v} ms`,
     module: gameReaction
   },
@@ -64,57 +75,87 @@ export const GAMES = [
     id: 'game-memory',
     title: '甜點記憶翻牌',
     category: 'puzzle',
-    categoryLabel: '益智動腦',
+    categoryLabel: '益智',
+    stars: '★★☆',
     status: 'playable',
     bgColor: '#FFF0F5',
+    borderColor: '#FF9EB8',
+    footerBg: '#FFF0F5',
+    footerColor: '#C43B60',
     emoji: '🍓',
-    description: '翻開可愛小圖示找出全部成對的夥伴，挑戰最少步數通關！',
-    tags: ['記憶力', '輕鬆玩'],
+    description: '翻開甜點找出全部成對夥伴，挑戰最少步數！',
     bestFormat: (v) => `最佳 ${v} 步`,
     module: gameMemory
   },
+  // Upcoming Physics Games (ready to pick & build!)
   {
-    id: 'snake',
-    title: '貪吃毛毛蟲',
-    category: 'action',
-    categoryLabel: '動作吞噬',
+    id: 'glider-stars',
+    title: '雲端滑翔吃星星',
+    category: 'physics',
+    categoryLabel: '物理',
+    stars: '★★★',
     status: 'upcoming',
-    bgColor: '#EAFBE7',
-    emoji: '🐛',
-    description: '吃掉小水果越變越長的 Q 版貪食蛇，支援手機虛擬方向鍵。',
-    tags: ['經典', '籌備中']
+    bgColor: '#E6F5FF',
+    borderColor: '#89CFF0',
+    footerBg: '#F0F7FC',
+    footerColor: '#5B7C94',
+    emoji: '🪂',
+    description: '乘著上升氣流滑翔，在雲海裡收集星星糖！'
   },
   {
-    id: 'whack-a-mole',
-    title: '打地鼠大作戰',
-    category: 'reflex',
-    categoryLabel: '反應挑戰',
+    id: 'mini-golf',
+    title: '口袋Ｑ版高爾夫',
+    category: 'physics',
+    categoryLabel: '物理',
+    stars: '★★★',
     status: 'upcoming',
-    bgColor: '#FFF6D6',
-    emoji: '🐹',
-    description: '限時 30 秒狂點探頭的小倉鼠，別打到戴安全帽的炸彈鼠喔！',
-    tags: ['手速', '籌備中']
+    bgColor: '#E9F9E5',
+    borderColor: '#8CD790',
+    footerBg: '#F1F8EF',
+    footerColor: '#4E7D52',
+    emoji: '⛳',
+    description: '拉線蓄力反彈牆壁，一桿進洞超紓壓！'
   },
   {
-    id: 'catch-star',
-    title: '接星星小雲朵',
-    category: 'action',
-    categoryLabel: '動作吞噬',
+    id: 'parabola-toss',
+    title: '拋物線集氣投球',
+    category: 'physics',
+    categoryLabel: '物理',
+    stars: '★★★',
     status: 'upcoming',
-    bgColor: '#E8F3FF',
-    emoji: '☁️',
-    description: '左右滑動小雲朵接住掉下來的星星糖，閃開烏雲閃電！',
-    tags: ['休閒', '籌備中']
+    bgColor: '#FFF3D6',
+    borderColor: '#FFD166',
+    footerBg: '#FBF6E8',
+    footerColor: '#9A6700',
+    emoji: '🏀',
+    description: '按住集氣瞄準拋物線，考慮風向精準投籃進框！'
   },
   {
-    id: 'tictactoe',
-    title: '貓狗井字棋',
-    category: 'puzzle',
-    categoryLabel: '益智動腦',
+    id: 'candy-billiards',
+    title: '糖果撞球碰碰樂',
+    category: 'physics',
+    categoryLabel: '物理',
+    stars: '★★☆',
     status: 'upcoming',
-    bgColor: '#FDEEE7',
-    emoji: '🐱',
-    description: '支援單人對戰 AI 或跟朋友雙人同機對決的可愛井字棋。',
-    tags: ['雙人同機', '籌備中']
+    bgColor: '#F3ECFF',
+    borderColor: '#B8A2F2',
+    footerBg: '#F6F2FD',
+    footerColor: '#6955A3',
+    emoji: '🎱',
+    description: '拖曳瞄準撞擊連鎖進袋，享受清脆碰撞手感！'
+  },
+  {
+    id: 'cute-diving',
+    title: '花式跳水大挑戰',
+    category: 'physics',
+    categoryLabel: '物理',
+    stars: '★★★',
+    status: 'upcoming',
+    bgColor: '#DFF7FA',
+    borderColor: '#6DD3CE',
+    footerBg: '#EEF9FA',
+    footerColor: '#367A77',
+    emoji: '🤿',
+    description: '空中翻滾轉體後完美垂直入水，拼滿分零水花！'
   }
 ];

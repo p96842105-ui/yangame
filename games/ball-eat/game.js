@@ -34,41 +34,31 @@ export function mount(container, ctx) {
   let bestSize = ctx.getBest(22);
 
   container.innerHTML = `
-    <div style="width:100%;max-width:860px;display:flex;flex-direction:column;gap:10px;align-items:center;">
-      <div style="width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
-        <div class="score-box" style="padding:7px 6px;">
-          <div class="muted-text">目前尺寸</div>
-          <div id="be-size" class="score-val" style="font-size:17px;">22</div>
-        </div>
-        <div class="score-box" style="padding:7px 6px;">
-          <div class="muted-text">已吸收</div>
-          <div id="be-eaten" class="score-val" style="font-size:17px;">0</div>
-        </div>
-        <div class="score-box" style="padding:7px 6px;">
-          <div class="muted-text">全場排名</div>
-          <div id="be-rank" class="score-val" style="font-size:17px;">#--</div>
-        </div>
-        <div class="score-box" style="padding:7px 6px;">
-          <div class="muted-text">最大紀錄</div>
-          <div id="be-best" class="score-val" style="font-size:17px;">${bestSize}</div>
-        </div>
+    <div id="be-stage-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#FFFDF7;touch-action:none;user-select:none;">
+      <canvas id="be-canvas" style="width:100%;height:100%;display:block;"></canvas>
+
+      <!-- Ultra-compact Floating Pill HUD (fits neatly between ☰ and ↻) -->
+      <div style="position:fixed;top:max(12px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.88);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+        <span>🫧 <span id="be-size">22</span></span>
+        <span style="opacity:0.35">·</span>
+        <span>吞 <span id="be-eaten">0</span></span>
+        <span style="opacity:0.35">·</span>
+        <span id="be-rank">#--</span>
+        <span style="opacity:0.35">·</span>
+        <span style="color:var(--coral-shadow)">🏆 <span id="be-best">${bestSize}</span></span>
       </div>
 
-      <div id="be-stage-wrap" style="position:relative;width:100%;height:min(68dvh,540px);min-height:360px;border-radius:22px;overflow:hidden;border:3px solid var(--border);background:#FFFDF7;box-shadow:var(--shadow-card);touch-action:none;user-select:none;">
-        <canvas id="be-canvas" style="width:100%;height:100%;display:block;"></canvas>
-
-        <!-- Start / Game Over Overlay -->
-        <div id="be-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.82);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;">
-          <div id="be-ov-emoji" style="font-size:48px;line-height:1;">🫧</div>
-          <h3 id="be-ov-title" style="margin:0;font-family:var(--font-display);font-size:24px;color:var(--ink);">Q 球大吞噬</h3>
-          <p id="be-ov-desc" style="margin:0;max-width:340px;font-size:13px;color:var(--ink-muted);">
-            撞到比你小的球就會吸收長大！一開始要閃開橘紅色的超大球，長大後再反吃它們！
-          </p>
-          <p style="margin:0;font-size:12px;color:var(--ink-muted);">
-            💻 滑鼠移動 / 方向鍵　｜　📱 手指在畫面拖曳移動
-          </p>
-          <button id="be-start-btn" type="button" class="btn btn-coral btn-lg">開始吞噬！</button>
-        </div>
+      <!-- Start / Game Over Overlay -->
+      <div id="be-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.84);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;">
+        <div id="be-ov-emoji" style="font-size:50px;line-height:1;">🫧</div>
+        <h3 id="be-ov-title" style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">Q 球大吞噬</h3>
+        <p id="be-ov-desc" style="margin:0;max-width:320px;font-size:13px;color:var(--ink-muted);">
+          撞到比你小的球就會吸收長大！一開始要閃開橘紅色的超大球，長大後再反吃它們！
+        </p>
+        <p style="margin:0;font-size:12px;color:var(--ink-muted);">
+          💻 滑鼠 / 方向鍵　｜　📱 手指拖曳移動
+        </p>
+        <button id="be-start-btn" type="button" class="btn btn-coral btn-lg">開始吞噬！</button>
       </div>
     </div>
   `;
