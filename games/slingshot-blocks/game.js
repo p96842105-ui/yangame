@@ -110,6 +110,19 @@ export function mount(container, ctx) {
   resize();
 
   const GRAV = 820;
+  const MAX_PULL = 115;
+  // 彈弓力道依螢幕寬度自動調整：保證本關最遠的目標一定打得到
+  function launchK() {
+    const s = slingPos();
+    let need = 0;
+    for (const t of targets) {
+      const dx = Math.max(1, t.x - s.x);
+      const h = s.y - t.y; // 目標比彈弓高為正
+      need = Math.max(need, Math.sqrt(GRAV * (h + Math.hypot(h, dx))));
+    }
+    if (!targets.length) need = Math.sqrt(GRAV * (W * 0.7));
+    return Math.max(7.2, (need * 1.3) / MAX_PULL);
+  }
   let lvlIdx = 0, shotsLeft = 4, score = 0;
   let blocks = [], targets = [], particles = [];
   let bird = null, drag = { active: false };
@@ -222,7 +235,9 @@ export function mount(container, ctx) {
         const cx = Math.max(b.x, Math.min(bird.x, b.x + b.w));
         const cy = Math.max(b.y, Math.min(bird.y, b.y + b.h));
         const dx = bird.x - cx, dy = bird.y - cy;
-        if (dx * dx + dy * dy < bird.r * bird.r) {
+        if (dx * dx + dy * dy < bird.r * bird.r && !(b.lastBird === bird && bird.flightTime - b.lastHit < 0.12)) {
+          b.lastBird = bird;
+          b.lastHit = bird.flightTime;
           b.vx += bird.vx * 0.45;
           b.vy += bird.vy * 0.35 - 60;
           b.hp -= 1;
@@ -331,10 +346,11 @@ export function mount(container, ctx) {
       g.lineTo(s.x + 12, s.y - 4);
       g.stroke();
 
-      const vx = (s.x - bird.x) * 7.2;
-      const vy = (s.y - bird.y) * 7.2;
-      for (let i = 1; i <= 10; i++) {
-        const t = i * 0.065;
+      const k = launchK();
+      const vx = (s.x - bird.x) * k;
+      const vy = (s.y - bird.y) * k;
+      for (let i = 1; i <= 13; i++) {
+        const t = i * 0.07;
         const px = bird.x + vx * t;
         const py = bird.y + vy * t + 0.5 * GRAV * t * t;
         g.beginPath();
@@ -418,7 +434,9 @@ export function mount(container, ctx) {
   function loop(now) {
     const dt = Math.min(0.04, (now - lastTime) / 1000);
     lastTime = now;
-    update(dt);
+    // 細分物理步驟，避免高速飛行時穿過細積木
+    const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
+    for (let i = 0; i < steps; i++) update(dt / steps);
     render(now);
     rafId = requestAnimationFrame(loop);
   }
@@ -439,7 +457,7 @@ export function mount(container, ctx) {
     let dx = (e.clientX - rect.left) - s.x;
     let dy = (e.clientY - rect.top) - s.y;
     const d = Math.hypot(dx, dy);
-    if (d > 115) { dx = (dx / d) * 115; dy = (dy / d) * 115; }
+    if (d > MAX_PULL) { dx = (dx / d) * MAX_PULL; dy = (dy / d) * MAX_PULL; }
     bird.x = s.x + dx;
     bird.y = s.y + dy;
   }
@@ -450,8 +468,9 @@ export function mount(container, ctx) {
     const dx = s.x - bird.x;
     const dy = s.y - bird.y;
     if (Math.hypot(dx, dy) > 16) {
-      bird.vx = dx * 7.2;
-      bird.vy = dy * 7.2;
+      const k = launchK();
+      bird.vx = dx * k;
+      bird.vy = dy * k;
       bird.flying = true;
       shotsLeft -= 1;
       shotsEl.textContent = shotsLeft;

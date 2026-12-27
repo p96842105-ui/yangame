@@ -37,11 +37,12 @@ export function mount(container, ctx) {
   const bestEl = container.querySelector('#pt-best');
   const tipEl = container.querySelector('#pt-tip');
 
-  let W = 800, H = 560, dpr = 1;
+  let W = 800, H = 560, dpr = 1, S = 1;
   function resize() {
     const r = wrap.getBoundingClientRect();
     W = Math.max(300, r.width);
     H = Math.max(300, r.height);
+    S = clamp(Math.min(W, H) / 560, 0.75, 2.2); // 大螢幕時球、框、重力一起放大
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
@@ -49,22 +50,47 @@ export function mount(container, ctx) {
   }
   resize();
 
-  const GRAVITY = 960;
+  const BASE_GRAVITY = 960;
+  const MAX_WIND = 90;
+  const grav = () => BASE_GRAVITY * S;
   let score = 0, streak = 0, wind = 0;
   let ball = null, hoop = null, drag = { active: false, sx: 0, sy: 0, cx: 0, cy: 0 };
   let particles = [], floatText = null, rafId = null, lastTime = 0;
 
+  // 力道依螢幕大小自動調整：確保「最遠、最高」的籃框在逆風下也投得到
+  function maxPull() {
+    return clamp(Math.min(W, H) * 0.3, 130, 280); // 拖曳多長算滿力（px）
+  }
+  function maxSpeed() {
+    const startX = Math.max(70, W * 0.2);
+    const startY = H - 105 * S;
+    const dx = (W - 82 * S) - startX;               // 最遠籃框水平距離
+    const h = startY - Math.max(150, H * 0.28);     // 最高籃框高度差
+    const vMin = Math.sqrt(grav() * (h + Math.hypot(h, dx))); // 剛好投到所需最小速度
+    return vMin * 1.35;                             // 留餘裕給逆風與好瞄
+  }
+  function launchVelocity(dx, dy) {
+    const len = Math.hypot(dx, dy);
+    const mp = maxPull();
+    const power = Math.min(len, mp) / mp;
+    const sp = power * maxSpeed();
+    return { vx: (dx / len) * sp, vy: (dy / len) * sp, power };
+  }
+
   function setupRound(moveHoop = true) {
     const startX = Math.max(70, W * 0.2);
-    const startY = H - 105;
-    ball = { x: startX, y: startY, vx: 0, vy: 0, r: 20, flying: false, scored: false, hitRim: false, rot: 0 };
+    const startY = H - 105 * S;
+    ball = { x: startX, y: startY, vx: 0, vy: 0, r: 20 * S, flying: false, scored: false, hitRim: false, rot: 0 };
     if (moveHoop || !hoop) {
       hoop = {
-        x: rand(W * 0.56, W - 82),
+        x: rand(W * 0.56, W - 82 * S),
         y: rand(Math.max(150, H * 0.28), H * 0.58),
-        rimW: 72
+        rimW: 72 * S
       };
-      wind = score >= 3 ? Math.round(rand(-90, 90)) : 0;
+      wind = score >= 3 ? Math.round(rand(-MAX_WIND, MAX_WIND)) : 0;
+    } else {
+      hoop.rimW = 72 * S;
+      hoop.x = Math.min(hoop.x, W - 82 * S);
     }
     const wDir = wind > 8 ? `→ ${Math.abs(wind)}` : wind < -8 ? `← ${Math.abs(wind)}` : '無風';
     windEl.textContent = `風 ${wDir}`;
@@ -102,8 +128,8 @@ export function mount(container, ctx) {
   function update(dt) {
     if (ball.flying) {
       const prevY = ball.y;
-      ball.vx += wind * dt;
-      ball.vy += GRAVITY * dt;
+      ball.vx += wind * S * dt;
+      ball.vy += grav() * dt;
       ball.x += ball.vx * dt;
       ball.y += ball.vy * dt;
       ball.rot += ball.vx * 0.01 * dt;
@@ -111,12 +137,12 @@ export function mount(container, ctx) {
       // Rim left & right pegs + backboard
       const leftRimX = hoop.x - hoop.rimW / 2;
       const rightRimX = hoop.x + hoop.rimW / 2;
-      bouncePoint(leftRimX, hoop.y, 5);
-      bouncePoint(rightRimX, hoop.y, 5);
+      bouncePoint(leftRimX, hoop.y, 5 * S);
+      bouncePoint(rightRimX, hoop.y, 5 * S);
 
       // Backboard on right side
-      const boardX = rightRimX + 10;
-      if (ball.x + ball.r > boardX && ball.x - ball.r < boardX + 14 && ball.y > hoop.y - 68 && ball.y < hoop.y + 18) {
+      const boardX = rightRimX + 10 * S;
+      if (ball.x + ball.r > boardX && ball.x - ball.r < boardX + 14 * S && ball.y > hoop.y - 68 * S && ball.y < hoop.y + 18 * S) {
         ball.x = boardX - ball.r;
         ball.vx = -Math.abs(ball.vx) * 0.72;
         ball.hitRim = true;
@@ -124,7 +150,7 @@ export function mount(container, ctx) {
       }
 
       // Score check: passing downward through hoop opening
-      if (!ball.scored && prevY <= hoop.y && ball.y > hoop.y && ball.x > leftRimX + 6 && ball.x < rightRimX - 6) {
+      if (!ball.scored && prevY <= hoop.y && ball.y > hoop.y && ball.x > leftRimX + 6 * S && ball.x < rightRimX - 6 * S) {
         ball.scored = true;
         streak += 1;
         const pts = ball.hitRim ? 1 : 2; // Swish bonus!
@@ -185,36 +211,36 @@ export function mount(container, ctx) {
     // Hoop pole & backboard
     const leftRimX = hoop.x - hoop.rimW / 2;
     const rightRimX = hoop.x + hoop.rimW / 2;
-    const boardX = rightRimX + 10;
+    const boardX = rightRimX + 10 * S;
 
     g.fillStyle = '#CBD5E1';
-    g.fillRect(boardX + 4, hoop.y, 10, H - hoop.y - 56);
+    g.fillRect(boardX + 4 * S, hoop.y, 10 * S, H - hoop.y - 56);
 
     // Backboard
     g.fillStyle = '#FFFFFF';
     g.strokeStyle = '#FF9EB8';
-    g.lineWidth = 4;
+    g.lineWidth = 4 * S;
     g.beginPath();
-    g.roundRect(boardX, hoop.y - 68, 14, 86, 6);
+    g.roundRect(boardX, hoop.y - 68 * S, 14 * S, 86 * S, 6 * S);
     g.fill();
     g.stroke();
 
     // Net
     g.strokeStyle = 'rgba(255,255,255,0.85)';
-    g.lineWidth = 2.5;
+    g.lineWidth = 2.5 * S;
     for (let i = 0; i <= 4; i++) {
       const t = i / 4;
       const topX = leftRimX + t * hoop.rimW;
-      const botX = leftRimX + 10 + t * (hoop.rimW - 20);
+      const botX = leftRimX + 10 * S + t * (hoop.rimW - 20 * S);
       g.beginPath();
       g.moveTo(topX, hoop.y);
-      g.lineTo(botX, hoop.y + 42);
+      g.lineTo(botX, hoop.y + 42 * S);
       g.stroke();
     }
 
     // Rim
     g.strokeStyle = '#FF7A59';
-    g.lineWidth = 6;
+    g.lineWidth = 6 * S;
     g.lineCap = 'round';
     g.beginPath();
     g.moveTo(leftRimX, hoop.y);
@@ -227,18 +253,22 @@ export function mount(container, ctx) {
       const dy = drag.sy - drag.cy;
       const len = Math.hypot(dx, dy);
       if (len > 10) {
-        const pull = Math.min(len, 165);
-        const vx = (dx / len) * pull * 6.2;
-        const vy = (dy / len) * pull * 6.2;
-        for (let step = 1; step <= 11; step++) {
-          const t = step * 0.065;
-          const px = ball.x + vx * t + 0.5 * wind * t * t;
-          const py = ball.y + vy * t + 0.5 * GRAVITY * t * t;
+        const { vx, vy, power } = launchVelocity(dx, dy);
+        for (let step = 1; step <= 14; step++) {
+          const t = step * 0.07;
+          const px = ball.x + vx * t + 0.5 * wind * S * t * t;
+          const py = ball.y + vy * t + 0.5 * grav() * t * t;
           g.beginPath();
-          g.arc(px, py, Math.max(2.5, 6.5 - step * 0.4), 0, Math.PI * 2);
-          g.fillStyle = `rgba(255, 122, 89, ${0.95 - step * 0.07})`;
+          g.arc(px, py, Math.max(2.5, 6.5 - step * 0.3), 0, Math.PI * 2);
+          g.fillStyle = `rgba(255, 122, 89, ${Math.max(0.15, 0.95 - step * 0.06)})`;
           g.fill();
         }
+        // 力道條
+        const bw = 70, bh = 10, bx = ball.x - bw / 2, by = ball.y + ball.r + 12;
+        g.fillStyle = 'rgba(255,255,255,0.9)';
+        g.beginPath(); g.roundRect(bx - 2, by - 2, bw + 4, bh + 4, 7); g.fill();
+        g.fillStyle = power >= 0.999 ? '#FF4D4D' : power > 0.6 ? '#FF9F5A' : '#38C6A0';
+        g.beginPath(); g.roundRect(bx, by, Math.max(4, bw * power), bh, 5); g.fill();
       }
     }
 
@@ -246,8 +276,10 @@ export function mount(container, ctx) {
     g.save();
     g.translate(ball.x, ball.y);
     g.rotate(ball.rot);
+    g.scale(S, S);
+    const br = ball.r / S;
     g.beginPath();
-    g.arc(0, 0, ball.r, 0, Math.PI * 2);
+    g.arc(0, 0, br, 0, Math.PI * 2);
     g.fillStyle = '#FF9F5A';
     g.fill();
     g.lineWidth = 2.8;
@@ -258,10 +290,10 @@ export function mount(container, ctx) {
     g.strokeStyle = 'rgba(170, 74, 20, 0.35)';
     g.lineWidth = 2;
     g.beginPath();
-    g.moveTo(-ball.r, 0);
-    g.lineTo(ball.r, 0);
-    g.moveTo(0, -ball.r);
-    g.lineTo(0, ball.r);
+    g.moveTo(-br, 0);
+    g.lineTo(br, 0);
+    g.moveTo(0, -br);
+    g.lineTo(0, br);
     g.stroke();
 
     // Cute face
@@ -300,7 +332,8 @@ export function mount(container, ctx) {
   function loop(now) {
     const dt = Math.min(0.04, (now - lastTime) / 1000);
     lastTime = now;
-    update(dt);
+    const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
+    for (let i = 0; i < steps; i++) update(dt / steps);
     render();
     rafId = requestAnimationFrame(loop);
   }
@@ -327,9 +360,9 @@ export function mount(container, ctx) {
     const dy = drag.sy - drag.cy;
     const len = Math.hypot(dx, dy);
     if (len > 12) {
-      const pull = Math.min(len, 165);
-      ball.vx = (dx / len) * pull * 6.2;
-      ball.vy = (dy / len) * pull * 6.2;
+      const v = launchVelocity(dx, dy);
+      ball.vx = v.vx;
+      ball.vy = v.vy;
       ball.flying = true;
       ctx.sound.pop();
     }
