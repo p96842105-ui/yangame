@@ -277,7 +277,9 @@ function launchGame(gameId) {
     };
     const cleanup = game.module.mount(mountEl, ctx);
     state.destroyActiveGame = typeof cleanup === 'function' ? cleanup : null;
-    history.replaceState(null, '', `#${game.id}`);
+    if (window.location.hash !== `#${game.id}`) {
+      history.pushState({ gameId: game.id }, '', `#${game.id}`);
+    }
   } catch (err) {
     console.error('Failed to mount game module:', err);
     mountEl.innerHTML = '<p class="muted-text">遊戲載入失敗，請重新整理試試。</p>';
@@ -330,6 +332,10 @@ document.getElementById('btn-home-logo').addEventListener('click', () => {
 });
 
 // Fullscreen stage floating buttons & drawer
+document.getElementById('btn-direct-lobby').addEventListener('click', () => {
+  sound.click();
+  exitToLobby();
+});
 document.getElementById('btn-open-drawer').addEventListener('click', openDrawer);
 document.getElementById('btn-close-drawer').addEventListener('click', () => {
   sound.click();
@@ -358,6 +364,16 @@ document.getElementById('btn-drawer-lobby').addEventListener('click', () => {
 document.getElementById('btn-stage-restart').addEventListener('click', () => {
   sound.click();
   if (state.activeGameId) launchGame(state.activeGameId);
+});
+
+// Browser Back / Mobile Edge Swipe returns straight to Lobby!
+window.addEventListener('popstate', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (!hash) {
+    if (state.activeGameId) exitToLobby();
+  } else if (GAMES.some((g) => g.id === hash && g.status === 'playable')) {
+    if (state.activeGameId !== hash) launchGame(hash);
+  }
 });
 
 // Boot

@@ -56,7 +56,7 @@ export function mount(container, ctx) {
           撞到比你小的球就會吸收長大！一開始要閃開橘紅色的超大球，長大後再反吃它們！
         </p>
         <p style="margin:0;font-size:12px;color:var(--ink-muted);">
-          💻 滑鼠 / 方向鍵　｜　📱 手指拖曳移動
+          🖱️ 滑鼠移動 / 觸控拖曳即可暢玩
         </p>
         <button id="be-start-btn" type="button" class="btn btn-coral btn-lg">開始吞噬！</button>
       </div>

@@ -13,7 +13,7 @@ export function mount(container, ctx) {
         <div class="score-box"><div class="muted-text">最高紀錄</div><div id="g2048-best" class="score-val">${best}</div></div>
       </div>
       <div id="g2048-board" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;border-radius:20px;background:#F5E5CF;border:2.5px solid var(--border);aspect-ratio:1/1;touch-action:none;user-select:none;"></div>
-      <div id="g2048-status" class="muted-text" style="text-align:center;">電腦方向鍵 / WASD，手機直接在棋盤滑動！</div>
+      <div id="g2048-status" class="muted-text" style="text-align:center;">🖱️ 滑鼠拖曳滑動，或點下方方向鍵！</div>
       <div id="g2048-pad" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:190px;margin:0 auto;">
         <div></div><button type="button" class="btn btn-cream" data-dir="up">↑</button><div></div>
         <button type="button" class="btn btn-cream" data-dir="left">←</button>
@@ -152,16 +152,20 @@ export function mount(container, ctx) {
 
   let sx = 0;
   let sy = 0;
-  boardEl.addEventListener('touchstart', (e) => {
-    sx = e.touches[0].clientX;
-    sy = e.touches[0].clientY;
-  }, { passive: true });
-  boardEl.addEventListener('touchend', (e) => {
-    const dx = e.changedTouches[0].clientX - sx;
-    const dy = e.changedTouches[0].clientY - sy;
+  let dragging = false;
+  boardEl.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    sx = e.clientX;
+    sy = e.clientY;
+  });
+  boardEl.addEventListener('pointerup', (e) => {
+    if (!dragging) return;
+    dragging = false;
+    const dx = e.clientX - sx;
+    const dy = e.clientY - sy;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
     move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
-  }, { passive: true });
+  });
 
   container.querySelectorAll('[data-dir]').forEach((b) => {
     b.addEventListener('click', () => move(b.dataset.dir));

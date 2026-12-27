@@ -83,14 +83,19 @@
 
     <!-- FULLSCREEN IMMERSIVE GAME STAGE -->
     <section id="stage-view" class="stage-fullscreen hidden">
-      <!-- Minimal Floating Corner Controls (zero vertical height wasted!) -->
+      <!-- Minimal Floating Corner Controls: One-Tap ← 大廳 on left, Menu + Restart on right -->
       <div class="floating-controls" aria-label="遊戲選單控制">
-        <button id="btn-open-drawer" type="button" class="float-circle-btn" aria-label="開啟遊戲選單" title="選單 / 切換遊戲">
-          ☰
+        <button id="btn-direct-lobby" type="button" class="float-lobby-btn" aria-label="返回大廳" title="返回大廳">
+          ← 大廳
         </button>
-        <button id="btn-stage-restart" type="button" class="float-circle-btn" aria-label="重新開始" title="重新開始">
-          ↻
-        </button>
+        <div class="float-right-group">
+          <button id="btn-open-drawer" type="button" class="float-circle-btn" aria-label="切換遊戲或靜音" title="切換遊戲 / 音效">
+            🎮
+          </button>
+          <button id="btn-stage-restart" type="button" class="float-circle-btn" aria-label="重新開始" title="重新開始">
+            ↻
+          </button>
+        </div>
       </div>
 
       <!-- Active Game Mount -->

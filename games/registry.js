@@ -1,14 +1,20 @@
 // ============================================================================
-// Yangame Game Registry — Single Source of Truth (Style 08 Collectible Cards)
-// 12 款全數可遊玩！新增遊戲只要加 1 個資料夾並在這裡登記即可。
+// Yangame Game Registry — 17 Playable Mouse & Touchscreen Games!
+// 包含 6 款 1–4 人輪流派對遊戲 ＋ 11 款單人物理／益智／吞噬小遊戲
 // ============================================================================
+
+import * as curlingParty from './curling-party/game.js';
+import * as balloonPump from './balloon-pump/game.js';
+import * as frogJump from './frog-jump/game.js';
+import * as pancakeStack from './pancake-stack/game.js';
+import * as dartWheel from './dart-wheel/game.js';
+import * as cuteDiving from './cute-diving/game.js';
 
 import * as ballEat from './ball-eat/game.js';
 import * as gliderStars from './glider-stars/game.js';
 import * as miniGolf from './mini-golf/game.js';
 import * as parabolaToss from './parabola-toss/game.js';
 import * as candyBilliards from './candy-billiards/game.js';
-import * as cuteDiving from './cute-diving/game.js';
 import * as fruitMerge from './fruit-merge/game.js';
 import * as slingshotBlocks from './slingshot-blocks/game.js';
 import * as rainbowSled from './rainbow-sled/game.js';
@@ -18,6 +24,7 @@ import * as gameMemory from './game-memory/game.js';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },
+  { id: 'party', label: '🎉 1–4人派對' },
   { id: 'physics', label: '物理手感' },
   { id: 'action', label: '動作吞噬' },
   { id: 'puzzle', label: '益智動腦' },
@@ -25,6 +32,119 @@ export const CATEGORIES = [
 ];
 
 export const GAMES = [
+  // === 1–4 Player Turn-Based Party Games ===
+  {
+    id: 'curling-party',
+    title: '桌上 Q 版冰壺',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    featured: true,
+    edgeToEdge: true,
+    coverImg: './assets/cover-curling-party.jpg',
+    bgColor: '#E6F6FF',
+    borderColor: '#72C8F0',
+    footerBg: '#E6F6FF',
+    footerColor: '#2579A8',
+    emoji: '🥌',
+    description: '1～4 人輪流滑冰壺搶紅心，還可以直接把對手撞出圈外！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: curlingParty
+  },
+  {
+    id: 'balloon-pump',
+    title: '膽小鬼氣球充氣',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    featured: true,
+    edgeToEdge: true,
+    coverImg: './assets/cover-balloon-pump.jpg',
+    bgColor: '#FFF0F5',
+    borderColor: '#FF9EB8',
+    footerBg: '#FFF0F5',
+    footerColor: '#C43B60',
+    emoji: '🎈',
+    description: '按住充氣越脹越高分，放手收分、充爆直接 0 分的心理戰！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: balloonPump
+  },
+  {
+    id: 'frog-jump',
+    title: '荷葉跳跳樂',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-frog-jump.jpg',
+    bgColor: '#E0F9F1',
+    borderColor: '#6ED4B4',
+    footerBg: '#E0F9F1',
+    footerColor: '#1B8265',
+    emoji: '🐸',
+    description: '按住蓄力、放開起跳！跳中荷葉正中央連擊加倍！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: frogJump
+  },
+  {
+    id: 'pancake-stack',
+    title: '搖搖鬆餅疊疊樂',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-pancake-stack.svg',
+    bgColor: '#FFF4DC',
+    borderColor: '#FFD166',
+    footerBg: '#FFF4DC',
+    footerColor: '#9A6700',
+    emoji: '🥞',
+    description: '抓準時機點一下放下鬆餅，大家輪流接力疊高塔！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: pancakeStack
+  },
+  {
+    id: 'dart-wheel',
+    title: '轉盤神射手',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-dart-wheel.svg',
+    bgColor: '#E3F4FF',
+    borderColor: '#FF9A76',
+    footerBg: '#FFE8D6',
+    footerColor: '#C84B24',
+    emoji: '🎯',
+    description: '準心經過紅心時點一下發射，每人 3 鏢拼神射手！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: dartWheel
+  },
+  {
+    id: 'cute-diving',
+    title: '花式跳水大挑戰',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-cute-diving.jpg',
+    bgColor: '#DFF7FA',
+    borderColor: '#5AD2E6',
+    footerBg: '#DFF7FA',
+    footerColor: '#1D7C8C',
+    emoji: '🤿',
+    description: '1～4 人輪流跳台！空中按住翻滾、放開筆直壓水花！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: cuteDiving
+  },
+
+  // === Action & Physics Solo Games (100% Mouse/Touch!) ===
   {
     id: 'ball-eat',
     title: 'Q 球大吞噬',
@@ -51,7 +171,6 @@ export const GAMES = [
     categoryLabel: '物理',
     stars: '★★★',
     status: 'playable',
-    featured: true,
     edgeToEdge: true,
     coverImg: './assets/cover-glider-stars.jpg',
     bgColor: '#E6F5FF',
@@ -116,24 +235,6 @@ export const GAMES = [
     description: '拉線撞擊糖果球連鎖進袋，挑戰最少出桿清台！',
     bestFormat: (v) => `最佳 ${v} 桿`,
     module: candyBilliards
-  },
-  {
-    id: 'cute-diving',
-    title: '花式跳水大挑戰',
-    category: 'physics',
-    categoryLabel: '物理',
-    stars: '★★★',
-    status: 'playable',
-    edgeToEdge: true,
-    coverImg: './assets/cover-cute-diving.jpg',
-    bgColor: '#DFF7FA',
-    borderColor: '#5AD2E6',
-    footerBg: '#DFF7FA',
-    footerColor: '#1D7C8C',
-    emoji: '🤿',
-    description: '空中按住抱膝翻滾、放開筆直入水，拼完美壓水花！',
-    bestFormat: (v) => `最高 ${v} 分`,
-    module: cuteDiving
   },
   {
     id: 'fruit-merge',
@@ -201,7 +302,7 @@ export const GAMES = [
     footerBg: '#E3F4FF',
     footerColor: '#2579A8',
     emoji: '🧁',
-    description: '滑動合併相同數字方塊，挑戰合成 2048！',
+    description: '滑鼠或觸控拖曳合併數字方塊，挑戰合成 2048！',
     bestFormat: (v) => `最高 ${v} 分`,
     module: game2048
   },

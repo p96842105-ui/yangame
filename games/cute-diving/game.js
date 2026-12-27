@@ -1,27 +1,22 @@
 // ============================================================================
-// 花式跳水大挑戰 (Cute Diving) — Angular Momentum Tuck-Spin & Vertical Entry!
-// Tap to jump -> Hold to tuck & spin fast -> Release to straighten for 10/10!
+// 花式跳水大挑戰 (Cute Diving) — Upgraded to 1–4 Player Turn-Based Competition!
+// Pure mouse/touch: Click to jump -> Hold to tuck & spin -> Release to dive!
 // ============================================================================
+import { createPartyController } from '../../core/party.js';
 
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
 export function mount(container, ctx) {
-  let best = ctx.getBest(0);
-
   container.innerHTML = `
     <div id="cd-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#D6F4FF;touch-action:none;user-select:none;">
       <canvas id="cd-canvas" style="width:100%;height:100%;display:block;"></canvas>
 
-      <div style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
-        <span>🤿 <span id="cd-score">0</span>分</span>
-        <span style="opacity:0.35">·</span>
-        <span>翻滾 <span id="cd-flips">0</span>圈</span>
-        <span style="opacity:0.35">·</span>
-        <span style="color:var(--coral-shadow)">🏆 <span id="cd-best">${best}</span></span>
+      <div id="cd-hud" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+        🤿 花式跳水大挑戰
       </div>
 
       <div id="cd-tip" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;">
-        點擊跳水！空中「按住」抱膝翻滾，「放開」筆直入水！
+        點一下起跳！空中「按住」抱膝翻滾，「放開」筆直入水！
       </div>
     </div>
   `;
@@ -29,9 +24,7 @@ export function mount(container, ctx) {
   const wrap = container.querySelector('#cd-wrap');
   const canvas = container.querySelector('#cd-canvas');
   const g = canvas.getContext('2d');
-  const scoreEl = container.querySelector('#cd-score');
-  const flipsEl = container.querySelector('#cd-flips');
-  const bestEl = container.querySelector('#cd-best');
+  const hudEl = container.querySelector('#cd-hud');
   const tipEl = container.querySelector('#cd-tip');
 
   let W = 600, H = 700, dpr = 1;
@@ -46,33 +39,48 @@ export function mount(container, ctx) {
   }
   resize();
 
-  let phase = 'ready'; // ready | air | splash
+  let phase = 'idle'; // idle | ready | air | splash
   let holding = false;
   let diver = null;
   let droplets = [];
   let resultBanner = null;
-  let rafId = null, lastTime = 0, resetTimer = null;
+  let rafId = null, lastTime = 0, nextTimer = null;
 
   function waterY() { return H * 0.78; }
   function boardX() { return Math.max(70, W * 0.22); }
   function boardY() { return Math.max(125, H * 0.24); }
 
-  function resetRound() {
+  function resetDiver(player) {
     phase = 'ready';
     holding = false;
+    resultBanner = null;
     diver = {
       x: boardX() + 26,
       y: boardY() - 24,
       vx: 0,
       vy: 0,
-      angle: 0, // 0 = upright, PI = headfirst dive!
+      angle: 0,
       angVel: 0,
       totalSpin: 0,
-      tucked: false
+      tucked: false,
+      color: player ? player.color : '#7DC4F0',
+      stroke: player ? player.stroke : '#4B8BB5'
     };
-    flipsEl.textContent = '0';
-    tipEl.textContent = '點擊畫面起跳！空中按住翻滾，放開對準頭朝下入水！';
+    hudEl.textContent = party.getHUDText();
+    tipEl.textContent = `${player.emoji} ${player.name}：點一下起跳！空中按住翻滾，入水前放開！`;
   }
+
+  const party = createPartyController(wrap, ctx, {
+    title: '花式跳水大挑戰',
+    emoji: '🤿',
+    description: '1～4 人輪流上跳台！空中按住加速翻滾、入水前放開筆直壓水花，拼最高跳水總分！',
+    defaultPlayers: 4,
+    defaultRounds: 3,
+    roundOptions: [2, 3, 5],
+    onStartTurn(player) {
+      resetDiver(player);
+    }
+  });
 
   function jump() {
     phase = 'air';
@@ -81,7 +89,7 @@ export function mount(container, ctx) {
     diver.vy = -310;
     diver.angVel = 1.6;
     ctx.sound.pop();
-    tipEl.textContent = '空中按住螢幕加速翻滾，入水前放開身體筆直插水！';
+    tipEl.textContent = '空中按住螢幕加速翻滾，落水前放開身體筆直入水！';
   }
 
   function makeSplash(x, y, size) {
@@ -89,18 +97,12 @@ export function mount(container, ctx) {
     for (let i = 0; i < count; i++) {
       const a = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7;
       const sp = (90 + Math.random() * 210) * (0.6 + size * 0.9);
-      droplets.push({
-        x, y,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp,
-        r: 3.5 + Math.random() * 5,
-        life: 0.75
-      });
+      droplets.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3.5 + Math.random() * 5, life: 0.75 });
     }
   }
 
   function update(dt) {
-    if (phase === 'air') {
+    if (phase === 'air' && diver) {
       diver.tucked = holding;
       diver.vy += 470 * dt;
       diver.x += diver.vx * dt;
@@ -111,16 +113,12 @@ export function mount(container, ctx) {
       diver.angle += diver.angVel * dt;
       diver.totalSpin += diver.angVel * dt;
 
-      const flips = Math.floor(diver.totalSpin / (Math.PI * 2));
-      flipsEl.textContent = flips;
-
       if (diver.y >= waterY()) {
         phase = 'splash';
-        // Evaluate entry angle! Best is headfirst (PI) or feetfirst (0), worst is belly flop (PI/2 or 3PI/2)
         const norm = ((diver.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
         const distHead = Math.abs(norm - Math.PI);
         const distFeet = Math.min(norm, Math.PI * 2 - norm);
-        const err = Math.min(distHead, distFeet); // 0 = vertical, PI/2 = flat belly flop!
+        const err = Math.min(distHead, distFeet);
         const accuracy = clamp(1 - err / (Math.PI * 0.5), 0, 1);
 
         const flipsCount = Math.floor(diver.totalSpin / (Math.PI * 2));
@@ -128,34 +126,20 @@ export function mount(container, ctx) {
         const flipBonus = flipsCount * 35;
         const roundScore = accuracy > 0.35 ? stylePts + flipBonus : Math.round(accuracy * 30);
 
-        scoreEl.textContent = roundScore;
-        if (roundScore > best) {
-          best = roundScore;
-          ctx.setBest(best);
-          bestEl.textContent = best;
-        }
-
-        const splashFactor = 1 - accuracy;
-        makeSplash(diver.x, waterY(), splashFactor);
+        makeSplash(diver.x, waterY(), 1 - accuracy);
+        const p = party.currentPlayer();
 
         let verdict = '💥 肚皮大拍水！';
-        if (accuracy >= 0.86) {
-          verdict = `✨ 完美壓水花！${flipsCount} 圈翻滾！`;
-          ctx.sound.win();
-        } else if (accuracy >= 0.6) {
-          verdict = `👍 漂亮入水！${flipsCount} 圈翻滾`;
-          ctx.sound.bigEat();
-        } else {
-          ctx.sound.gameOver();
-        }
+        if (accuracy >= 0.86) { verdict = `✨ 完美壓水花！${flipsCount} 圈！`; ctx.sound.win(); }
+        else if (accuracy >= 0.6) { verdict = `👍 漂亮入水！${flipsCount} 圈`; ctx.sound.bigEat(); }
+        else { ctx.sound.gameOver(); }
 
-        resultBanner = { text: verdict, score: `${roundScore} 分`, life: 2.0 };
-        tipEl.textContent = '點擊畫面再跳一次！';
-
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(() => {
-          if (phase === 'splash') resetRound();
-        }, 2100);
+        resultBanner = { text: verdict, score: `+${roundScore} 分`, life: 1.4 };
+        clearTimeout(nextTimer);
+        nextTimer = setTimeout(() => {
+          party.finishTurn(roundScore, `🤿 ${p.emoji} ${p.short} ${verdict}（+${roundScore} 分）`);
+          hudEl.textContent = party.getHUDText();
+        }, 1350);
       }
     }
 
@@ -173,30 +157,27 @@ export function mount(container, ctx) {
     }
   }
 
-  function drawPenguin(x, y, angle, tucked) {
+  function drawPenguin(d) {
     g.save();
-    g.translate(x, y);
-    g.rotate(angle);
+    g.translate(d.x, d.y);
+    g.rotate(d.angle);
 
-    const rx = tucked ? 18 : 15;
-    const ry = tucked ? 19 : 26;
+    const rx = d.tucked ? 18 : 15;
+    const ry = d.tucked ? 19 : 26;
 
-    // Body
     g.beginPath();
     g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-    g.fillStyle = '#7DC4F0';
+    g.fillStyle = d.color;
     g.fill();
     g.lineWidth = 2.6;
-    g.strokeStyle = '#4B8BB5';
+    g.strokeStyle = d.stroke;
     g.stroke();
 
-    // Cream tummy
     g.beginPath();
     g.ellipse(0, 3, rx * 0.65, ry * 0.62, 0, 0, Math.PI * 2);
     g.fillStyle = '#FFFDF7';
     g.fill();
 
-    // Yellow goggles
     g.fillStyle = '#FFD166';
     g.strokeStyle = '#C9961A';
     g.lineWidth = 2;
@@ -206,20 +187,12 @@ export function mount(container, ctx) {
     g.fill();
     g.stroke();
 
-    // Cute beak
     g.fillStyle = '#FF9F5A';
     g.beginPath();
     g.moveTo(-4, -ry * 0.14);
     g.lineTo(4, -ry * 0.14);
     g.lineTo(0, -ry * 0.14 + 6);
     g.closePath();
-    g.fill();
-
-    // Flippers
-    g.fillStyle = '#62B1E3';
-    g.beginPath();
-    g.ellipse(-rx - 2, tucked ? 2 : -4, 4, tucked ? 8 : 11, tucked ? 0.5 : -0.4, 0, Math.PI * 2);
-    g.ellipse(rx + 2, tucked ? 2 : -4, 4, tucked ? 8 : 11, tucked ? -0.5 : 0.4, 0, Math.PI * 2);
     g.fill();
 
     g.restore();
@@ -232,7 +205,6 @@ export function mount(container, ctx) {
     g.fillStyle = sky;
     g.fillRect(0, 0, W, H);
 
-    // Diving tower & springboard
     const bx = boardX(), by = boardY();
     g.fillStyle = '#F2DFC6';
     g.fillRect(bx - 48, by, 34, waterY() - by);
@@ -244,12 +216,10 @@ export function mount(container, ctx) {
     g.fill();
     g.stroke();
 
-    // Diver
-    if (phase !== 'splash') {
-      drawPenguin(diver.x, diver.y, diver.angle, diver.tucked);
+    if (diver && (phase === 'ready' || phase === 'air')) {
+      drawPenguin(diver);
     }
 
-    // Sparkling Aqua Pool
     const wy = waterY();
     const pool = g.createLinearGradient(0, wy, 0, H);
     pool.addColorStop(0, '#5AD2E6');
@@ -257,7 +227,6 @@ export function mount(container, ctx) {
     g.fillStyle = pool;
     g.fillRect(0, wy, W, H - wy);
 
-    // Gentle wave top
     g.fillStyle = 'rgba(255,255,255,0.45)';
     for (let wx = 0; wx < W + 40; wx += 40) {
       const oy = Math.sin(now * 0.004 + wx * 0.05) * 3;
@@ -266,7 +235,6 @@ export function mount(container, ctx) {
       g.fill();
     }
 
-    // Droplets
     for (const d of droplets) {
       g.globalAlpha = Math.max(0, d.life / 0.75);
       g.fillStyle = '#FFFFFF';
@@ -276,7 +244,6 @@ export function mount(container, ctx) {
     }
     g.globalAlpha = 1;
 
-    // Result Judge Card
     if (resultBanner) {
       g.save();
       g.fillStyle = 'rgba(255,255,255,0.94)';
@@ -311,34 +278,21 @@ export function mount(container, ctx) {
     if (e.target !== canvas) return;
     if (phase === 'ready') jump();
     else if (phase === 'air') holding = true;
-    else if (phase === 'splash') { clearTimeout(resetTimer); resetRound(); }
   }
   function onUp() { holding = false; }
-  function onKeyDown(e) {
-    if (e.code === 'Space') {
-      e.preventDefault();
-      if (phase === 'ready') jump();
-      else if (phase === 'air') holding = true;
-      else if (phase === 'splash') { clearTimeout(resetTimer); resetRound(); }
-    }
-  }
-  function onKeyUp(e) { if (e.code === 'Space') holding = false; }
 
   canvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointerup', onUp);
-  window.addEventListener('keydown', onKeyDown);
-  window.addEventListener('keyup', onKeyUp);
-  window.addEventListener('resize', () => { resize(); if (phase === 'ready') resetRound(); });
+  window.addEventListener('resize', resize);
 
-  resetRound();
+  party.showSetup();
   lastTime = performance.now();
   rafId = requestAnimationFrame(loop);
 
   return () => {
     cancelAnimationFrame(rafId);
-    clearTimeout(resetTimer);
+    clearTimeout(nextTimer);
     window.removeEventListener('pointerup', onUp);
-    window.removeEventListener('keydown', onKeyDown);
-    window.removeEventListener('keyup', onKeyUp);
+    window.removeEventListener('resize', resize);
   };
 }
