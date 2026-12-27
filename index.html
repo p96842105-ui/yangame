@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="description" content="Yangame 可愛 Q 版小遊戲大廳 — 收集卡牌風遊戲中心，電腦與手機全螢幕暢玩！" />
-  <title>Yangame — 可愛 Q 版小遊戲樂園</title>
+  <meta name="description" content="Yangame 糖果遊樂園 — 17 款可愛 Q 版純滑鼠／觸控小遊戲，單人物理挑戰或 1–4 人派對輪流玩！" />
+  <title>Yangame — 糖果遊樂園小遊戲大廳</title>
   <link rel="icon" href="./assets/logo.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,7 @@
           <img src="./assets/logo.jpg" alt="Yangame 吉祥物" class="brand-avatar" />
           <div class="brand-text">
             <h1 class="brand-title">Yangame</h1>
-            <span class="brand-sub">Q 版收集卡牌遊戲樂園</span>
+            <span class="brand-sub">糖果遊樂園 · Q 版小遊戲中心</span>
           </div>
         </button>
 
@@ -33,7 +33,7 @@
             <span class="hide-sm">收藏</span>
             <span id="fav-count" class="count-pill">0</span>
           </button>
-          <button id="btn-random-game" type="button" class="btn btn-coral">
+          <button id="btn-random-game" type="button" class="btn btn-mint">
             🎲 <span class="hide-xs">隨機玩</span>
           </button>
         </div>
@@ -42,15 +42,50 @@
 
     <!-- LOBBY VIEW -->
     <main id="lobby-view" class="container lobby-main">
-      <!-- Compact Search & Stats -->
+      <!-- Candy Amusement Park Hero Banner -->
+      <section id="hero-park" class="hero-park" aria-label="糖果遊樂園主推精選">
+        <div class="hero-awning" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="hero-mascot-row">
+              <img src="./assets/logo.jpg" alt="Yangame 園區小嚮導" class="hero-mascot-img" />
+              <span class="hero-mint-tag">🍬 糖果遊樂園 · 17 款免費暢玩</span>
+            </div>
+            <h2 id="hero-title" class="hero-title">Q 球大吞噬</h2>
+            <p id="hero-desc" class="hero-desc">
+              化身軟萌小球球，吃掉比自己小的球球長大、靈活閃避超大球！單手滑鼠或觸控就能立刻開玩。
+            </p>
+            <div class="hero-cta-row">
+              <button id="btn-hero-play" type="button" class="btn btn-coral btn-hero">
+                馬上開始玩 ▶
+              </button>
+              <button id="btn-hero-party" type="button" class="btn btn-mint-soft btn-hero-sub">
+                🎉 1–4 人派對專區
+              </button>
+            </div>
+            <div class="hero-spotlight-tabs" role="tablist" aria-label="切換主推遊戲">
+              <button type="button" class="spot-tab active" data-spot-id="ball-eat">🫧 Q 球大吞噬</button>
+              <button type="button" class="spot-tab" data-spot-id="curling-party">🥌 桌上冰壺</button>
+              <button type="button" class="spot-tab" data-spot-id="glider-stars">🪂 雲端滑翔</button>
+            </div>
+          </div>
+
+          <button id="hero-visual-btn" type="button" class="hero-visual" aria-label="點擊封面開始主推遊戲">
+            <img id="hero-cover-img" src="./assets/cover-ball-eat.jpg" alt="主推遊戲封面" class="hero-cover-img" />
+            <span id="hero-record-chip" class="hero-record-chip">✨ 本週人氣主打</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Search & Stats -->
       <section class="controls-bar">
         <div class="search-wrap">
           <span class="search-icon" aria-hidden="true">🔍</span>
-          <input id="search-input" type="search" class="search-input" placeholder="搜尋遊戲卡牌（例如：球球、高爾夫、滑翔…）" />
+          <input id="search-input" type="search" class="search-input" placeholder="搜尋小遊戲（例如：冰壺、球球、高爾夫、2048…）" />
         </div>
         <div class="stats-inline">
-          <span>可玩 <strong id="playable-count">4</strong></span>
-          <span>籌備中 <strong id="upcoming-count">8</strong></span>
+          <span class="stat-mint-dot" aria-hidden="true"></span>
+          <span>全館 <strong id="playable-count">17</strong> 款皆可立即遊玩</span>
         </div>
       </section>
 
@@ -60,30 +95,29 @@
       <section id="recent-section" class="section-block hidden">
         <div class="section-head">
           <h2>🕒 最近玩過</h2>
-          <button id="btn-clear-recent" type="button" class="text-btn">清除</button>
+          <button id="btn-clear-recent" type="button" class="text-btn">清除紀錄</button>
         </div>
         <div id="recent-list" class="recent-strip"></div>
       </section>
 
-      <!-- Style 08: Collectible Trading Card Grid -->
+      <!-- Unified Candy Park Game Card Grid -->
       <section class="section-block">
         <div class="section-head">
-          <h2 id="catalog-heading">全部遊戲卡牌</h2>
+          <h2 id="catalog-heading">全部遊樂設施</h2>
           <span id="result-count" class="muted-text"></span>
         </div>
-        <div id="game-grid" class="card-grid-08"></div>
+        <div id="game-grid" class="card-grid-park"></div>
         <div id="empty-state" class="empty-state hidden">
           <div class="empty-emoji">🫧</div>
-          <p class="empty-title">找不到這張遊戲卡耶～</p>
-          <p class="muted-text">換個關鍵字試試，或點下方顯示全部卡牌</p>
-          <button id="btn-reset-filters" type="button" class="btn btn-mint">顯示全部卡牌</button>
+          <p class="empty-title">找不到這款小遊戲耶～</p>
+          <p class="muted-text">換個關鍵字試試，或點下方顯示全部遊戲</p>
+          <button id="btn-reset-filters" type="button" class="btn btn-coral">顯示全部遊戲</button>
         </div>
       </section>
     </main>
 
     <!-- FULLSCREEN IMMERSIVE GAME STAGE -->
     <section id="stage-view" class="stage-fullscreen hidden">
-      <!-- Minimal Floating Corner Controls: One-Tap ← 大廳 on left, Menu + Restart on right -->
       <div class="floating-controls" aria-label="遊戲選單控制">
         <button id="btn-direct-lobby" type="button" class="float-lobby-btn" aria-label="返回大廳" title="返回大廳">
           ← 大廳
@@ -98,7 +132,6 @@
         </div>
       </div>
 
-      <!-- Active Game Mount -->
       <div id="game-mount" class="game-mount-full"></div>
 
       <!-- Slide-in / Pop-up Quick Menu Drawer -->
@@ -129,8 +162,8 @@
 
     <footer id="lobby-footer" class="site-footer">
       <div class="container footer-inner">
-        <span>Yangame · 可愛 Q 版收集卡牌遊戲樂園</span>
-        <span>電腦滑鼠鍵盤 / 手機全螢幕觸控皆可遊玩</span>
+        <span>Yangame 糖果遊樂園 · Q 版小遊戲中心</span>
+        <span>純滑鼠 / 觸控大螢幕 / 手機皆可立即暢玩</span>
       </div>
     </footer>
 

@@ -1,4 +1,4 @@
-// Yangame Lobby Controller — Style 08 Collectible Cards + Fullscreen Stage
+// Yangame Lobby Controller — Candy Amusement Park + Fullscreen Stage
 import { CATEGORIES, GAMES } from '../games/registry.js';
 import { sound } from './sound.js';
 import { loadJSON, saveJSON, getBestScore, setBestScore } from './storage.js';
@@ -10,6 +10,7 @@ const state = {
   category: 'all',
   search: '',
   onlyFavorites: false,
+  spotlightId: 'ball-eat',
   favorites: new Set(loadJSON(FAV_KEY, [])),
   recent: loadJSON(RECENT_KEY, []),
   activeGameId: null,
@@ -36,6 +37,26 @@ function formatBest(game) {
   if (!game.bestFormat) return null;
   const val = getBestScore(game.id, null);
   return val !== null && val !== undefined ? game.bestFormat(val) : null;
+}
+
+function renderHero() {
+  const spot = GAMES.find((g) => g.id === state.spotlightId) || GAMES[0];
+  if (!spot) return;
+
+  document.getElementById('hero-title').textContent = spot.title;
+  document.getElementById('hero-desc').textContent = spot.description;
+  const img = document.getElementById('hero-cover-img');
+  img.src = spot.coverImg || './assets/cover-ball-eat.jpg';
+  img.alt = `${spot.title} 封面圖`;
+
+  const bestLabel = formatBest(spot);
+  document.getElementById('hero-record-chip').textContent = bestLabel
+    ? `🏆 你的紀錄：${bestLabel}`
+    : (spot.category === 'party' ? '🎉 支援 1–4 人同樂' : '✨ 本週人氣主打');
+
+  document.querySelectorAll('.spot-tab').forEach((tab) => {
+    tab.classList.toggle('active', tab.dataset.spotId === spot.id);
+  });
 }
 
 function renderCategories() {
@@ -72,7 +93,7 @@ function renderRecent() {
     btn.className = 'recent-item';
     btn.innerHTML = `
       <span style="font-size:20px;line-height:1">${game.emoji}</span>
-      <span><strong style="display:block;font-size:12px">${game.title}</strong></span>
+      <span><strong style="display:block;font-size:13px">${game.title}</strong></span>
     `;
     btn.addEventListener('click', () => {
       sound.click();
@@ -89,11 +110,7 @@ function renderGrid() {
 
   const filtered = GAMES.filter((g) => {
     if (state.onlyFavorites && !state.favorites.has(g.id)) return false;
-    if (state.category === 'upcoming') {
-      if (g.status !== 'upcoming') return false;
-    } else if (state.category !== 'all') {
-      if (g.category !== state.category) return false;
-    }
+    if (state.category !== 'all' && g.category !== state.category) return false;
     if (q) {
       const hay = `${g.title} ${g.categoryLabel} ${g.description}`.toLowerCase();
       if (!hay.includes(q)) return false;
@@ -104,8 +121,8 @@ function renderGrid() {
   const catObj = CATEGORIES.find((c) => c.id === state.category);
   document.getElementById('catalog-heading').textContent = state.onlyFavorites
     ? `♥ 我的收藏 · ${catObj ? catObj.label : '全部'}`
-    : (catObj ? catObj.label : '全部遊戲卡牌');
-  document.getElementById('result-count').textContent = `${filtered.length} 張卡`;
+    : (catObj ? catObj.label : '全部遊樂設施');
+  document.getElementById('result-count').textContent = `共 ${filtered.length} 款`;
   document.getElementById('fav-count').textContent = state.favorites.size;
 
   const favBtn = document.getElementById('btn-toggle-fav-filter');
@@ -121,42 +138,33 @@ function renderGrid() {
 
   filtered.forEach((game) => {
     const isFav = state.favorites.has(game.id);
-    const isPlayable = game.status === 'playable';
     const bestLabel = formatBest(game);
+    const isParty = game.category === 'party';
 
     const card = document.createElement('article');
-    card.className = `tcg-card${isPlayable ? '' : ' is-upcoming'}`;
-    card.style.setProperty('--card-accent', game.borderColor || '#FFD166');
-    card.style.setProperty('--card-star', game.footerColor || '#E0AC36');
+    card.className = 'park-card';
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `${game.title}（${isPlayable ? '開始遊玩' : '籌備中'}）`);
-
-    const footerText = isPlayable
-      ? (bestLabel ? `🏆 ${bestLabel}` : '▶ 開始遊玩')
-      : '籌備中 · 許願製作';
+    card.setAttribute('aria-label', `開始遊玩 ${game.title}`);
 
     card.innerHTML = `
-      <div class="tcg-top">
-        <span class="tcg-type">${game.categoryLabel}</span>
-        <span class="tcg-stars" aria-hidden="true">${game.stars || '★★☆'}</span>
-      </div>
-      <div class="tcg-art" style="background:${game.bgColor}">
-        ${game.coverImg
-          ? `<img src="${game.coverImg}" alt="${game.title} 封面" loading="lazy" />`
-          : `<span class="tcg-art-emoji">${game.emoji}</span>`}
-        ${game.featured ? '<span class="tcg-badge hot">主打</span>' : (!isPlayable ? '<span class="tcg-badge">NEW</span>' : '')}
-        <button type="button" class="tcg-fav-btn" data-fav-id="${game.id}" aria-label="收藏 ${game.title}">
+      <div class="park-art">
+        <img src="${game.coverImg}" alt="${game.title} 封面插畫" loading="lazy" />
+        <span class="park-cat-pill${isParty ? ' is-party' : ''}">${isParty ? '🎉 ' : ''}${game.categoryLabel}</span>
+        <button type="button" class="park-fav-btn" data-fav-id="${game.id}" aria-label="收藏 ${game.title}">
           ${isFav ? '♥' : '♡'}
         </button>
       </div>
-      <div class="tcg-body">
-        <h3 class="tcg-title">${game.title}</h3>
-        <p class="tcg-desc">${game.description}</p>
+      <div class="park-body">
+        <div class="park-title-row">
+          <h3 class="park-title">${game.title}</h3>
+          ${bestLabel ? `<span class="park-best-tag">${bestLabel}</span>` : ''}
+        </div>
+        <p class="park-desc">${game.description}</p>
       </div>
-      <div class="tcg-footer" style="background:${game.footerBg || '#FFF3D1'};color:${game.footerColor || '#9A6700'};">
-        ${footerText}
-      </div>
+      <button type="button" class="btn btn-coral park-play-btn" data-play-id="${game.id}">
+        開始玩 ▶
+      </button>
     `;
 
     card.querySelector(`[data-fav-id="${game.id}"]`).addEventListener('click', (e) => {
@@ -173,16 +181,21 @@ function renderGrid() {
       renderGrid();
     });
 
-    const openCard = () => {
+    card.querySelector(`[data-play-id="${game.id}"]`).addEventListener('click', (e) => {
+      e.stopPropagation();
       sound.click();
-      if (isPlayable) launchGame(game.id);
-      else showToast(`「${game.title}」籌備中！跟我說一聲就能馬上做這張卡～`);
-    };
-    card.addEventListener('click', openCard);
+      launchGame(game.id);
+    });
+
+    card.addEventListener('click', () => {
+      sound.click();
+      launchGame(game.id);
+    });
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openCard();
+        sound.click();
+        launchGame(game.id);
       }
     });
 
@@ -192,7 +205,7 @@ function renderGrid() {
 
 function renderLobby() {
   document.getElementById('playable-count').textContent = GAMES.filter((g) => g.status === 'playable').length;
-  document.getElementById('upcoming-count').textContent = GAMES.filter((g) => g.status === 'upcoming').length;
+  renderHero();
   renderCategories();
   renderRecent();
   renderGrid();
@@ -255,7 +268,6 @@ function launchGame(gameId) {
   state.recent = [gameId, ...state.recent.filter((id) => id !== gameId)].slice(0, 5);
   saveJSON(RECENT_KEY, state.recent);
 
-  // Enter fullscreen play mode: hide lobby header, view, and footer
   document.body.classList.add('playing-mode');
   document.getElementById('lobby-header').classList.add('hidden');
   document.getElementById('lobby-view').classList.add('hidden');
@@ -287,6 +299,29 @@ function launchGame(gameId) {
 }
 
 // Event Wiring
+document.getElementById('btn-hero-play').addEventListener('click', () => {
+  sound.click();
+  launchGame(state.spotlightId);
+});
+document.getElementById('hero-visual-btn').addEventListener('click', () => {
+  sound.click();
+  launchGame(state.spotlightId);
+});
+document.getElementById('btn-hero-party').addEventListener('click', () => {
+  sound.click();
+  state.category = 'party';
+  state.onlyFavorites = false;
+  renderLobby();
+  document.getElementById('category-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+document.querySelectorAll('.spot-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    sound.click();
+    state.spotlightId = tab.dataset.spotId;
+    renderHero();
+  });
+});
+
 document.getElementById('btn-sound-toggle').addEventListener('click', () => {
   sound.toggleMute();
   updateSoundLabels();
