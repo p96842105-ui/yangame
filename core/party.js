@@ -1,7 +1,7 @@
 // ============================================================================
 // Yangame Shared 1–4 Player Turn-Based Party Framework (Touchscreen & Mouse!)
 // ============================================================================
-import { qualifiesTop3, addLeaderboardEntry, getLastPlayerName, setLastPlayerName } from './storage.js';
+import { loadJSON, saveJSON, qualifiesTop3, addLeaderboardEntry, getLastPlayerName, setLastPlayerName } from './storage.js';
 import { renderTop3ListHTML } from './leaderboard-ui.js';
 
 export const PLAYERS_PRESET = [
@@ -18,12 +18,12 @@ export function createPartyController(hostEl, ctx, opts) {
     description = '',
     defaultPlayers = 4,
     defaultRounds = 3,
-    roundOptions = [3, 5],
     onStartMatch,
     onStartTurn
   } = opts;
 
-  let playerCount = defaultPlayers;
+  const savedPlayers = loadJSON('yangame_party_players', null);
+  let playerCount = [1, 2, 3, 4].includes(savedPlayers) ? savedPlayers : defaultPlayers;
   let totalRounds = defaultRounds;
   let players = [];
   let round = 1;
@@ -110,12 +110,8 @@ export function createPartyController(hostEl, ctx, opts) {
     round = 1;
     turnIdx = 0;
     if (onStartMatch) onStartMatch(getState());
-    if (playerCount === 1) {
-      overlay.style.display = 'none';
-      if (onStartTurn) onStartTurn(currentPlayer(), getState());
-    } else {
-      showTurnPrompt('');
-    }
+    overlay.style.display = 'none';
+    if (onStartTurn) onStartTurn(currentPlayer(), getState());
   }
 
   function renderScoreRow() {
