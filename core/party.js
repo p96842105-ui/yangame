@@ -35,18 +35,7 @@ export function createPartyController(hostEl, ctx, opts) {
     return players[turnIdx] || players[0];
   }
 
-  function renderScoreRow() {
-    return `
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;">
-        ${players.map((p, idx) => `
-          <div style="padding:6px 11px;border-radius:14px;background:${p.bg};border:2.5px solid ${idx === turnIdx ? p.color : 'rgba(122,82,48,0.12)'};font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:5px;">
-            <span>${p.emoji} ${p.short}</span>
-            <span style="font-family:var(--font-display);color:${p.stroke};">${p.score}</span>
-          </div>
-        `).join('')}
-      </div>
-    `;
-  }
+
 
   function showSetup() {
     overlay.style.display = 'flex';
@@ -115,8 +104,19 @@ export function createPartyController(hostEl, ctx, opts) {
     });
   }
 
+  function isFinaleRound() {
+    return totalRounds >= 2 && round === totalRounds;
+  }
+
+  function getLeader() {
+    if (!players.length) return null;
+    const sorted = [...players].sort((a, b) => b.score - a.score);
+    if (sorted[0].score === 0) return null;
+    return sorted[0];
+  }
+
   function startMatch() {
-    players = PLAYERS_PRESET.slice(0, playerCount).map((p) => ({ ...p, score: 0 }));
+    players = PLAYERS_PRESET.slice(0, playerCount).map((p) => ({ ...p, score: 0, bestTurn: 0, zeros: 0 }));
     round = 1;
     turnIdx = 0;
     if (onStartMatch) onStartMatch(getState());
@@ -128,17 +128,59 @@ export function createPartyController(hostEl, ctx, opts) {
     }
   }
 
-  function showTurnPrompt(lastResultText = '') {
+  function renderScoreRow() {
+    const leader = getLeader();
+    const topScore = leader ? leader.score : 0;
+    const sorted = [...players].sort((a, b) => b.score - a.score);
+    let rIdx = 0;
+    return `
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;">
+        ${sorted.map((p, i) => {
+          if (i > 0 && p.score < sorted[i - 1].score) rIdx = i;
+          const isLeader = topScore > 0 && p.score === topScore;
+          const isCurrent = p.id === currentPlayer().id;
+          return `
+          <div style="padding:6px 11px;border-radius:14px;background:${p.bg};border:2.5px solid ${isCurrent ? p.color : 'rgba(122,82,48,0.12)'};font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:5px;box-shadow:${isCurrent ? '0 3px 0 rgba(74,55,40,0.12)' : 'none'};">
+            <span>${isLeader ? '👑' : `#${rIdx + 1}`}</span>
+            <span>${p.emoji} ${p.short}</span>
+            <span style="font-family:var(--font-display);color:${p.stroke};">${p.score}</span>
+          </div>
+        `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function showTurnPrompt(lastResultText = '', dramaBadge = '') {
     const p = currentPlayer();
+    const leader = getLeader();
+    const finale = isFinaleRound();
+    const gap = leader && leader.id !== p.id ? leader.score - p.score : 0;
+    const rivalryText = !leader
+      ? '第一波搶分開始！'
+      : leader.id === p.id
+        ? '👑 你目前領先中，守住寶座！'
+        : `落後第 1 名 ${gap} 分${gap <= (finale ? 160 : 80) ? '，有機會一舉逆轉！' : '，放手一搏追回來！'}`;
+    const nextIdx = (turnIdx + 1) % players.length;
+    const nextP = players[nextIdx];
+
     overlay.style.display = 'flex';
     overlay.innerHTML = `
-      <div style="width:100%;max-width:420px;background:#FFFFFF;border:3.5px solid ${p.color};border-radius:28px;padding:24px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.16);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
+      <div style="width:100%;max-width:430px;background:#FFFFFF;border:3.5px solid ${finale ? '#FF5E78' : p.color};border-radius:28px;padding:22px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.16);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+        ${dramaBadge ? `<div style="padding:6px 14px;border-radius:999px;background:#FFF0B8;border:2px solid #F2B705;font-size:13px;font-weight:800;color:#8A5A00;">${dramaBadge}</div>` : ''}
         ${lastResultText ? `<div style="padding:6px 14px;border-radius:999px;background:var(--surface-soft);font-size:13px;font-weight:700;color:var(--coral-shadow);">${lastResultText}</div>` : ''}
-        <div style="font-size:13px;font-weight:700;color:var(--ink-muted);">第 ${round} / ${totalRounds} 回合</div>
-        <div style="width:76px;height:76px;border-radius:999px;background:${p.bg};border:3px solid ${p.color};display:grid;place-items:center;font-size:42px;">${p.emoji}</div>
-        <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">輪到 ${p.name} 上場！</h3>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <span style="font-size:13px;font-weight:700;color:var(--ink-muted);">第 ${round} / ${totalRounds} 回合</span>
+          ${finale ? `<span style="padding:3px 10px;border-radius:999px;background:#FF5E78;color:#FFFFFF;font-size:12px;font-weight:800;">🔥 最終回合 ×2 雙倍！</span>` : ''}
+        </div>
+        <div style="width:74px;height:74px;border-radius:999px;background:${p.bg};border:3px solid ${p.color};display:grid;place-items:center;font-size:40px;">${p.emoji}</div>
+        <div>
+          <h3 style="margin:0;font-family:var(--font-display);font-size:25px;color:var(--ink);">輪到 ${p.name} 上場！</h3>
+          <div style="margin-top:4px;font-size:13px;font-weight:700;color:${leader && leader.id === p.id ? '#1B8265' : 'var(--coral-shadow)'};">${rivalryText}</div>
+        </div>
         ${renderScoreRow()}
-        <button id="pt-ready" type="button" class="btn btn-coral btn-lg" style="width:100%;margin-top:4px;">準備好了！開始 ▶</button>
+        <button id="pt-ready" type="button" class="btn btn-coral btn-lg" style="width:100%;margin-top:4px;">${finale ? '雙倍決戰！開始 ▶' : '準備好了！開始 ▶'}</button>
+        ${playerCount > 1 && nextP && nextP.id !== p.id ? `<div style="font-size:12px;color:var(--ink-muted);">下一位準備：${nextP.emoji} ${nextP.name}</div>` : ''}
       </div>
     `;
     overlay.querySelector('#pt-ready').addEventListener('click', () => {
@@ -163,31 +205,52 @@ export function createPartyController(hostEl, ctx, opts) {
       : winners.length > 1
         ? `平手冠軍：${winners.map((p) => `${p.emoji} ${p.short}`).join('、')}！`
         : `冠軍：${winner.emoji} ${winner.name}！`;
+
+    const closeDiff = playerCount > 1 && ranked.length >= 2 ? ranked[0].score - ranked[1].score : 999;
+    const hypeSub = closeDiff === 0
+      ? '😱 同分平手！要不要立刻再加賽一場！'
+      : closeDiff <= 30
+        ? `😱 只差 ${closeDiff} 分！超刺激對決！`
+        : '';
+
+    const maxBestTurn = Math.max(...players.map((p) => p.bestTurn || 0));
+    const maxZeros = Math.max(...players.map((p) => p.zeros || 0));
+    const getTag = (p) => {
+      if (playerCount <= 1) return '';
+      if (p.bestTurn > 0 && p.bestTurn === maxBestTurn) return '🔥 單局爆發王';
+      if (p.zeros > 0 && p.zeros === maxZeros) return '💥 翻車擔當';
+      if (p.zeros === 0 && p.score > 0) return '🛡️ 穩健零失誤';
+      return '';
+    };
+
     let rankIdx = 0;
     overlay.style.display = 'flex';
     overlay.innerHTML = `
-      <div style="width:100%;max-width:440px;background:#FFFFFF;border:3.5px solid #FFD166;border-radius:28px;padding:24px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.18);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
-        <div style="font-size:52px;line-height:1;">🏆</div>
-        <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">
-          ${headline}
-        </h3>
+      <div style="width:100%;max-width:440px;background:#FFFFFF;border:3.5px solid #FFD166;border-radius:28px;padding:24px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.18);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+        <div style="font-size:50px;line-height:1;">🏆</div>
+        <div>
+          <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">${headline}</h3>
+          ${hypeSub ? `<div style="margin-top:5px;font-size:13px;font-weight:800;color:var(--coral-shadow);">${hypeSub}</div>` : ''}
+        </div>
         <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
           ${ranked.map((p, i) => {
             if (i > 0 && p.score < ranked[i - 1].score) rankIdx = i;
             const isTop = p.score === topScore;
+            const tag = getTag(p);
             return `
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:16px;background:${p.bg};border:2px solid ${isTop ? '#FFD166' : 'rgba(122,82,48,0.12)'};">
-              <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;">
-                <span>${medals[rankIdx] || ''}</span>
-                <span>${p.emoji} ${p.name}</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:16px;background:${p.bg};border:2px solid ${isTop ? '#FFD166' : 'rgba(122,82,48,0.12)'};gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-align:left;min-width:0;">
+                <span style="white-space:nowrap;">${medals[rankIdx] || ''}</span>
+                <span style="white-space:nowrap;">${p.emoji} ${p.name}</span>
+                ${tag ? `<span style="padding:2px 7px;border-radius:999px;background:rgba(255,255,255,0.85);font-size:11px;font-weight:800;color:#8A5A00;white-space:nowrap;">${tag}</span>` : ''}
               </div>
-              <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:${p.stroke};">${p.score} 分</div>
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:${p.stroke};white-space:nowrap;">${p.score} 分</div>
             </div>
           `;
           }).join('')}
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:4px;">
-          <button id="pt-rematch" type="button" class="btn btn-coral btn-lg">再玩一場！</button>
+          <button id="pt-rematch" type="button" class="btn btn-coral btn-lg">再戰一場！</button>
           <button id="pt-reconfig" type="button" class="btn btn-sunny btn-lg">改人數設定</button>
         </div>
         <button id="pt-podium-lobby" type="button" class="btn btn-cream" style="width:100%;">← 返回大廳</button>
@@ -200,8 +263,25 @@ export function createPartyController(hostEl, ctx, opts) {
 
   function finishTurn(pointsEarned, summaryText = '') {
     const p = currentPlayer();
-    p.score += pointsEarned;
-    const msg = summaryText || `${p.emoji} ${p.short} 本回合 +${pointsEarned} 分！`;
+    const prevLeader = getLeader();
+    const mult = isFinaleRound() ? 2 : 1;
+    const finalPts = pointsEarned * mult;
+    p.score += finalPts;
+    if (finalPts > (p.bestTurn || 0)) p.bestTurn = finalPts;
+    if (pointsEarned <= 0) p.zeros = (p.zeros || 0) + 1;
+    const newLeader = getLeader();
+
+    let dramaBadge = '';
+    if (playerCount > 1 && newLeader && prevLeader && newLeader.id !== prevLeader.id) {
+      dramaBadge = `🚨 霸主換人！${newLeader.emoji} ${newLeader.short} 搶下第 1 名！`;
+    } else if (pointsEarned <= 0) {
+      dramaBadge = `😅 哎呀 ${p.emoji} ${p.short} 翻車啦！全場笑翻！`;
+    } else if (pointsEarned >= 100) {
+      dramaBadge = `🔥 全場尖叫！${p.emoji} ${p.short} 超大爆分！`;
+    }
+
+    const baseMsg = summaryText || `${p.emoji} ${p.short} 本回合 +${pointsEarned} 分！`;
+    const msg = mult === 2 && pointsEarned > 0 ? `${baseMsg}（最終回合 ×2 → +${finalPts} 分！）` : baseMsg;
 
     turnIdx += 1;
     if (turnIdx >= players.length) {
@@ -212,21 +292,20 @@ export function createPartyController(hostEl, ctx, opts) {
     if (round > totalRounds) {
       showPodium();
     } else if (playerCount === 1) {
-      // For solo mode, briefly show turn result or jump right in
       if (onStartTurn) onStartTurn(currentPlayer(), getState());
     } else {
-      showTurnPrompt(msg);
+      showTurnPrompt(msg, dramaBadge);
     }
   }
 
   function getState() {
-    return { playerCount, totalRounds, round, turnIdx, players, current: currentPlayer() };
+    return { playerCount, totalRounds, round, turnIdx, players, current: currentPlayer(), isFinale: isFinaleRound() };
   }
 
   function getHUDText() {
     const p = currentPlayer();
     if (!p) return '';
-    return `${p.emoji} ${p.short} (${p.score}分) · 第${round}/${totalRounds}輪`;
+    return `${p.emoji} ${p.short} (${p.score}分) · 第${round}/${totalRounds}輪${isFinaleRound() ? ' 🔥×2' : ''}`;
   }
 
   return {

@@ -136,7 +136,34 @@ export function mount(container, ctx) {
         burst(p.x, p.y, COLORS[color]);
         grid[mr][mc] = -1;
       }
-      addScore(match.length * 10);
+      // Drop floating islands disconnected from top row!
+      const attached = new Set();
+      const aq = [];
+      for (let c = 0; c < colsInRow(0); c++) {
+        if (grid[0][c] !== -1) { attached.add(`0,${c}`); aq.push([0, c]); }
+      }
+      while (aq.length) {
+        const [ar, ac] = aq.shift();
+        for (const [nr, nc] of neighbors(ar, ac)) {
+          const k = `${nr},${nc}`;
+          if (!attached.has(k) && grid[nr][nc] !== -1) {
+            attached.add(k);
+            aq.push([nr, nc]);
+          }
+        }
+      }
+      let dropped = 0;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < colsInRow(r); c++) {
+          if (grid[r][c] !== -1 && !attached.has(`${r},${c}`)) {
+            const p = cellPos(r, c);
+            burst(p.x, p.y, COLORS[grid[r][c]]);
+            grid[r][c] = -1;
+            dropped++;
+          }
+        }
+      }
+      addScore(match.length * 10 + dropped * 15);
       ctx.sound.bigEat();
     } else {
       ctx.sound.click();
