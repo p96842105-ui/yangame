@@ -56,7 +56,7 @@ export function mount(container, ctx) {
     emoji: '🧁',
     description: '純「按住／放開」！按住幫杯子蛋糕擠上滿滿鮮奶油，停在薄荷目標線拿 100 分，擠過頭塌掉就 0 分！',
     defaultPlayers: 4,
-    defaultRounds: 3,
+    defaultRounds: 5,
     roundOptions: [3, 5],
     onStartTurn(player, pState) {
       height = 0;

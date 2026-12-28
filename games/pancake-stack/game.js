@@ -80,7 +80,7 @@ export function mount(container, ctx) {
     emoji: '🥞',
     description: '純「單點一下」時機判斷！大家輪流把鬆餅疊成高塔，越對準分數越高，放歪會變窄、掉下去直接 0 分！',
     defaultPlayers: 4,
-    defaultRounds: 3,
+    defaultRounds: 5,
     roundOptions: [3, 5],
     onStartMatch() {
       initStack();

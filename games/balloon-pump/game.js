@@ -57,7 +57,7 @@ export function mount(container, ctx) {
     emoji: '🎈',
     description: '純「按住／放開」心理戰！按住幫氣球充氣越脹越大越拿高分，但充爆就直接 0 分！',
     defaultPlayers: 4,
-    defaultRounds: 3,
+    defaultRounds: 5,
     roundOptions: [3, 5],
     onStartTurn(player) {
       fill = 0;

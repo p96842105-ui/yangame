@@ -66,13 +66,8 @@ export function createPartyController(hostEl, ctx, opts) {
           `).join('')}
         </div>
 
-        <div style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;">
-          <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">總回合數：</span>
-          ${roundOptions.map((r) => `
-            <button type="button" data-r="${r}" class="btn ${r === totalRounds ? 'btn-sunny' : 'btn-cream'}" style="padding:7px 14px;">
-              ${r} 回合
-            </button>
-          `).join('')}
+        <div style="padding:7px 16px;border-radius:999px;background:var(--surface-soft);border:2px solid var(--border);font-size:13px;font-weight:700;color:var(--ink);">
+          🏁 固定共 <span style="color:var(--coral-shadow);">${totalRounds}</span> 回合（最終回合 ×2 雙倍！）
         </div>
 
         <div style="display:flex;gap:10px;width:100%;margin-top:4px;">
@@ -86,13 +81,6 @@ export function createPartyController(hostEl, ctx, opts) {
       b.addEventListener('click', () => {
         ctx.sound.click();
         playerCount = Number(b.dataset.p);
-        showSetup();
-      });
-    });
-    overlay.querySelectorAll('[data-r]').forEach((b) => {
-      b.addEventListener('click', () => {
-        ctx.sound.click();
-        totalRounds = Number(b.dataset.r);
         showSetup();
       });
     });
