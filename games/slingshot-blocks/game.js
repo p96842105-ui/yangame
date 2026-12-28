@@ -258,6 +258,7 @@ export function mount(container, ctx) {
           t.popped = true;
           addScore(100);
           ctx.sound.bigEat();
+          ctx.scorePop?.('+100！', { theme: 'gold', duration: 800 });
           burst(t.x, t.y, t.color);
           checkLevelEnd();
         }
@@ -290,6 +291,7 @@ export function mount(container, ctx) {
             t.popped = true;
             addScore(100);
             ctx.sound.bigEat();
+            ctx.scorePop?.('+100！', { theme: 'gold', duration: 800 });
             burst(t.x, t.y, t.color);
             checkLevelEnd();
           }

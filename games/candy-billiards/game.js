@@ -212,6 +212,7 @@ export function mount(container, ctx) {
               leftEl.textContent = remaining;
               if (remaining === 0) {
                 ctx.sound.win();
+                ctx.scorePop?.(`清台！${shots} 桿`, { sub: '全數進袋大成功', theme: 'gold', duration: 1100 });
                 if (!bestShots || shots < bestShots) {
                   bestShots = shots;
                   ctx.setBest(bestShots);
@@ -219,6 +220,8 @@ export function mount(container, ctx) {
                 }
                 ovDesc.textContent = `你只用了 ${shots} 桿就把全部糖果球打進袋啦！（歷史最佳：${bestShots} 桿）`;
                 overlay.classList.remove('hidden');
+              } else {
+                ctx.scorePop?.('進袋！', { sub: `還剩 ${remaining} 顆`, theme: 'mint', duration: 750 });
               }
             }
             break;

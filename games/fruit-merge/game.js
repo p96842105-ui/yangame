@@ -193,6 +193,9 @@ export function mount(container, ctx) {
                 bestEl.textContent = best;
               }
               ctx.sound.bigEat();
+              if (nt >= 4) {
+                ctx.scorePop?.(`+${spec.pts}！`, { theme: nt >= 5 ? 'gold' : 'coral', duration: 780 });
+              }
               burst(mx, my, spec.fill);
               break;
             } else {

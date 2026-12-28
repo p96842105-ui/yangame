@@ -15,23 +15,23 @@ import * as clawCatcher from './claw-catcher/game.js';
 import * as creamPiping from './cream-piping/game.js';
 import * as molePop from './mole-pop/game.js';
 import * as cakeDraw from './cake-draw/game.js';
-import * as cornerTap from './corner-tap/game.js?v=29';
+import * as cornerTap from './corner-tap/game.js?v=33';
 
 import * as ballEat from './ball-eat/game.js?v=30';
 import * as gliderStars from './glider-stars/game.js';
-import * as miniGolf from './mini-golf/game.js';
-import * as parabolaToss from './parabola-toss/game.js';
-import * as candyBilliards from './candy-billiards/game.js';
-import * as fruitMerge from './fruit-merge/game.js?v=30';
-import * as slingshotBlocks from './slingshot-blocks/game.js';
+import * as miniGolf from './mini-golf/game.js?v=33';
+import * as parabolaToss from './parabola-toss/game.js?v=33';
+import * as candyBilliards from './candy-billiards/game.js?v=33';
+import * as fruitMerge from './fruit-merge/game.js?v=33';
+import * as slingshotBlocks from './slingshot-blocks/game.js?v=33';
 import * as rainbowSled from './rainbow-sled/game.js?v=30';
 import * as candyPinball from './candy-pinball/game.js';
-import * as drawSlide from './draw-slide/game.js?v=30';
+import * as drawSlide from './draw-slide/game.js?v=33';
 import * as sweetSlice from './sweet-slice/game.js?v=30';
-import * as bubblePop from './bubble-pop/game.js?v=30';
+import * as bubblePop from './bubble-pop/game.js?v=33';
 import * as game2048 from './game-2048/game.js';
-import * as gameReaction from './game-reaction/game.js';
-import * as gameMemory from './game-memory/game.js';
+import * as gameReaction from './game-reaction/game.js?v=33';
+import * as gameMemory from './game-memory/game.js?v=33';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },

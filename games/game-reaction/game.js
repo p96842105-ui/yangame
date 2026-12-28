@@ -97,6 +97,7 @@ export function mount(container, ctx) {
         ctx.sound.pop();
       }
       paint();
+      ctx.scorePop?.(`${ms} ms！`, { sub: ms < 230 ? '神級反應！' : '很棒喔！', theme: ms < 230 ? 'gold' : 'mint', duration: 900 });
       emojiEl.textContent = ms < 230 ? '🚀' : '✨';
       titleEl.textContent = `${ms} ms`;
       subEl.textContent = ms < 230 ? '神級反應！點一下再測一次' : '很棒喔！點一下再測一次';

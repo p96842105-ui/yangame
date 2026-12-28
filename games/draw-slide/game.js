@@ -149,6 +149,7 @@ export function mount(container, ctx) {
         if (Math.abs(ball.x - cup.x) < cup.w * 0.48 && Math.abs(ball.y - cup.y) < cup.h * 0.55) {
           state = 'win';
           ctx.sound.win();
+          ctx.scorePop?.('進杯通關！', { theme: 'mint', duration: 900 });
           burst(cup.x, cup.y - 10, '#38C6A0');
           clearTimeout(nextTimer);
           nextTimer = setTimeout(() => {

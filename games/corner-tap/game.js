@@ -162,6 +162,7 @@ export function mount(container, ctx) {
       paintPads('early');
       emojiEl.textContent = '🙈';
       msgEl.textContent = `${p.emoji} ${p.short} 偷跑啦！-20 分`;
+      ctx.scorePop?.('-20 偷跑！', { sub: `${p.emoji} ${p.short}`, theme: 'zero', duration: 900 });
       advanceRound();
     } else if (phase === 'go') {
       phase = 'lock';
@@ -173,6 +174,7 @@ export function mount(container, ctx) {
       ctx.sound.win();
       emojiEl.textContent = p.emoji;
       msgEl.textContent = `${p.short} 搶拍成功！+${pts} 分！`;
+      ctx.scorePop?.(`+${pts} 分！`, { sub: `${p.emoji} ${p.short} 搶拍成功`, theme: 'gold', duration: 950 });
       advanceRound();
     }
   }

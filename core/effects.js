@@ -150,3 +150,18 @@ export function triggerFireworksFX() {
   layer.appendChild(banner);
   setTimeout(() => banner.remove(), 1200);
 }
+
+// Huge bouncy cartoon score pop (e.g. "+60 分！", "0 分 😅")
+export function showScorePop(text, opts = {}) {
+  const { sub = '', theme = 'coral', duration = 1200 } = opts;
+  const layer = ensureLayer();
+
+  const el = document.createElement('div');
+  el.className = `yg-score-pop is-${theme}`;
+  el.innerHTML = `<div class="yg-score-main"></div>${sub ? `<div class="yg-score-sub"></div>` : ''}`;
+  el.querySelector('.yg-score-main').textContent = text;
+  if (sub) el.querySelector('.yg-score-sub').textContent = sub;
+
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), duration);
+}

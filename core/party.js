@@ -396,19 +396,33 @@ export function createPartyController(hostEl, ctx, opts) {
     const baseMsg = summaryText || `${p.emoji} ${p.short} 本回合 +${pointsEarned} 分！`;
     const msg = mult === 2 && pointsEarned > 0 ? `${baseMsg}（最終回合 ×2 → +${finalPts} 分！）` : baseMsg;
 
+    // Big unmistakable score pop right over the action!
+    const popText = finalPts > 0 ? `+${finalPts} 分！` : '0 分 😅';
+    const popSub = mult === 2 && pointsEarned > 0
+      ? `🔥 最終回合 ×2！`
+      : finalPts >= 100
+        ? `🎉 超讚高分！`
+        : '';
+    const popTheme = finalPts <= 0 ? 'zero' : (finalPts >= 100 || mult === 2 ? 'gold' : 'coral');
+    showScorePop(popText, { sub: popSub, theme: popTheme });
+
     turnIdx += 1;
     if (turnIdx >= players.length) {
       turnIdx = 0;
       round += 1;
     }
 
-    if (round > totalRounds) {
-      showPodium();
-    } else if (playerCount === 1) {
-      if (onStartTurn) onStartTurn(currentPlayer(), getState());
-    } else {
-      showTurnPrompt(msg, dramaBadge);
-    }
+    // Brief beat so everyone sees the score pop over the board before handoff
+    setTimeout(() => {
+      if (!hostEl.isConnected) return;
+      if (round > totalRounds) {
+        showPodium();
+      } else if (playerCount === 1) {
+        if (onStartTurn) onStartTurn(currentPlayer(), getState());
+      } else {
+        showTurnPrompt(msg, dramaBadge);
+      }
+    }, 680);
   }
 
   function getState() {

@@ -165,6 +165,7 @@ export function mount(container, ctx) {
         ctx.sound.win();
         burst(hoop.x, hoop.y + 12);
         floatText = { x: hoop.x, y: hoop.y - 18, text: ball.hitRim ? '+1 進球！' : '+2 空心刷網!!', life: 1.0 };
+        ctx.scorePop?.(ball.hitRim ? '+1 進球！' : '+2 空心！', { sub: streak >= 3 ? `🔥 連進 ${streak} 球` : '', theme: ball.hitRim ? 'coral' : 'gold', duration: 850 });
         tipEl.textContent = streak >= 3 ? `🔥 連續進球 ${streak} 次！手感超燙！` : '漂亮進球！繼續挑戰下一球！';
       }
 

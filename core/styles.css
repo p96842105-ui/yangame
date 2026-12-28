@@ -1249,5 +1249,56 @@ body.playing-mode {
   white-space: nowrap;
 }
 
+/* ==========================================================================
+   BIG BOUNCY SCORE POP (大大的得分跳出特效)
+   ========================================================================== */
+.yg-score-pop {
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  z-index: 98;
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: ygScorePop 1.18s cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+}
+.yg-score-main {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 12vw, 84px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #FF7A59;
+  -webkit-text-stroke: 4px #FFFFFF;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 8px 16px rgba(46, 64, 46, 0.28));
+  white-space: nowrap;
+}
+.yg-score-sub {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2.5px solid #FFD166;
+  font-size: 16px;
+  font-weight: 800;
+  color: #422F21;
+  box-shadow: 0 6px 14px rgba(46, 64, 46, 0.18);
+  white-space: nowrap;
+}
+.yg-score-pop.is-gold .yg-score-main { color: #F59E0B; }
+.yg-score-pop.is-mint .yg-score-main { color: #219E7D; }
+.yg-score-pop.is-zero .yg-score-main { color: #846B58; }
+
+@keyframes ygScorePop {
+  0% { opacity: 0; transform: translate(-50%, -44%) scale(0.25) rotate(-8deg); }
+  22% { opacity: 1; transform: translate(-50%, -52%) scale(1.18) rotate(3deg); }
+  38% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-1deg); }
+  78% { opacity: 1; transform: translate(-50%, -56%) scale(1.02) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, -80%) scale(0.86) rotate(0deg); }
+}
+
+
 
 

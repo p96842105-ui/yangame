@@ -166,7 +166,9 @@ export function mount(container, ctx) {
           }
         }
       }
-      addScore(match.length * 10 + dropped * 15);
+      const gained = match.length * 10 + dropped * 15;
+      addScore(gained);
+      ctx.scorePop?.(`+${gained}！`, { sub: dropped ? `連掉 ${dropped} 顆！` : '', theme: dropped ? 'gold' : 'mint', duration: 750 });
       ctx.sound.bigEat();
     } else {
       ctx.sound.click();

@@ -66,7 +66,10 @@ export function mount(container, ctx) {
                 ctx.setBest(best);
               }
               ctx.sound.win();
+              ctx.scorePop?.(`${moves} 步通關！`, { sub: '全部配對完成！', theme: 'gold', duration: 1100 });
               msgEl.textContent = `🎉 全部配對成功！總共只用了 ${moves} 步！`;
+            } else {
+              ctx.scorePop?.('配對成功！', { theme: 'mint', duration: 680 });
             }
             render();
           } else {

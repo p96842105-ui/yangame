@@ -235,6 +235,7 @@ export function mount(container, ctx) {
         ctx.sound.win();
         burst(cupX, cupY);
         bannerEl.textContent = strokes === 1 ? '🎉 一桿進洞 Hole in One!!' : `✨ 進洞！本洞用了 ${strokes} 桿`;
+        ctx.scorePop?.(strokes === 1 ? '🎉 一桿進洞！' : `進洞！${strokes} 桿`, { theme: 'gold', duration: 1000 });
 
         clearTimeout(transitionTimer);
         transitionTimer = setTimeout(() => {
