@@ -24,6 +24,9 @@ export function mount(container, ctx) {
         <span style="opacity:0.35">·</span>
         <span style="color:var(--coral-shadow)">🏆 <span id="ds-best">${best}</span></span>
       </div>
+      <div id="ds-tip" style="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border);font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;">
+        ✏️ 在畫面上拖曳畫滑梯，再按「放下布丁！▶」
+      </div>
       <div style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:45;display:flex;gap:8px;">
         <button id="ds-drop" type="button" class="btn btn-coral">放下布丁！▶</button>
         <button id="ds-clear" type="button" class="btn btn-cream">重畫線條</button>
@@ -176,6 +179,20 @@ export function mount(container, ctx) {
   function render() {
     g.fillStyle = '#E8F8F5';
     g.fillRect(0, 0, W, H);
+
+    // Level 1 visual guide before player draws anything
+    if (lvlIdx === 0 && lines.length === 0 && state === 'draw') {
+      g.save();
+      g.strokeStyle = 'rgba(74, 168, 107, 0.38)';
+      g.lineWidth = 6;
+      g.setLineDash([10, 10]);
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(ball.x, ball.y + 30);
+      g.quadraticCurveTo((ball.x + cup.x) / 2, (ball.y + cup.y) / 2 + 24, cup.x, cup.y - 24);
+      g.stroke();
+      g.restore();
+    }
 
     // Draw cream slide lines
     g.strokeStyle = '#FF7A59';

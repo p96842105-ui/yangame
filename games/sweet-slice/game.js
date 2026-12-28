@@ -18,6 +18,9 @@ export function mount(container, ctx) {
         <span style="opacity:0.35">·</span>
         <span style="color:var(--coral-shadow)">🏆 <span id="sw-best">${best}</span></span>
       </div>
+      <div id="sw-tip" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;">
+        🔪 直接劃開飛起來的甜點得分 · 小心避開 💣！
+      </div>
       <div id="sw-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.88);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;z-index:55;">
         <div style="font-size:52px;line-height:1;">🔪</div>
         <h3 id="sw-ov-title" style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">切水果糖果秀</h3>

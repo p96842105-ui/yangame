@@ -16,6 +16,9 @@ export function mount(container, ctx) {
         <span style="opacity:0.35">·</span>
         <span style="color:var(--coral-shadow)">🏆 <span id="bb-best">${best}</span></span>
       </div>
+      <div id="bb-tip" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;">
+        👆 拖曳瞄準、放開發射，3 顆同色就消除！
+      </div>
       <div id="bb-overlay" class="hidden" style="position:absolute;inset:0;background:rgba(255,249,240,0.88);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;z-index:55;">
         <div style="font-size:52px;line-height:1;">🫧</div>
         <h3 id="bb-ov-title" style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">泡泡龍結束！</h3>
@@ -277,6 +280,10 @@ export function mount(container, ctx) {
       g.globalAlpha = 1;
       drawBubble(shooter.x, shooter.y, COLORS[currentColor]);
       drawBubble(shooter.x - 46, shooter.y + 8, COLORS[nextColor], 13);
+      g.fillStyle = '#647D63';
+      g.font = '700 11px Noto Sans TC, sans-serif';
+      g.textAlign = 'center';
+      g.fillText('下顆', shooter.x - 46, shooter.y + 32);
     }
 
     if (shot) drawBubble(shot.x, shot.y, COLORS[shot.color]);

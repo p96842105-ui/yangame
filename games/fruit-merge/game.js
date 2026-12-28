@@ -30,6 +30,10 @@ export function mount(container, ctx) {
         <span style="color:var(--coral-shadow)">🏆 <span id="fm-best">${best}</span></span>
       </div>
 
+      <div id="fm-tip" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;">
+        👆 左右拖曳瞄準，放開落下水果！同種碰撞變大顆
+      </div>
+
       <div id="fm-overlay" class="hidden" style="position:absolute;inset:0;background:rgba(255,249,240,0.86);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;z-index:55;">
         <div style="font-size:52px;line-height:1;">🍉</div>
         <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">水果罐滿出來啦！</h3>

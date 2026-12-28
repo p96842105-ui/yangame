@@ -47,6 +47,9 @@ export function mount(container, ctx) {
         <span style="opacity:0.35">·</span>
         <span style="color:var(--coral-shadow)">🏆 <span id="be-best">${bestSize}</span></span>
       </div>
+      <div id="be-tip" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.9);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;">
+        👆 移動滑鼠或拖曳螢幕吃小球、閃大球！
+      </div>
 
       <!-- Start / Game Over Overlay -->
       <div id="be-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.84);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;">
