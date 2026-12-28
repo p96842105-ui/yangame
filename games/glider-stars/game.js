@@ -22,11 +22,18 @@ export function mount(container, ctx) {
         <span style="color:var(--coral-shadow)">🏆 <span id="gl-best">${best}</span></span>
       </div>
 
-      <div id="gl-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.84);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;">
+      <div id="gl-tip" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;box-shadow:0 3px 10px rgba(74,55,40,0.1);">
+        按住俯衝加速 ↘ · 放開借風拉升 ↗
+      </div>
+
+      <div id="gl-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.88);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;">
         <div id="gl-ov-emoji" style="font-size:50px;line-height:1;">🪂</div>
         <h3 id="gl-ov-title" style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">雲端滑翔吃星星</h3>
-        <p id="gl-ov-desc" style="margin:0;max-width:320px;font-size:13px;color:var(--ink-muted);">
-          <strong>按住螢幕</strong>俯衝加速、<strong>放開</strong>優雅拉升滑翔！乘著上升氣流和彈跳雲朵，把天上的星星糖通通吃掉！
+        <p id="gl-ov-desc" style="margin:0;max-width:330px;font-size:14px;line-height:1.6;color:var(--ink-body);">
+          這不是連點遊戲！玩法像溜滑梯：<br>
+          <strong>1. 按住不放</strong> → 往下俯衝「存速度」<br>
+          <strong>2. 放開手指</strong> → 借著速度「往上升飛翔」<br>
+          撞到<strong>綠色氣流</strong>或<strong>底下的雲朵</strong>都會彈飛！
         </p>
         <button id="gl-start" type="button" class="btn btn-coral btn-lg">起飛滑翔！</button>
       </div>
@@ -39,6 +46,7 @@ export function mount(container, ctx) {
   const starsEl = container.querySelector('#gl-stars');
   const distEl = container.querySelector('#gl-dist');
   const bestEl = container.querySelector('#gl-best');
+  const tipEl = container.querySelector('#gl-tip');
   const overlay = container.querySelector('#gl-overlay');
   const ovEmoji = container.querySelector('#gl-ov-emoji');
   const ovTitle = container.querySelector('#gl-ov-title');
@@ -163,12 +171,19 @@ export function mount(container, ctx) {
     // Aerodynamic glide physics:
     // Diving increases downward velocity and horizontal speed; releasing converts speed into upward lift!
     if (diving) {
-      glider.vy += 680 * dt;
-      glider.vx = clamp(glider.vx + 220 * dt, 175, 440);
+      glider.vy += 640 * dt;
+      glider.vx = clamp(glider.vx + 280 * dt, 180, 460);
+      tipEl.textContent = '↘ 俯衝加速中…（存夠速度就放開！）';
+      tipEl.style.borderColor = '#FF7A59';
+      tipEl.style.color = '#DF5A3A';
     } else {
-      const lift = clamp((glider.vx - 150) * 1.45, 0, 390);
-      glider.vy += (290 - lift) * dt;
-      glider.vx = clamp(glider.vx - 55 * dt, 165, 420);
+      const lift = clamp((glider.vx - 140) * 2.2, 0, 520);
+      glider.vy += (230 - lift) * dt;
+      glider.vx = clamp(glider.vx - 62 * dt, 165, 450);
+      const rising = glider.vx > 245;
+      tipEl.textContent = rising ? '↗ 滑翔爬升中！快去吃星星' : '↘ 速度不夠囉！按住俯衝加速';
+      tipEl.style.borderColor = rising ? '#38C6A0' : '#FFD166';
+      tipEl.style.color = rising ? '#1B8265' : '#9A6700';
     }
     glider.vy = clamp(glider.vy, -360, 420);
 
