@@ -847,6 +847,7 @@ export function mount(container, ctx) {
   canvas.addEventListener('touchstart', onTouchStart, { passive: true });
   canvas.addEventListener('touchmove', onTouchMove, { passive: false });
   canvas.addEventListener('touchend', onTouchEnd, { passive: true });
+  canvas.addEventListener('touchcancel', onTouchEnd, { passive: true });
   startBtn.addEventListener('click', startGame);
 
   resetGame();

@@ -39,11 +39,18 @@ export function mount(container, ctx) {
   resize();
 
   let phase = 'idle'; // idle | ready | pumping | popped | banked
-  let size = 45;
-  let burstLimit = 175;
+  let fill = 0; // normalized 0..1+ independent of screen size
+  let size = 48; // visual radius derived from fill & screen size
+  let burstLimit = 0.8; // normalized threshold
   let currentPts = 0;
   let particles = [];
   let rafId = null, lastTime = 0, nextTimer = null;
+
+  function calcSize() {
+    const minR = Math.max(36, Math.min(W, H) * 0.11);
+    const maxR = Math.min(W, H) * 0.36;
+    return minR + fill * (maxR - minR);
+  }
 
   const party = createPartyController(wrap, ctx, {
     title: '膽小鬼氣球充氣機',
@@ -53,10 +60,10 @@ export function mount(container, ctx) {
     defaultRounds: 3,
     roundOptions: [3, 5],
     onStartTurn(player) {
-      size = 48;
-      // Random hidden burst threshold so every turn is suspenseful!
-      const maxR = Math.min(W, H) * 0.34;
-      burstLimit = maxR * (0.58 + Math.random() * 0.42);
+      fill = 0;
+      size = calcSize();
+      // Random hidden burst threshold (normalized 0.38..1.0) so every screen size is fair!
+      burstLimit = 0.38 + Math.random() * 0.62;
       currentPts = 0;
       phase = 'ready';
       hudEl.textContent = party.getHUDText();
@@ -74,9 +81,10 @@ export function mount(container, ctx) {
 
   function update(dt) {
     if (phase === 'pumping') {
-      size += (52 + size * 0.35) * dt;
-      currentPts = Math.round((size - 48) * 1.4);
-      if (size >= burstLimit) {
+      fill += (0.34 + fill * 0.35) * dt;
+      size = calcSize();
+      currentPts = Math.round(fill * 200);
+      if (fill >= burstLimit) {
         phase = 'popped';
         const p = party.currentPlayer();
         ctx.sound.gameOver();
@@ -113,7 +121,8 @@ export function mount(container, ctx) {
     const cy = H * 0.48;
 
     if (p && phase !== 'popped' && phase !== 'idle') {
-      const dangerRatio = Math.max(0, (size - 48) / (burstLimit - 48));
+      size = calcSize();
+      const dangerRatio = Math.max(0, fill / Math.max(0.01, burstLimit));
       const shake = phase === 'pumping' && dangerRatio > 0.55 ? (Math.random() - 0.5) * dangerRatio * 9 : 0;
 
       g.save();
@@ -220,6 +229,7 @@ export function mount(container, ctx) {
 
   canvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
   window.addEventListener('resize', resize);
 
   party.showSetup();
@@ -230,6 +240,7 @@ export function mount(container, ctx) {
     cancelAnimationFrame(rafId);
     clearTimeout(nextTimer);
     window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
     window.removeEventListener('resize', resize);
   };
 }

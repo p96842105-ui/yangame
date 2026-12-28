@@ -368,10 +368,14 @@ export function mount(container, ctx) {
     }
   }
 
+  function onCancel() { drag.active = false; }
+  function onResize() { resize(); setupRound(false); }
+
   canvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
-  window.addEventListener('resize', () => { resize(); setupRound(false); });
+  window.addEventListener('pointercancel', onCancel);
+  window.addEventListener('resize', onResize);
 
   setupRound(true);
   lastTime = performance.now();
@@ -381,5 +385,7 @@ export function mount(container, ctx) {
     cancelAnimationFrame(rafId);
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('resize', onResize);
   };
 }

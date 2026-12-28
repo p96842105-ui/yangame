@@ -27,6 +27,7 @@ export function mount(container, ctx) {
 
   let W = 600, H = 700, dpr = 1;
   function resize() {
+    const oldW = W, oldH = H;
     const r = wrap.getBoundingClientRect();
     W = Math.max(300, r.width);
     H = Math.max(300, r.height);
@@ -34,6 +35,13 @@ export function mount(container, ctx) {
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (stack && stack.length) {
+      const dx = (W - oldW) / 2;
+      const dy = H - oldH;
+      for (const s of stack) { s.x += dx; s.y += dy; }
+      swing.x += dx;
+      if (dropping) { dropping.x += dx; dropping.y += dy; }
+    }
   }
   resize();
 

@@ -36,6 +36,9 @@ export function mount(container, ctx) {
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (frog && (phase === 'ready' || phase === 'charging')) {
+      frog.y = pondY() - 14;
+    }
   }
   resize();
 
@@ -283,6 +286,7 @@ export function mount(container, ctx) {
 
   canvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
   window.addEventListener('resize', resize);
 
   party.showSetup();
@@ -293,6 +297,7 @@ export function mount(container, ctx) {
     cancelAnimationFrame(rafId);
     clearTimeout(nextTimer);
     window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
     window.removeEventListener('resize', resize);
   };
 }

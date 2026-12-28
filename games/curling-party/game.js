@@ -286,9 +286,12 @@ export function mount(container, ctx) {
     }
   }
 
+  function onCancel() { drag.active = false; }
+
   canvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onCancel);
   window.addEventListener('resize', resize);
 
   party.showSetup();
@@ -299,6 +302,7 @@ export function mount(container, ctx) {
     cancelAnimationFrame(rafId);
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
     window.removeEventListener('resize', resize);
   };
 }

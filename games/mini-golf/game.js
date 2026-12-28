@@ -449,10 +449,21 @@ export function mount(container, ctx) {
     }
   }
 
+  function onCancel() { drag.active = false; }
+  function onResize() {
+    const oldC = { ...course };
+    resize();
+    if (oldC.w > 0 && oldC.h > 0) {
+      ball.x = course.x + ((ball.x - oldC.x) / oldC.w) * course.w;
+      ball.y = course.y + ((ball.y - oldC.y) / oldC.h) * course.h;
+    }
+  }
+
   canvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
-  window.addEventListener('resize', () => { resize(); loadHole(holeIdx); });
+  window.addEventListener('pointercancel', onCancel);
+  window.addEventListener('resize', onResize);
   againBtn.addEventListener('click', () => {
     ctx.sound.click();
     totalStrokes = 0;
@@ -469,5 +480,7 @@ export function mount(container, ctx) {
     clearTimeout(transitionTimer);
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('resize', onResize);
   };
 }

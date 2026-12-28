@@ -156,23 +156,35 @@ export function createPartyController(hostEl, ctx, opts) {
     if (winner.score > bestPrev) ctx.setBest(winner.score);
 
     const medals = ['👑 第 1 名', '🥈 第 2 名', '🥉 第 3 名', '✨ 第 4 名'];
+    const topScore = winner.score;
+    const winners = ranked.filter((p) => p.score === topScore);
+    const headline = playerCount === 1
+      ? `挑戰完成！總分 ${winner.score}`
+      : winners.length > 1
+        ? `平手冠軍：${winners.map((p) => `${p.emoji} ${p.short}`).join('、')}！`
+        : `冠軍：${winner.emoji} ${winner.name}！`;
+    let rankIdx = 0;
     overlay.style.display = 'flex';
     overlay.innerHTML = `
       <div style="width:100%;max-width:440px;background:#FFFFFF;border:3.5px solid #FFD166;border-radius:28px;padding:24px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.18);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
         <div style="font-size:52px;line-height:1;">🏆</div>
         <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">
-          ${playerCount === 1 ? `挑戰完成！總分 ${winner.score}` : `冠軍：${winner.emoji} ${winner.name}！`}
+          ${headline}
         </h3>
         <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
-          ${ranked.map((p, i) => `
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:16px;background:${p.bg};border:2px solid ${i === 0 ? '#FFD166' : 'rgba(122,82,48,0.12)'};">
+          ${ranked.map((p, i) => {
+            if (i > 0 && p.score < ranked[i - 1].score) rankIdx = i;
+            const isTop = p.score === topScore;
+            return `
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:16px;background:${p.bg};border:2px solid ${isTop ? '#FFD166' : 'rgba(122,82,48,0.12)'};">
               <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;">
-                <span>${medals[i] || ''}</span>
+                <span>${medals[rankIdx] || ''}</span>
                 <span>${p.emoji} ${p.name}</span>
               </div>
               <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:${p.stroke};">${p.score} 分</div>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:4px;">
           <button id="pt-rematch" type="button" class="btn btn-coral btn-lg">再玩一場！</button>

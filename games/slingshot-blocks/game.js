@@ -481,10 +481,20 @@ export function mount(container, ctx) {
     }
   }
 
+  function onCancel() {
+    if (!drag.active || !bird) return;
+    drag.active = false;
+    const s = slingPos();
+    bird.x = s.x;
+    bird.y = s.y;
+  }
+  function onResize() { resize(); loadLevel(lvlIdx); }
+
   canvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
-  window.addEventListener('resize', () => { resize(); loadLevel(lvlIdx); });
+  window.addEventListener('pointercancel', onCancel);
+  window.addEventListener('resize', onResize);
   againBtn.addEventListener('click', () => {
     ctx.sound.click();
     if (lvlIdx + 1 >= LEVELS.length && targets.every((t) => t.popped)) {
@@ -504,5 +514,7 @@ export function mount(container, ctx) {
     clearTimeout(nextTimer);
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('resize', onResize);
   };
 }

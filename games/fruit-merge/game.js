@@ -358,7 +358,7 @@ export function mount(container, ctx) {
   canvas.addEventListener('pointermove', setAimFromEvent);
   canvas.addEventListener('pointerdown', (e) => { setAimFromEvent(e); });
   canvas.addEventListener('pointerup', (e) => { setAimFromEvent(e); dropFruit(); });
-  window.addEventListener('resize', () => { resize(); });
+  window.addEventListener('resize', resize);
   againBtn.addEventListener('click', () => { ctx.sound.click(); reset(); });
 
   reset();
@@ -367,5 +367,6 @@ export function mount(container, ctx) {
 
   return () => {
     cancelAnimationFrame(rafId);
+    window.removeEventListener('resize', resize);
   };
 }

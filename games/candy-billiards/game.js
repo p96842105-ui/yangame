@@ -389,10 +389,24 @@ export function mount(container, ctx) {
     }
   }
 
+  function onCancel() { drag.active = false; }
+  function onResize() {
+    const oldT = { ...table };
+    resize();
+    if (oldT.w > 0 && oldT.h > 0) {
+      for (const b of balls) {
+        if (b.potted) continue;
+        b.x = table.x + ((b.x - oldT.x) / oldT.w) * table.w;
+        b.y = table.y + ((b.y - oldT.y) / oldT.h) * table.h;
+      }
+    }
+  }
+
   canvas.addEventListener('pointerdown', onDown);
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
-  window.addEventListener('resize', () => { resize(); resetTable(); });
+  window.addEventListener('pointercancel', onCancel);
+  window.addEventListener('resize', onResize);
   againBtn.addEventListener('click', () => { ctx.sound.click(); resetTable(); });
 
   resetTable();
@@ -403,5 +417,7 @@ export function mount(container, ctx) {
     cancelAnimationFrame(rafId);
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('resize', onResize);
   };
 }

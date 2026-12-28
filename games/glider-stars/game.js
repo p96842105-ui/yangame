@@ -431,6 +431,7 @@ export function mount(container, ctx) {
 
   window.addEventListener('resize', resize);
   window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   canvas.addEventListener('pointerdown', onDown);
@@ -444,6 +445,7 @@ export function mount(container, ctx) {
     cancelAnimationFrame(rafId);
     window.removeEventListener('resize', resize);
     window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
   };

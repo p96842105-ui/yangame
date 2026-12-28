@@ -153,19 +153,24 @@ export function mount(container, ctx) {
   let sx = 0;
   let sy = 0;
   let dragging = false;
-  boardEl.addEventListener('pointerdown', (e) => {
+  function onPointerDown(e) {
     dragging = true;
     sx = e.clientX;
     sy = e.clientY;
-  });
-  boardEl.addEventListener('pointerup', (e) => {
+  }
+  function onPointerUp(e) {
     if (!dragging) return;
     dragging = false;
     const dx = e.clientX - sx;
     const dy = e.clientY - sy;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
     move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
-  });
+  }
+  function onPointerCancel() { dragging = false; }
+
+  boardEl.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerCancel);
 
   container.querySelectorAll('[data-dir]').forEach((b) => {
     b.addEventListener('click', () => move(b.dataset.dir));
@@ -176,5 +181,9 @@ export function mount(container, ctx) {
   spawn();
   render();
 
-  return () => window.removeEventListener('keydown', onKey);
+  return () => {
+    window.removeEventListener('keydown', onKey);
+    window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerCancel);
+  };
 }
