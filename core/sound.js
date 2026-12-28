@@ -52,16 +52,29 @@ export const sound = {
     tone(420, 0.08, 'sine', 0.13, 680);
   },
   bigEat() {
-    tone(360, 0.12, 'triangle', 0.16, 780);
-    setTimeout(() => tone(680, 0.12, 'sine', 0.13, 980), 60);
+    tone(380, 0.11, 'triangle', 0.16, 820);
+    setTimeout(() => tone(720, 0.13, 'sine', 0.14, 1080), 55);
   },
   win() {
-    [523, 659, 784, 1046].forEach((f, i) => {
-      setTimeout(() => tone(f, 0.14, 'triangle', 0.13), i * 80);
+    [523, 659, 784, 1046, 1318].forEach((f, i) => {
+      setTimeout(() => tone(f, 0.16, i === 4 ? 'sine' : 'triangle', 0.13), i * 70);
+    });
+  },
+  firework() {
+    // Whistle up + festive crackle bursts!
+    tone(520, 0.18, 'sine', 0.08, 1280);
+    [0, 170, 340].forEach((delay, idx) => {
+      setTimeout(() => {
+        const base = 780 + idx * 140;
+        tone(base, 0.16, 'triangle', 0.14, base * 0.45);
+        tone(base * 1.5, 0.12, 'sine', 0.09, base * 1.9);
+      }, 150 + delay);
     });
   },
   gameOver() {
-    tone(340, 0.18, 'sawtooth', 0.1, 180);
-    setTimeout(() => tone(210, 0.25, 'triangle', 0.12, 130), 140);
+    // Playful comic wah-wah flop!
+    tone(360, 0.16, 'sawtooth', 0.09, 260);
+    setTimeout(() => tone(310, 0.16, 'triangle', 0.11, 210), 130);
+    setTimeout(() => tone(240, 0.3, 'triangle', 0.12, 115), 260);
   }
 };

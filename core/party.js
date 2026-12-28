@@ -3,6 +3,7 @@
 // ============================================================================
 import { loadJSON, saveJSON, qualifiesTop3, addLeaderboardEntry, getLastPlayerName, setLastPlayerName } from './storage.js';
 import { renderTop3ListHTML } from './leaderboard-ui.js';
+import { triggerFireworksFX } from './effects.js';
 
 export const PLAYERS_PRESET = [
   { id: 0, name: '1P 小熊', short: '1P', emoji: '🐻', color: '#FF7A59', bg: '#FFE8D6', stroke: '#DF5A3A' },
@@ -10,6 +11,62 @@ export const PLAYERS_PRESET = [
   { id: 2, name: '3P 小貓', short: '3P', emoji: '🐱', color: '#38C6A0', bg: '#E0F9F1', stroke: '#219E7D' },
   { id: 3, name: '4P 小雞', short: '4P', emoji: '🐥', color: '#F2B705', bg: '#FFF6D6', stroke: '#C9961A' }
 ];
+
+const PENALTY_DARES = [
+  '🐱 學貓叫「喵～」3 秒',
+  '🥤 幫大家倒杯水',
+  '😜 做鬼臉定格 3 秒',
+  '👏 幫冠軍鼓掌歡呼 5 秒',
+  '🫶 跟大家比一個超大愛心',
+  '🐻 學小熊揮手說「我下次會贏！」',
+  '😄 講一個超冷小笑話',
+  '✨ 稱讚右手邊的人一句話'
+];
+
+function openPenaltyWheel(loser, sound) {
+  const backdrop = document.createElement('div');
+  backdrop.className = 'lb-backdrop';
+  backdrop.innerHTML = `
+    <div class="lb-card lb-entry-card" role="dialog" aria-modal="true" aria-label="小懲罰轉盤">
+      <div class="lb-celebrate">🎡</div>
+      <h3 class="lb-title" style="text-align:center;">輪到 ${loser.emoji} ${loser.name} 抽任務！</h3>
+      <div id="pw-result" class="pw-wheel-box">點下面開始轉動！</div>
+      <div class="lb-btn-row">
+        <button type="button" class="btn btn-cream pw-close">完成關閉</button>
+        <button type="button" class="btn btn-coral pw-spin">轉動轉盤！🎲</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const resEl = backdrop.querySelector('#pw-result');
+  const spinBtn = backdrop.querySelector('.pw-spin');
+  let timer = null;
+
+  const spin = () => {
+    clearInterval(timer);
+    spinBtn.disabled = true;
+    let ticks = 0;
+    timer = setInterval(() => {
+      resEl.textContent = PENALTY_DARES[Math.floor(Math.random() * PENALTY_DARES.length)];
+      if (sound) sound.click();
+      ticks += 1;
+      if (ticks >= 14) {
+        clearInterval(timer);
+        const pick = PENALTY_DARES[Math.floor(Math.random() * PENALTY_DARES.length)];
+        resEl.textContent = pick;
+        if (sound) sound.bigEat();
+        spinBtn.disabled = false;
+        spinBtn.textContent = '再轉一次 ↻';
+      }
+    }, 85);
+  };
+
+  spinBtn.addEventListener('click', spin);
+  const close = () => { clearInterval(timer); backdrop.remove(); };
+  backdrop.querySelector('.pw-close').addEventListener('click', close);
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+}
 
 export function createPartyController(hostEl, ctx, opts) {
   const {
@@ -212,12 +269,18 @@ export function createPartyController(hostEl, ctx, opts) {
     const gameMeta = ctx.game || { id: '', title, emoji, bestFormat: (v) => `最高 ${v} 分` };
     const madeTop3 = Boolean(gameMeta.id) && qualifiesTop3(gameMeta.id, winner.score);
     const defaultNick = (playerCount === 1 ? getLastPlayerName() : `${winner.name}`) || winner.name;
+    const isBrawl = Boolean(ctx.brawl);
+
+    if (madeTop3) {
+      triggerFireworksFX();
+      if (ctx.sound && ctx.sound.firework) ctx.sound.firework();
+    }
 
     let rankIdx = 0;
     overlay.style.display = 'flex';
     overlay.innerHTML = `
       <div style="width:100%;max-width:440px;background:#FFFFFF;border:3.5px solid #FFD166;border-radius:28px;padding:22px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.18);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
-        <div style="font-size:48px;line-height:1;">🏆</div>
+        <div style="font-size:48px;line-height:1;">${madeTop3 ? '🎆' : '🏆'}</div>
         <div>
           <h3 style="margin:0;font-family:var(--font-display);font-size:25px;color:var(--ink);">${headline}</h3>
           ${hypeSub ? `<div style="margin-top:4px;font-size:13px;font-weight:800;color:var(--coral-shadow);">${hypeSub}</div>` : ''}
@@ -241,7 +304,7 @@ export function createPartyController(hostEl, ctx, opts) {
         </div>
         ${madeTop3 ? `
           <div id="pt-top3-save-box" style="width:100%;background:#FFF8EE;border:2px solid #F4B9A5;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;">
-            <div style="font-size:12.5px;font-weight:800;color:var(--coral-shadow);">🎉 打進本機前三名！留下你的大名吧：</div>
+            <div style="font-size:12.5px;font-weight:800;color:var(--coral-shadow);">🎆 打進本機前三名！留下你的大名吧：</div>
             <div style="display:flex;gap:6px;">
               <input id="pt-top3-name" type="text" maxlength="12" class="lb-input" style="flex:1;padding:8px 10px;font-size:14px;" placeholder="輸入暱稱" value="${defaultNick}" />
               <button id="pt-top3-btn" type="button" class="btn btn-coral" style="white-space:nowrap;padding:8px 12px;">登記 ✨</button>
@@ -254,10 +317,19 @@ export function createPartyController(hostEl, ctx, opts) {
             <div id="pt-top3-list">${renderTop3ListHTML(gameMeta)}</div>
           </div>
         ` : ''}
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:2px;">
-          <button id="pt-rematch" type="button" class="btn btn-coral btn-lg">再戰一場！</button>
-          <button id="pt-reconfig" type="button" class="btn btn-sunny btn-lg">改人數設定</button>
-        </div>
+        ${playerCount > 1 ? `
+          <button id="pt-penalty-btn" type="button" class="btn btn-sunny" style="width:100%;">🎡 最後一名抽小懲罰轉盤</button>
+        ` : ''}
+        ${isBrawl ? `
+          <button id="pt-brawl-next" type="button" class="btn btn-coral btn-lg" style="width:100%;">
+            ${ctx.brawl.step < ctx.brawl.total ? `下一場亂鬥 (${ctx.brawl.step + 1}/${ctx.brawl.total}) ▶` : '看亂鬥總冠軍！👑'}
+          </button>
+        ` : `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:2px;">
+            <button id="pt-rematch" type="button" class="btn btn-coral btn-lg">再戰一場！</button>
+            <button id="pt-reconfig" type="button" class="btn btn-sunny btn-lg">改人數設定</button>
+          </div>
+        `}
         <button id="pt-podium-lobby" type="button" class="btn btn-cream" style="width:100%;">← 返回大廳</button>
       </div>
     `;
@@ -272,7 +344,9 @@ export function createPartyController(hostEl, ctx, opts) {
         setLastPlayerName(nick);
         addLeaderboardEntry(gameMeta.id, winner.score, nick);
         if (ctx.markSessionSaved) ctx.markSessionSaved();
-        ctx.sound.win();
+        triggerFireworksFX();
+        if (ctx.sound && ctx.sound.firework) ctx.sound.firework();
+        else ctx.sound.win();
         const safeNick = nick.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         if (saveBox) saveBox.innerHTML = `<div style="font-size:13px;font-weight:800;color:var(--mint-ink);">✅ 已幫「${safeNick}」登記上本機前三名！</div>`;
         if (listBox) listBox.innerHTML = renderTop3ListHTML(gameMeta);
@@ -281,8 +355,22 @@ export function createPartyController(hostEl, ctx, opts) {
       nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doSave(); });
     }
 
-    overlay.querySelector('#pt-rematch').addEventListener('click', () => { ctx.sound.click(); startMatch(); });
-    overlay.querySelector('#pt-reconfig').addEventListener('click', () => { ctx.sound.click(); showSetup(); });
+    const penaltyBtn = overlay.querySelector('#pt-penalty-btn');
+    if (penaltyBtn) {
+      penaltyBtn.addEventListener('click', () => {
+        ctx.sound.click();
+        openPenaltyWheel(ranked[ranked.length - 1], ctx.sound);
+      });
+    }
+
+    const brawlBtn = overlay.querySelector('#pt-brawl-next');
+    if (brawlBtn && ctx.onBrawlFinish) {
+      brawlBtn.addEventListener('click', () => { ctx.sound.click(); ctx.onBrawlFinish(ranked); });
+    }
+    const rematchBtn = overlay.querySelector('#pt-rematch');
+    if (rematchBtn) rematchBtn.addEventListener('click', () => { ctx.sound.click(); startMatch(); });
+    const reconfigBtn = overlay.querySelector('#pt-reconfig');
+    if (reconfigBtn) reconfigBtn.addEventListener('click', () => { ctx.sound.click(); showSetup(); });
     overlay.querySelector('#pt-podium-lobby').addEventListener('click', () => { ctx.sound.click(); ctx.exitToLobby(); });
   }
 

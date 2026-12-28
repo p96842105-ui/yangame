@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4E6"/><stop offset="100%" stop-color="#FFE8F0"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <!-- Plate -->
+  <ellipse cx="200" cy="236" rx="126" ry="26" fill="#FFFFFF" stroke="#E4C9A8" stroke-width="5"/>
+  <!-- Cute mystery dome -->
+  <path d="M108 228 A92 92 0 0 1 292 228 Z" fill="#FFFDF7" stroke="#FF9EB8" stroke-width="6"/>
+  <circle cx="200" cy="126" r="14" fill="#FFD166" stroke="#C9961A" stroke-width="4"/>
+  <!-- Question mark + sparkles -->
+  <text x="200" y="206" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="68" fill="#FF7A59">?</text>
+  <circle cx="76" cy="96" r="10" fill="#FFD166"/><circle cx="328" cy="108" r="10" fill="#38C6A0"/>
+  <circle cx="88" cy="190" r="7" fill="#FF8FAB"/><circle cx="318" cy="190" r="7" fill="#5AB9EA"/>
+</svg>

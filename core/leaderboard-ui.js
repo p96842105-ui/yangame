@@ -8,6 +8,7 @@ import {
   getLastPlayerName,
   setLastPlayerName
 } from './storage.js';
+import { triggerFireworksFX } from './effects.js';
 
 const MEDALS = ['🥇', '🥈', '🥉'];
 
@@ -75,12 +76,15 @@ export function promptTop3Entry(game, score, { sound, defaultName, onDone } = {}
   const rank = Math.min(3, predictRank(game.id, score));
   const initialName = (defaultName || getLastPlayerName() || '').slice(0, 12);
 
+  triggerFireworksFX();
+  if (sound && sound.firework) sound.firework();
+
   const backdrop = document.createElement('div');
   backdrop.className = 'lb-backdrop';
   backdrop.innerHTML = `
     <div class="lb-card lb-entry-card" role="dialog" aria-modal="true" aria-label="恭喜打進本機前三名">
       <div class="lb-celebrate">${MEDALS[rank - 1] || '🏆'}</div>
-      <h3 class="lb-title" style="text-align:center;">恭喜打進第 ${rank} 名！</h3>
+      <h3 class="lb-title" style="text-align:center;">🎆 恭喜打進第 ${rank} 名！</h3>
       <div class="lb-new-score">${escapeHTML(formatScore(game, score))}</div>
       <p class="lb-sub">留下你的名字，記在 <strong>${escapeHTML(game.title)}</strong> 的本機前三名！</p>
       <input
@@ -113,7 +117,9 @@ export function promptTop3Entry(game, score, { sound, defaultName, onDone } = {}
     const name = input.value.trim() || '無名小可愛';
     setLastPlayerName(name);
     addLeaderboardEntry(game.id, score, name);
-    if (sound) sound.win();
+    triggerFireworksFX();
+    if (sound && sound.firework) sound.firework();
+    else if (sound) sound.win();
     finish(true);
   };
 

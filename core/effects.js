@@ -89,3 +89,64 @@ export function triggerLoseFX() {
   layer.appendChild(badge);
   setTimeout(() => badge.remove(), 900);
 }
+
+// Grand multi-burst fireworks celebration for hitting Local Top 3!
+let lastFireworkAt = 0;
+export function triggerFireworksFX() {
+  const now = performance.now();
+  if (now - lastFireworkAt < 900) return;
+  lastFireworkAt = now;
+
+  const layer = ensureLayer();
+  const palettes = [
+    ['#FFD166', '#FF7A59', '#FFFFFF'],
+    ['#38C6A0', '#5AB9EA', '#FFF59D'],
+    ['#FF7597', '#FFD166', '#C7CEEA'],
+    ['#FF9EB8', '#4AA86B', '#FFFFFF']
+  ];
+  const centers = [
+    { x: 24, y: 32, delay: 0 },
+    { x: 76, y: 28, delay: 220 },
+    { x: 50, y: 24, delay: 440 },
+    { x: 34, y: 44, delay: 680 },
+    { x: 68, y: 42, delay: 900 }
+  ];
+
+  centers.forEach((c, idx) => {
+    setTimeout(() => {
+      const colors = palettes[idx % palettes.length];
+      // Bright flash ring at burst center
+      const ring = document.createElement('div');
+      ring.className = 'yg-fw-ring';
+      ring.style.left = `${c.x}%`;
+      ring.style.top = `${c.y}%`;
+      ring.style.borderColor = colors[0];
+      layer.appendChild(ring);
+      setTimeout(() => ring.remove(), 750);
+
+      // Radial firework sparks
+      const sparks = 22;
+      for (let i = 0; i < sparks; i++) {
+        const s = document.createElement('span');
+        s.className = 'yg-fw-spark';
+        const angle = (i / sparks) * Math.PI * 2 + (Math.random() - 0.5) * 0.16;
+        const dist = 75 + Math.random() * 115;
+        s.style.left = `${c.x}%`;
+        s.style.top = `${c.y}%`;
+        s.style.background = colors[i % colors.length];
+        s.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+        s.style.setProperty('--fx', `${Math.cos(angle) * dist}px`);
+        s.style.setProperty('--fy', `${Math.sin(angle) * dist}px`);
+        layer.appendChild(s);
+        setTimeout(() => s.remove(), 1100);
+      }
+    }, c.delay);
+  });
+
+  // Top-3 celebratory badge pop
+  const banner = document.createElement('div');
+  banner.className = 'yg-fx-emoji-pop is-win';
+  banner.textContent = '🎆';
+  layer.appendChild(banner);
+  setTimeout(() => banner.remove(), 1200);
+}

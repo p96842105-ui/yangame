@@ -2,7 +2,7 @@
 import { CATEGORIES, GAMES } from '../games/registry.js';
 import { sound } from './sound.js';
 import { loadJSON, saveJSON, getBestScore, setBestScore, qualifiesTop3, isBetterScore } from './storage.js';
-import { triggerWinFX, triggerLoseFX } from './effects.js';
+import { triggerWinFX, triggerLoseFX, triggerFireworksFX } from './effects.js';
 import { showLeaderboardModal, promptTop3Entry } from './leaderboard-ui.js';
 
 const FAV_KEY = 'yangame_favorites_v1';
@@ -18,7 +18,8 @@ const state = {
   activeGameId: null,
   destroyActiveGame: null,
   sessionBest: null,
-  sessionSaved: false
+  sessionSaved: false,
+  brawl: null
 };
 
 let toastTimer = null;
@@ -249,6 +250,9 @@ function finishExitToLobby() {
   state.activeGameId = null;
   state.sessionBest = null;
   state.sessionSaved = false;
+  state.brawl = null;
+  const bp = document.getElementById('brawl-pill');
+  if (bp) bp.remove();
   document.body.classList.remove('playing-mode');
   document.getElementById('stage-view').classList.add('hidden');
   document.getElementById('lobby-header').classList.remove('hidden');
@@ -279,9 +283,72 @@ function exitToLobby() {
   finishExitToLobby();
 }
 
-function launchGame(gameId) {
+function showBrawlSummary(scoresMap) {
+  triggerFireworksFX();
+  sound.firework();
+  const ranked = Object.values(scoresMap).sort((a, b) => b.total - a.total);
+  const winner = ranked[0];
+  const medals = ['👑', '🥈', '🥉', '✨'];
+  const backdrop = document.createElement('div');
+  backdrop.className = 'lb-backdrop';
+  backdrop.innerHTML = `
+    <div class="lb-card lb-entry-card" role="dialog" aria-modal="true" aria-label="派對亂鬥總冠軍">
+      <div class="lb-celebrate">🎆</div>
+      <div class="lb-kicker">🎲 3 關派對亂鬥 · 最終結果</div>
+      <h3 class="lb-title" style="text-align:center;">總冠軍：${winner.emoji} ${winner.name}！</h3>
+      <div class="lb-list">
+        ${ranked.map((p, i) => `
+          <div class="lb-row ${i === 0 ? 'is-first' : ''}">
+            <div class="lb-left">
+              <span class="lb-medal">${medals[i] || ''}</span>
+              <span class="lb-name">${p.emoji} ${p.name}</span>
+            </div>
+            <span class="lb-score">${p.total} 分</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="lb-btn-row">
+        <button type="button" class="btn btn-cream brawl-home">← 回大廳</button>
+        <button type="button" class="btn btn-coral brawl-again">再亂鬥一次！🎲</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+  backdrop.querySelector('.brawl-home').addEventListener('click', () => {
+    sound.click();
+    backdrop.remove();
+    finishExitToLobby();
+  });
+  backdrop.querySelector('.brawl-again').addEventListener('click', () => {
+    sound.click();
+    backdrop.remove();
+    startPartyBrawl();
+  });
+}
+
+function startPartyBrawl() {
+  const pool = GAMES.filter((g) => g.category === 'party' && g.status === 'playable');
+  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+  if (!shuffled.length) return;
+  state.brawl = {
+    queue: shuffled.map((g) => g.id),
+    step: 1,
+    total: shuffled.length,
+    scores: {}
+  };
+  showToast(`🎲 派對亂鬥：${shuffled.map((g) => g.emoji + g.title).join(' → ')}`);
+  launchGame(state.brawl.queue[0], true);
+}
+
+function launchGame(gameId, keepBrawl = false) {
   const game = GAMES.find((g) => g.id === gameId);
   if (!game || game.status !== 'playable' || !game.module) return;
+
+  if (!keepBrawl) {
+    state.brawl = null;
+    const bp = document.getElementById('brawl-pill');
+    if (bp) bp.remove();
+  }
 
   closeDrawer();
   if (state.destroyActiveGame) {
@@ -306,13 +373,27 @@ function launchGame(gameId) {
   mountEl.innerHTML = '';
   mountEl.classList.toggle('edge-to-edge', Boolean(game.edgeToEdge));
 
+  let brawlPill = document.getElementById('brawl-pill');
+  if (state.brawl) {
+    if (!brawlPill) {
+      brawlPill = document.createElement('div');
+      brawlPill.id = 'brawl-pill';
+      brawlPill.className = 'brawl-pill';
+      document.body.appendChild(brawlPill);
+    }
+    brawlPill.textContent = `🎲 亂鬥第 ${state.brawl.step}/${state.brawl.total} 關`;
+  } else if (brawlPill) {
+    brawlPill.remove();
+  }
+
   try {
-    // Wrap sound so every win/gameOver across all 25 games gets juicy FX automatically!
+    // Wrap sound so every win/gameOver across all games gets juicy FX automatically!
     const wrappedSound = {
       click: () => sound.click(),
       pop: () => sound.pop(),
       bigEat: () => sound.bigEat(),
       win: () => { sound.win(); triggerWinFX(); },
+      firework: () => { sound.firework(); triggerFireworksFX(); },
       gameOver: () => { sound.gameOver(); triggerLoseFX(); },
       toggleMute: () => sound.toggleMute(),
       isMuted: () => sound.isMuted()
@@ -322,6 +403,25 @@ function launchGame(gameId) {
       game,
       sound: wrappedSound,
       showToast,
+      brawl: state.brawl ? { step: state.brawl.step, total: state.brawl.total } : null,
+      onBrawlFinish: (rankedPlayers) => {
+        if (!state.brawl) return;
+        for (const p of rankedPlayers) {
+          const prev = state.brawl.scores[p.id] || { id: p.id, name: p.name, emoji: p.emoji, total: 0 };
+          prev.total += p.score;
+          state.brawl.scores[p.id] = prev;
+        }
+        if (state.brawl.step < state.brawl.total) {
+          state.brawl.step += 1;
+          launchGame(state.brawl.queue[state.brawl.step - 1], true);
+        } else {
+          const finalScores = state.brawl.scores;
+          state.brawl = null;
+          const bp = document.getElementById('brawl-pill');
+          if (bp) bp.remove();
+          showBrawlSummary(finalScores);
+        }
+      },
       getBest: (fallback = null) => getBestScore(game.id, fallback),
       setBest: (val) => {
         setBestScore(game.id, val);
@@ -368,6 +468,10 @@ document.getElementById('btn-stage-top3').addEventListener('click', () => {
 document.getElementById('btn-hero-play').addEventListener('click', () => {
   sound.click();
   launchGame(state.spotlightId);
+});
+document.getElementById('btn-hero-brawl').addEventListener('click', () => {
+  sound.click();
+  startPartyBrawl();
 });
 document.getElementById('hero-visual-btn').addEventListener('click', () => {
   sound.click();
