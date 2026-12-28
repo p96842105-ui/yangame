@@ -1125,3 +1125,65 @@ body.playing-mode {
   text-align: center;
 }
 
+/* ==========================================================================
+   GLOBAL TOUCHSCREEN & MULTI-RESOLUTION POLISH
+   ========================================================================== */
+.stage-fullscreen,
+.game-mount-full canvas {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent fixed top HUD pills from colliding with float controls on phones */
+@media (max-width: 680px) {
+  .game-mount-full.edge-to-edge div[style*="z-index:45"][style*="top:max(12px"] {
+    top: calc(max(10px, env(safe-area-inset-top)) + 48px) !important;
+    max-width: calc(100vw - 20px) !important;
+    font-size: 12px !important;
+    padding: 5px 11px !important;
+    gap: 6px !important;
+  }
+  /* Wrap long bottom instruction pills cleanly so they never clip off-screen */
+  .game-mount-full.edge-to-edge div[style*="z-index:45"][style*="bottom:"] {
+    max-width: calc(100vw - 20px) !important;
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.35 !important;
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .float-lobby-btn {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .float-circle-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+  .float-right-group {
+    gap: 5px;
+  }
+}
+
+/* Bigger finger-friendly floating buttons on large desktop touchscreens */
+@media (min-width: 1600px) {
+  .float-lobby-btn {
+    height: 48px;
+    padding: 0 18px;
+    font-size: 16px;
+  }
+  .float-circle-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+}
+
+

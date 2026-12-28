@@ -13,7 +13,7 @@ export function mount(container, ctx) {
         <div class="score-box"><div class="muted-text">最快紀錄</div><div id="rx-best" class="score-val">${best ? best + ' ms' : '--'}</div></div>
         <div class="score-box"><div class="muted-text">近 5 次平均</div><div id="rx-avg" class="score-val">--</div></div>
       </div>
-      <button id="rx-pad" type="button" style="width:100%;height:250px;border-radius:24px;border:3px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;user-select:none;padding:20px;box-shadow:var(--shadow-card);transition:background 0.12s;">
+      <button id="rx-pad" type="button" style="width:100%;height:250px;border-radius:24px;border:3px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;user-select:none;touch-action:none;padding:20px;box-shadow:var(--shadow-card);transition:background 0.12s;">
         <span id="rx-emoji" style="font-size:40px;line-height:1;">⚡</span>
         <strong id="rx-title" style="font-family:var(--font-display);font-size:22px;">點我開始測試！</strong>
         <span id="rx-sub" style="font-size:13px;opacity:0.85;">變成薄荷綠的瞬間立刻點下去！</span>

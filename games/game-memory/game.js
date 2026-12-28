@@ -17,7 +17,7 @@ export function mount(container, ctx) {
         <div class="score-box"><div class="muted-text">已配對</div><div id="mem-pairs" class="score-val">0/8</div></div>
         <div class="score-box"><div class="muted-text">最佳步數</div><div id="mem-best" class="score-val">${best || '--'}</div></div>
       </div>
-      <div id="mem-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;"></div>
+      <div id="mem-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;touch-action:manipulation;user-select:none;"></div>
       <div id="mem-msg" class="muted-text" style="text-align:center;">翻開兩張相同的甜點就能配對成功！</div>
     </div>
   `;

@@ -346,6 +346,12 @@ function launchGame(gameId) {
   }
 }
 
+// Prevent long-press right-click menu on desktop touchscreens while playing
+document.getElementById('game-mount').addEventListener('contextmenu', (e) => {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  e.preventDefault();
+});
+
 // Event Wiring
 document.getElementById('btn-stage-top3').addEventListener('click', () => {
   const game = GAMES.find((g) => g.id === state.activeGameId);
