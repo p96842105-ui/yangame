@@ -1,6 +1,6 @@
 // ============================================================================
-// Yangame Game Registry — 17 Playable Mouse & Touchscreen Games!
-// 包含 6 款 1–4 人輪流派對遊戲 ＋ 11 款單人物理／益智／吞噬小遊戲
+// Yangame Game Registry — 25 Playable Mouse & Touchscreen Games!
+// 包含 10 款 1–4 人輪流派對遊戲 ＋ 15 款單人物理／益智／吞噬小遊戲
 // ============================================================================
 
 import * as curlingParty from './curling-party/game.js';
@@ -9,6 +9,10 @@ import * as frogJump from './frog-jump/game.js';
 import * as pancakeStack from './pancake-stack/game.js';
 import * as dartWheel from './dart-wheel/game.js';
 import * as cuteDiving from './cute-diving/game.js';
+import * as candyBowling from './candy-bowling/game.js';
+import * as puddingSumo from './pudding-sumo/game.js';
+import * as clawCatcher from './claw-catcher/game.js';
+import * as creamPiping from './cream-piping/game.js';
 
 import * as ballEat from './ball-eat/game.js';
 import * as gliderStars from './glider-stars/game.js';
@@ -18,6 +22,10 @@ import * as candyBilliards from './candy-billiards/game.js';
 import * as fruitMerge from './fruit-merge/game.js';
 import * as slingshotBlocks from './slingshot-blocks/game.js';
 import * as rainbowSled from './rainbow-sled/game.js';
+import * as candyPinball from './candy-pinball/game.js';
+import * as drawSlide from './draw-slide/game.js';
+import * as sweetSlice from './sweet-slice/game.js';
+import * as bubblePop from './bubble-pop/game.js';
 import * as game2048 from './game-2048/game.js';
 import * as gameReaction from './game-reaction/game.js';
 import * as gameMemory from './game-memory/game.js';
@@ -340,5 +348,151 @@ export const GAMES = [
     description: '翻開甜點找出全部成對夥伴，挑戰最少步數！',
     bestFormat: (v) => `最佳 ${v} 步`,
     module: gameMemory
+  },
+  // === New Candy Park Party & Solo Games ===
+  {
+    id: 'candy-bowling',
+    title: '糖果保齡球',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    featured: true,
+    edgeToEdge: true,
+    coverImg: './assets/cover-candy-bowling.svg',
+    bgColor: '#FFF5E6',
+    borderColor: '#EFE0CC',
+    footerBg: '#FFF0EA',
+    footerColor: '#DA5434',
+    emoji: '🍬',
+    description: '輪流滑出糖果球撞倒餅乾瓶，全倒還有超爽加分！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: candyBowling
+  },
+  {
+    id: 'pudding-sumo',
+    title: '布丁彈力相撲',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-pudding-sumo.svg',
+    bgColor: '#FFEFF5',
+    borderColor: '#EFE0CC',
+    footerBg: '#FFF0EA',
+    footerColor: '#DA5434',
+    emoji: '🍮',
+    description: '在奶油盤上彈射對撞，把對手布丁全部撞出盤外！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: puddingSumo
+  },
+  {
+    id: 'claw-catcher',
+    title: '棉花糖抓娃娃機',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-claw-catcher.svg',
+    bgColor: '#FFF0F5',
+    borderColor: '#EFE0CC',
+    footerBg: '#E3F9F1',
+    footerColor: '#1B7A60',
+    emoji: '🎣',
+    description: '點一下停夾抓取小熊與甜點，小心閃開炸彈！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: clawCatcher
+  },
+  {
+    id: 'cream-piping',
+    title: '擠奶油大作戰',
+    category: 'party',
+    categoryLabel: '1–4人',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-cream-piping.svg',
+    bgColor: '#FFF7EE',
+    borderColor: '#EFE0CC',
+    footerBg: '#E3F9F1',
+    footerColor: '#1B7A60',
+    emoji: '🧁',
+    description: '按住擠奶油對準薄荷虛線，擠太滿會塌掉變 0 分！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: creamPiping
+  },
+  {
+    id: 'candy-pinball',
+    title: '糖果彈珠台',
+    category: 'physics',
+    categoryLabel: '物理',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-candy-pinball.svg',
+    bgColor: '#FFF0F5',
+    borderColor: '#EFE0CC',
+    footerBg: '#FFF0EA',
+    footerColor: '#DA5434',
+    emoji: '🧲',
+    description: '點左／右半邊操控雙檔板，撞爆糖果鈴鐺拿高分！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: candyPinball
+  },
+  {
+    id: 'draw-slide',
+    title: '一筆畫滑梯接球',
+    category: 'puzzle',
+    categoryLabel: '益智',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-draw-slide.svg',
+    bgColor: '#E8F8F5',
+    borderColor: '#EFE0CC',
+    footerBg: '#E3F9F1',
+    footerColor: '#1B7A60',
+    emoji: '🌈',
+    description: '直接畫出奶油滑梯，讓小布丁順著滾進終點杯！',
+    bestFormat: (v) => `最高 ${v} 星`,
+    module: drawSlide
+  },
+  {
+    id: 'sweet-slice',
+    title: '切水果糖果秀',
+    category: 'reflex',
+    categoryLabel: '反應',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-sweet-slice.svg',
+    bgColor: '#FFF4E6',
+    borderColor: '#EFE0CC',
+    footerBg: '#FFF0EA',
+    footerColor: '#DA5434',
+    emoji: '🔪',
+    description: '滑鼠或手指直接劃開飛起來的甜點，別切到炸彈！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: sweetSlice
+  },
+  {
+    id: 'bubble-pop',
+    title: '泡泡龍射擊',
+    category: 'puzzle',
+    categoryLabel: '益智',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-bubble-pop.svg',
+    bgColor: '#E9F5FF',
+    borderColor: '#EFE0CC',
+    footerBg: '#E3F9F1',
+    footerColor: '#1B7A60',
+    emoji: '🫧',
+    description: '移動瞄準、點一下發射泡泡，3 顆同色立刻消除！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: bubblePop
   }
 ];
