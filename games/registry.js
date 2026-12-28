@@ -1,6 +1,6 @@
 // ============================================================================
-// Yangame Game Registry — 25 Playable Mouse & Touchscreen Games!
-// 包含 10 款 1–4 人輪流派對遊戲 ＋ 15 款單人物理／益智／吞噬小遊戲
+// Yangame Game Registry — 28 Playable Mouse & Touchscreen Games!
+// 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 15 款單人物理／益智／吞噬小遊戲
 // ============================================================================
 
 import * as curlingParty from './curling-party/game.js';
@@ -13,6 +13,9 @@ import * as candyBowling from './candy-bowling/game.js';
 import * as puddingSumo from './pudding-sumo/game.js';
 import * as clawCatcher from './claw-catcher/game.js';
 import * as creamPiping from './cream-piping/game.js';
+import * as molePop from './mole-pop/game.js';
+import * as cakeDraw from './cake-draw/game.js';
+import * as cornerTap from './corner-tap/game.js';
 
 import * as ballEat from './ball-eat/game.js';
 import * as gliderStars from './glider-stars/game.js';
