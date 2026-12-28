@@ -1,7 +1,9 @@
 // Yangame Lobby Controller — Candy Amusement Park + Fullscreen Stage
 import { CATEGORIES, GAMES } from '../games/registry.js';
 import { sound } from './sound.js';
-import { loadJSON, saveJSON, getBestScore, setBestScore } from './storage.js';
+import { loadJSON, saveJSON, getBestScore, setBestScore, qualifiesTop3, isBetterScore } from './storage.js';
+import { triggerWinFX, triggerLoseFX } from './effects.js';
+import { showLeaderboardModal, promptTop3Entry } from './leaderboard-ui.js';
 
 const FAV_KEY = 'yangame_favorites_v1';
 const RECENT_KEY = 'yangame_recent_v1';
@@ -14,7 +16,9 @@ const state = {
   favorites: new Set(loadJSON(FAV_KEY, [])),
   recent: loadJSON(RECENT_KEY, []),
   activeGameId: null,
-  destroyActiveGame: null
+  destroyActiveGame: null,
+  sessionBest: null,
+  sessionSaved: false
 };
 
 let toastTimer = null;
@@ -236,13 +240,15 @@ function closeDrawer() {
   document.getElementById('stage-drawer-backdrop').classList.add('hidden');
 }
 
-function exitToLobby() {
+function finishExitToLobby() {
   closeDrawer();
   if (state.destroyActiveGame) {
     state.destroyActiveGame();
     state.destroyActiveGame = null;
   }
   state.activeGameId = null;
+  state.sessionBest = null;
+  state.sessionSaved = false;
   document.body.classList.remove('playing-mode');
   document.getElementById('stage-view').classList.add('hidden');
   document.getElementById('lobby-header').classList.remove('hidden');
@@ -252,6 +258,25 @@ function exitToLobby() {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
   renderLobby();
+}
+
+function exitToLobby() {
+  const game = GAMES.find((g) => g.id === state.activeGameId);
+  if (
+    game &&
+    !state.sessionSaved &&
+    state.sessionBest !== null &&
+    qualifiesTop3(game.id, state.sessionBest)
+  ) {
+    const score = state.sessionBest;
+    state.sessionSaved = true;
+    promptTop3Entry(game, score, {
+      sound,
+      onDone: () => finishExitToLobby()
+    });
+    return;
+  }
+  finishExitToLobby();
 }
 
 function launchGame(gameId) {
@@ -265,6 +290,8 @@ function launchGame(gameId) {
   }
 
   state.activeGameId = gameId;
+  state.sessionBest = null;
+  state.sessionSaved = false;
   state.recent = [gameId, ...state.recent.filter((id) => id !== gameId)].slice(0, 5);
   saveJSON(RECENT_KEY, state.recent);
 
@@ -280,11 +307,32 @@ function launchGame(gameId) {
   mountEl.classList.toggle('edge-to-edge', Boolean(game.edgeToEdge));
 
   try {
+    // Wrap sound so every win/gameOver across all 25 games gets juicy FX automatically!
+    const wrappedSound = {
+      click: () => sound.click(),
+      pop: () => sound.pop(),
+      bigEat: () => sound.bigEat(),
+      win: () => { sound.win(); triggerWinFX(); },
+      gameOver: () => { sound.gameOver(); triggerLoseFX(); },
+      toggleMute: () => sound.toggleMute(),
+      isMuted: () => sound.isMuted()
+    };
+
     const ctx = {
-      sound,
+      game,
+      sound: wrappedSound,
       showToast,
       getBest: (fallback = null) => getBestScore(game.id, fallback),
-      setBest: (val) => setBestScore(game.id, val),
+      setBest: (val) => {
+        setBestScore(game.id, val);
+        if (typeof val === 'number' && Number.isFinite(val) && val > 0) {
+          if (state.sessionBest === null || isBetterScore(game.id, val, state.sessionBest)) {
+            state.sessionBest = val;
+            state.sessionSaved = false;
+          }
+        }
+      },
+      markSessionSaved: () => { state.sessionSaved = true; },
       exitToLobby
     };
     const cleanup = game.module.mount(mountEl, ctx);
@@ -299,6 +347,18 @@ function launchGame(gameId) {
 }
 
 // Event Wiring
+document.getElementById('btn-stage-top3').addEventListener('click', () => {
+  const game = GAMES.find((g) => g.id === state.activeGameId);
+  if (!game) return;
+  sound.click();
+  if (!state.sessionSaved && state.sessionBest !== null && qualifiesTop3(game.id, state.sessionBest)) {
+    const score = state.sessionBest;
+    state.sessionSaved = true;
+    promptTop3Entry(game, score, { sound });
+  } else {
+    showLeaderboardModal(game, { sound });
+  }
+});
 document.getElementById('btn-hero-play').addEventListener('click', () => {
   sound.click();
   launchGame(state.spotlightId);

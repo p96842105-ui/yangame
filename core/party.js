@@ -1,6 +1,8 @@
 // ============================================================================
 // Yangame Shared 1–4 Player Turn-Based Party Framework (Touchscreen & Mouse!)
 // ============================================================================
+import { qualifiesTop3, addLeaderboardEntry, getLastPlayerName, setLastPlayerName } from './storage.js';
+import { renderTop3ListHTML } from './leaderboard-ui.js';
 
 export const PLAYERS_PRESET = [
   { id: 0, name: '1P 小熊', short: '1P', emoji: '🐻', color: '#FF7A59', bg: '#FFE8D6', stroke: '#DF5A3A' },
@@ -223,39 +225,78 @@ export function createPartyController(hostEl, ctx, opts) {
       return '';
     };
 
+    const gameMeta = ctx.game || { id: '', title, emoji, bestFormat: (v) => `最高 ${v} 分` };
+    const madeTop3 = Boolean(gameMeta.id) && qualifiesTop3(gameMeta.id, winner.score);
+    const defaultNick = (playerCount === 1 ? getLastPlayerName() : `${winner.name}`) || winner.name;
+
     let rankIdx = 0;
     overlay.style.display = 'flex';
     overlay.innerHTML = `
-      <div style="width:100%;max-width:440px;background:#FFFFFF;border:3.5px solid #FFD166;border-radius:28px;padding:24px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.18);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
-        <div style="font-size:50px;line-height:1;">🏆</div>
+      <div style="width:100%;max-width:440px;background:#FFFFFF;border:3.5px solid #FFD166;border-radius:28px;padding:22px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.18);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+        <div style="font-size:48px;line-height:1;">🏆</div>
         <div>
-          <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">${headline}</h3>
-          ${hypeSub ? `<div style="margin-top:5px;font-size:13px;font-weight:800;color:var(--coral-shadow);">${hypeSub}</div>` : ''}
+          <h3 style="margin:0;font-family:var(--font-display);font-size:25px;color:var(--ink);">${headline}</h3>
+          ${hypeSub ? `<div style="margin-top:4px;font-size:13px;font-weight:800;color:var(--coral-shadow);">${hypeSub}</div>` : ''}
         </div>
-        <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+        <div style="width:100%;display:flex;flex-direction:column;gap:7px;">
           ${ranked.map((p, i) => {
             if (i > 0 && p.score < ranked[i - 1].score) rankIdx = i;
             const isTop = p.score === topScore;
             const tag = getTag(p);
             return `
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:16px;background:${p.bg};border:2px solid ${isTop ? '#FFD166' : 'rgba(122,82,48,0.12)'};gap:8px;">
-              <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-align:left;min-width:0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:15px;background:${p.bg};border:2px solid ${isTop ? '#FFD166' : 'rgba(122,82,48,0.12)'};gap:8px;">
+              <div style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;text-align:left;min-width:0;">
                 <span style="white-space:nowrap;">${medals[rankIdx] || ''}</span>
                 <span style="white-space:nowrap;">${p.emoji} ${p.name}</span>
                 ${tag ? `<span style="padding:2px 7px;border-radius:999px;background:rgba(255,255,255,0.85);font-size:11px;font-weight:800;color:#8A5A00;white-space:nowrap;">${tag}</span>` : ''}
               </div>
-              <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:${p.stroke};white-space:nowrap;">${p.score} 分</div>
+              <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:${p.stroke};white-space:nowrap;">${p.score} 分</div>
             </div>
           `;
           }).join('')}
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:4px;">
+        ${madeTop3 ? `
+          <div id="pt-top3-save-box" style="width:100%;background:#FFF8EE;border:2px solid #F4B9A5;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:12.5px;font-weight:800;color:var(--coral-shadow);">🎉 打進本機前三名！留下你的大名吧：</div>
+            <div style="display:flex;gap:6px;">
+              <input id="pt-top3-name" type="text" maxlength="12" class="lb-input" style="flex:1;padding:8px 10px;font-size:14px;" placeholder="輸入暱稱" value="${defaultNick}" />
+              <button id="pt-top3-btn" type="button" class="btn btn-coral" style="white-space:nowrap;padding:8px 12px;">登記 ✨</button>
+            </div>
+          </div>
+        ` : ''}
+        ${gameMeta.id ? `
+          <div id="pt-top3-wrap" style="width:100%;text-align:left;">
+            <div class="lb-preview-head" style="text-align:center;margin-bottom:6px;">🏆 本機前三名（僅存此裝置）</div>
+            <div id="pt-top3-list">${renderTop3ListHTML(gameMeta)}</div>
+          </div>
+        ` : ''}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:2px;">
           <button id="pt-rematch" type="button" class="btn btn-coral btn-lg">再戰一場！</button>
           <button id="pt-reconfig" type="button" class="btn btn-sunny btn-lg">改人數設定</button>
         </div>
         <button id="pt-podium-lobby" type="button" class="btn btn-cream" style="width:100%;">← 返回大廳</button>
       </div>
     `;
+
+    if (madeTop3) {
+      const nameInput = overlay.querySelector('#pt-top3-name');
+      const saveBtn = overlay.querySelector('#pt-top3-btn');
+      const saveBox = overlay.querySelector('#pt-top3-save-box');
+      const listBox = overlay.querySelector('#pt-top3-list');
+      const doSave = () => {
+        const nick = nameInput.value.trim() || winner.name;
+        setLastPlayerName(nick);
+        addLeaderboardEntry(gameMeta.id, winner.score, nick);
+        if (ctx.markSessionSaved) ctx.markSessionSaved();
+        ctx.sound.win();
+        const safeNick = nick.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        if (saveBox) saveBox.innerHTML = `<div style="font-size:13px;font-weight:800;color:var(--mint-ink);">✅ 已幫「${safeNick}」登記上本機前三名！</div>`;
+        if (listBox) listBox.innerHTML = renderTop3ListHTML(gameMeta);
+      };
+      saveBtn.addEventListener('click', doSave);
+      nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doSave(); });
+    }
+
     overlay.querySelector('#pt-rematch').addEventListener('click', () => { ctx.sound.click(); startMatch(); });
     overlay.querySelector('#pt-reconfig').addEventListener('click', () => { ctx.sound.click(); showSetup(); });
     overlay.querySelector('#pt-podium-lobby').addEventListener('click', () => { ctx.sound.click(); ctx.exitToLobby(); });
