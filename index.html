@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Yangame 糖果遊樂園 — 17 款可愛 Q 版純滑鼠／觸控小遊戲，單人物理挑戰或 1–4 人派對輪流玩！" />
+  <title>Yangame — 糖果遊樂園小遊戲大廳</title>
+  <link rel="icon" href="./assets/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./core/styles.css?v=28" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header (auto-hidden in fullscreen play mode) -->
+    <header id="lobby-header" class="top-bar">
+      <div class="container top-bar-inner">
+        <button id="btn-home-logo" type="button" class="brand-btn" aria-label="回到 Yangame 首頁">
+          <img src="./assets/logo.jpg" alt="Yangame 吉祥物" class="brand-avatar" />
+          <div class="brand-text">
+            <h1 class="brand-title">Yangame</h1>
+            <span class="brand-sub">糖果遊樂園 · Q 版小遊戲中心</span>
+          </div>
+        </button>
+
+        <div class="top-actions">
+          <button id="btn-sound-toggle" type="button" class="btn btn-icon" aria-label="切換音效" title="切換音效">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-toggle-fav-filter" type="button" class="btn btn-cream" aria-pressed="false">
+            <span id="fav-filter-icon">♡</span>
+            <span class="hide-sm">收藏</span>
+            <span id="fav-count" class="count-pill">0</span>
+          </button>
+          <button id="btn-random-game" type="button" class="btn btn-mint">
+            🎲 <span class="hide-xs">隨機玩</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <main id="lobby-view" class="container lobby-main">
+      <!-- Matcha Forest Hero Banner -->
+      <section id="hero-park" class="hero-park" aria-label="日系抹茶森林主推精選">
+        <div class="hero-awning" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="hero-mascot-row">
+              <img src="./assets/logo.jpg" alt="Yangame 園區小嚮導" class="hero-mascot-img" />
+              <span class="hero-mint-tag">🍵 日系抹茶森林 · <span id="hero-count">28</span> 款免費暢玩</span>
+            </div>
+            <h2 id="hero-title" class="hero-title">Q 球大吞噬</h2>
+            <p id="hero-desc" class="hero-desc">
+              化身軟萌小球球，吃掉比自己小的球球長大、靈活閃避超大球！單手滑鼠或觸控就能立刻開玩。
+            </p>
+            <div class="hero-cta-row">
+              <button id="btn-hero-play" type="button" class="btn btn-coral btn-hero">
+                馬上開始玩 ▶
+              </button>
+              <button id="btn-hero-brawl" type="button" class="btn btn-sunny btn-hero-sub">
+                🎲 派對亂鬥 (3關)
+              </button>
+              <button id="btn-hero-party" type="button" class="btn btn-mint-soft btn-hero-sub">
+                🎉 派對專區
+              </button>
+            </div>
+            <div class="hero-spotlight-tabs" role="tablist" aria-label="切換主推遊戲">
+              <button type="button" class="spot-tab active" data-spot-id="ball-eat">🫧 Q 球大吞噬</button>
+              <button type="button" class="spot-tab" data-spot-id="curling-party">🥌 桌上冰壺</button>
+              <button type="button" class="spot-tab" data-spot-id="glider-stars">🪂 雲端滑翔</button>
+            </div>
+          </div>
+
+          <button id="hero-visual-btn" type="button" class="hero-visual" aria-label="點擊封面開始主推遊戲">
+            <img id="hero-cover-img" src="./assets/cover-ball-eat.jpg" alt="主推遊戲封面" class="hero-cover-img" />
+            <span id="hero-record-chip" class="hero-record-chip">✨ 本週人氣主打</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Search & Stats -->
+      <section class="controls-bar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="search-input" type="search" class="search-input" placeholder="搜尋小遊戲（例如：冰壺、球球、高爾夫、2048…）" />
+        </div>
+        <div class="stats-inline">
+          <span class="stat-mint-dot" aria-hidden="true"></span>
+          <span>全館 <strong id="playable-count">17</strong> 款皆可立即遊玩</span>
+        </div>
+      </section>
+
+      <nav aria-label="遊戲分類" id="category-tabs" class="category-tabs"></nav>
+
+      <!-- Recent Games -->
+      <section id="recent-section" class="section-block hidden">
+        <div class="section-head">
+          <h2>🕒 最近玩過</h2>
+          <button id="btn-clear-recent" type="button" class="text-btn">清除紀錄</button>
+        </div>
+        <div id="recent-list" class="recent-strip"></div>
+      </section>
+
+      <!-- Unified Candy Park Game Card Grid -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2 id="catalog-heading">全部遊樂設施</h2>
+          <span id="result-count" class="muted-text"></span>
+        </div>
+        <div id="game-grid" class="card-grid-park"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-emoji">🫧</div>
+          <p class="empty-title">找不到這款小遊戲耶～</p>
+          <p class="muted-text">換個關鍵字試試，或點下方顯示全部遊戲</p>
+          <button id="btn-reset-filters" type="button" class="btn btn-coral">顯示全部遊戲</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FULLSCREEN IMMERSIVE GAME STAGE -->
+    <section id="stage-view" class="stage-fullscreen hidden">
+      <div class="floating-controls" aria-label="遊戲選單控制">
+        <button id="btn-direct-lobby" type="button" class="float-lobby-btn" aria-label="返回大廳" title="返回大廳">
+          ← 大廳
+        </button>
+        <div class="float-right-group">
+          <button id="btn-stage-top3" type="button" class="float-circle-btn" aria-label="前三名排行榜" title="本機前三名">
+            🏆
+          </button>
+          <button id="btn-open-drawer" type="button" class="float-circle-btn" aria-label="切換遊戲或靜音" title="切換遊戲 / 音效">
+            🎮
+          </button>
+          <button id="btn-stage-restart" type="button" class="float-circle-btn" aria-label="重新開始" title="重新開始">
+            ↻
+          </button>
+        </div>
+      </div>
+
+      <div id="game-mount" class="game-mount-full"></div>
+
+      <!-- Slide-in / Pop-up Quick Menu Drawer -->
+      <div id="stage-drawer-backdrop" class="drawer-backdrop hidden">
+        <div class="drawer-card" role="dialog" aria-modal="true" aria-labelledby="drawer-game-title">
+          <div class="drawer-head">
+            <div>
+              <div class="muted-text">正在遊玩</div>
+              <h2 id="drawer-game-title" class="drawer-title">Q 球大吞噬</h2>
+            </div>
+            <button id="btn-close-drawer" type="button" class="float-circle-btn" aria-label="關閉選單">✕</button>
+          </div>
+
+          <div class="drawer-actions">
+            <button id="btn-drawer-resume" type="button" class="btn btn-coral">繼續遊戲 ▶</button>
+            <button id="btn-drawer-restart" type="button" class="btn btn-sunny">重新開始 ↻</button>
+            <button id="btn-drawer-sound" type="button" class="btn btn-cream">音效：開 🔊</button>
+            <button id="btn-drawer-lobby" type="button" class="btn btn-cream">← 回到大廳</button>
+          </div>
+
+          <div class="drawer-switch-section">
+            <div class="muted-text" style="margin-bottom:8px;font-weight:700;">快速切換其他遊戲</div>
+            <div id="drawer-game-list" class="drawer-game-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="lobby-footer" class="site-footer">
+      <div class="container footer-inner">
+        <span>Yangame 糖果遊樂園 · Q 版小遊戲中心</span>
+        <span>純滑鼠 / 觸控大螢幕 / 手機皆可立即暢玩</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./core/lobby.js?v=32"></script>
+</body>
+</html>
