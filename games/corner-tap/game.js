@@ -6,17 +6,20 @@ import { createPartyController, PLAYERS_PRESET } from '../../core/party.js';
 
 export function mount(container, ctx) {
   container.innerHTML = `
-    <div id="ct-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#FF9A76;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center;">
-      <div id="ct-center" style="position:relative;z-index:2;text-align:center;pointer-events:none;padding:18px 26px;border-radius:26px;background:rgba(255,255,255,0.92);box-shadow:0 8px 24px rgba(46,64,46,0.14);">
-        <div id="ct-emoji" style="font-size:48px;line-height:1;">👀</div>
-        <div id="ct-msg" style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--ink);margin-top:4px;">等變綠就搶按！</div>
-        <div id="ct-sub" style="font-size:13px;font-weight:700;color:var(--ink-muted);margin-top:4px;">第 1 / 5 回合</div>
+    <div id="ct-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#FFF4E6;touch-action:none;user-select:none;display:flex;flex-direction:column;padding:58px 10px 14px;gap:10px;">
+      <div id="ct-center" style="flex-shrink:0;text-align:center;pointer-events:none;padding:12px 18px;border-radius:20px;background:#FFECE6;border:3px solid #FF9A76;box-shadow:0 4px 14px rgba(46,64,46,0.1);display:flex;align-items:center;justify-content:center;gap:10px;transition:background 0.12s,border-color 0.12s;">
+        <span id="ct-emoji" style="font-size:32px;line-height:1;">👀</span>
+        <div style="text-align:left;">
+          <div id="ct-msg" style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--ink);line-height:1.15;">等變綠就搶按！</div>
+          <div id="ct-sub" style="font-size:12.5px;font-weight:700;color:var(--ink-muted);margin-top:2px;">第 1 / 5 回合</div>
+        </div>
       </div>
-      <div id="ct-pads" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:62px 10px 14px;"></div>
+      <div id="ct-pads" style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;"></div>
     </div>
   `;
 
   const wrap = container.querySelector('#ct-wrap');
+  const centerEl = container.querySelector('#ct-center');
   const padsEl = container.querySelector('#ct-pads');
   const emojiEl = container.querySelector('#ct-emoji');
   const msgEl = container.querySelector('#ct-msg');
@@ -32,7 +35,7 @@ export function mount(container, ctx) {
   const party = createPartyController(wrap, ctx, {
     title: '搶拍大按鈕',
     emoji: '⚡',
-    description: '大家把手放在自己角落的大按鈕！畫面一變綠「誰先按到誰得分」，偷跑扣 20 分！',
+    description: '大家把手放在自己角落的大按鈕！整個按鈕一變綠「誰先按到誰得分」，偷跑扣 20 分！',
     defaultPlayers: 4,
     defaultRounds: TOTAL_ROUNDS,
     onStartMatch(pState) {
@@ -56,15 +59,41 @@ export function mount(container, ctx) {
     list.forEach((p, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.style.cssText = `border-radius:26px;border:4px solid ${p.color};background:${p.bg};color:${p.stroke};font-family:var(--font-display);font-size:24px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;touch-action:none;user-select:none;opacity:0.95;box-shadow:0 6px 0 rgba(0,0,0,0.08);`;
+      btn.dataset.pad = idx;
+      btn.style.cssText = `border-radius:26px;border:4px solid ${p.color};background:${p.bg};color:${p.stroke};font-family:var(--font-display);font-size:22px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;touch-action:none;user-select:none;box-shadow:0 6px 0 rgba(0,0,0,0.08);transition:background 0.08s,transform 0.08s;padding:12px;`;
       const isAI = playerCount === 1 && idx === 1;
-      btn.innerHTML = `<span style="font-size:44px;line-height:1;">${isAI ? '🤖' : p.emoji}</span><span>${isAI ? '電腦對手' : p.name}</span><span data-sc="${idx}" style="font-size:18px;opacity:0.85;">0 分</span>`;
+      btn.innerHTML = `<span style="font-size:44px;line-height:1;">${isAI ? '🤖' : p.emoji}</span><span>${isAI ? '電腦對手' : p.name}</span><span data-act="${idx}" style="font-size:15px;opacity:0.9;">等待變綠…</span><span data-sc="${idx}" style="font-size:18px;opacity:0.85;">0 分</span>`;
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         if (isAI) return;
         handleTap(idx);
       });
       padsEl.appendChild(btn);
+    });
+  }
+
+  function paintPads(mode) {
+    const list = playerCount === 1 ? PLAYERS_PRESET.slice(0, 2) : PLAYERS_PRESET.slice(0, playerCount);
+    list.forEach((p, idx) => {
+      const btn = padsEl.querySelector(`[data-pad="${idx}"]`);
+      const act = padsEl.querySelector(`[data-act="${idx}"]`);
+      if (!btn) return;
+      if (mode === 'go') {
+        btn.style.background = '#38C6A0';
+        btn.style.borderColor = '#1B7A60';
+        btn.style.color = '#FFFFFF';
+        if (act) act.textContent = '💥 快按！！';
+      } else if (mode === 'early') {
+        btn.style.background = '#FFF0B8';
+        btn.style.borderColor = '#D9A42E';
+        btn.style.color = '#7A5400';
+        if (act) act.textContent = '偷跑啦！';
+      } else {
+        btn.style.background = p.bg;
+        btn.style.borderColor = p.color;
+        btn.style.color = p.stroke;
+        if (act) act.textContent = '等待變綠…';
+      }
     });
   }
 
@@ -84,17 +113,25 @@ export function mount(container, ctx) {
   function startRound() {
     clearTimers();
     phase = 'wait';
-    wrap.style.background = '#FF9A76';
+    wrap.style.background = '#FFF4E6';
+    centerEl.style.background = '#FFECE6';
+    centerEl.style.borderColor = '#FF9A76';
+    msgEl.style.color = 'var(--ink)';
     emojiEl.textContent = '👀';
-    msgEl.textContent = '還沒喔…等變綠！';
-    subEl.textContent = `第 ${round} / ${TOTAL_ROUNDS} 回合`;
+    msgEl.textContent = '還沒喔…等全部變綠！';
+    subEl.textContent = `第 ${round} / ${TOTAL_ROUNDS} 回合${round === TOTAL_ROUNDS ? ' · 最終雙倍！' : ''}`;
+    paintPads('wait');
 
     const waitMs = 1500 + Math.random() * 2600;
     goTimer = setTimeout(() => {
       phase = 'go';
-      wrap.style.background = '#38C6A0';
+      wrap.style.background = '#D0F5E8';
+      centerEl.style.background = '#38C6A0';
+      centerEl.style.borderColor = '#1B7A60';
+      msgEl.style.color = '#FFFFFF';
       emojiEl.textContent = '💥';
-      msgEl.textContent = '就是現在！快搶！';
+      msgEl.textContent = '就是現在！快搶按！';
+      paintPads('go');
       ctx.sound.pop();
       if (playerCount === 1) {
         aiTimer = setTimeout(() => {
@@ -118,7 +155,11 @@ export function mount(container, ctx) {
       if (p) { p.score = Math.max(0, p.score - 20); p.zeros += 1; }
       updatePadScores();
       ctx.sound.gameOver();
-      wrap.style.background = '#FFD166';
+      wrap.style.background = '#FFF6D6';
+      centerEl.style.background = '#FFD166';
+      centerEl.style.borderColor = '#D9A42E';
+      msgEl.style.color = 'var(--ink)';
+      paintPads('early');
       emojiEl.textContent = '🙈';
       msgEl.textContent = `${p.emoji} ${p.short} 偷跑啦！-20 分`;
       advanceRound();

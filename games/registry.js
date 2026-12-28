@@ -15,7 +15,7 @@ import * as clawCatcher from './claw-catcher/game.js';
 import * as creamPiping from './cream-piping/game.js';
 import * as molePop from './mole-pop/game.js';
 import * as cakeDraw from './cake-draw/game.js';
-import * as cornerTap from './corner-tap/game.js';
+import * as cornerTap from './corner-tap/game.js?v=29';
 
 import * as ballEat from './ball-eat/game.js';
 import * as gliderStars from './glider-stars/game.js';
