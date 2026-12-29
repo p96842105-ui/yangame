@@ -768,18 +768,18 @@ const CAREERS = [
 // 0–10 分：只有 2 個普通職業（100% N），分數越高選擇越多、高階職業機率越高！
 const BRACKETS = [
   {
-    id: 'b0', min: 0, max: 10, slots: 2,
-    label: '0～10 分・極限求生區', badge: '💀 僅限普通打工',
+    id: 'b0', min: 0, max: 9, slots: 0,
+    label: '0～9 分・命運強制抽籤區', badge: '🎲 沒得選・硬抽！',
     color: '#D64545', bg: '#FFECEC',
     weights: { 1: 100, 2: 0, 3: 0, 4: 0, 5: 0 },
-    comment: (s) => s === 0 ? '0 分？！老師已經在旁邊深呼吸了…目前只有 2 個普通職業能選！' : '0～10 分超級危險！高階職業全部鎖死，只能從最普通的工作起步…'
+    comment: (s) => s === 0 ? '0 分？！連選擇權都被沒收了！全部 22 種打工直接幫你隨機硬抽！' : '低於 10 分沒有選擇權！系統會列出全部 22 種普通打工，直接幫你抽一個命定結果！'
   },
   {
-    id: 'b1', min: 11, max: 39, slots: 2,
-    label: '11～39 分・基礎打工區', badge: '😵 選擇超有限',
+    id: 'b1', min: 10, max: 39, slots: 2,
+    label: '10～39 分・基礎打工區', badge: '😵 選擇超有限',
     color: '#E05A5A', bg: '#FFF0F0',
     weights: { 1: 78, 2: 20, 3: 2, 4: 0, 5: 0 },
-    comment: (s) => s < 25 ? '考卷背面是不是完全沒翻開？！選項很少，幾乎都是普通工作喔！' : '分數偏低，只有 2 個選項，偶爾才有機會抽到街頭實戰職缺…'
+    comment: (s) => s < 25 ? '好險有 10 分以上，勉強保住 2 個選擇權，但幾乎都是普通工作喔！' : '分數偏低，只有 2 個選項，偶爾才有機會抽到街頭實戰職缺…'
   },
   {
     id: 'b2', min: 40, max: 59, slots: 3,
@@ -1004,6 +1004,13 @@ export function mount(container, ctx) {
         .fc-dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
         .fc-dex-item { border-radius: 16px; padding: 12px; border: 2px solid #D5E5D0; background: #fff; display: flex; flex-direction: column; gap: 4px; }
         .fc-dex-item.locked { background: #F2F5F0; border-style: dashed; color: #8A9A8A; }
+
+        .fc-lotto-banner { background: #FFF0EE; border: 2.5px solid #FF9A8B; border-radius: 18px; padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: #9C2C1E; font-weight: 800; font-size: 14px; }
+        .fc-lotto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
+        @media (max-width: 520px) { .fc-lotto-grid { grid-template-columns: 1fr 1fr; gap: 7px; } }
+        .fc-lotto-item { background: #fff; border: 2.5px solid #D5E4D0; border-radius: 16px; padding: 10px 10px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #2F412F; line-height: 1.25; transition: transform 0.08s, border-color 0.08s, background 0.08s, box-shadow 0.08s; }
+        .fc-lotto-item.active { background: #FFF1D6; border-color: #FF944D; transform: scale(1.04); box-shadow: 0 0 0 3px rgba(255,148,77,0.32); z-index: 2; }
+        .fc-lotto-item.picked { background: #FFE6DE; border-color: #FF5D3A; color: #9B240C; transform: scale(1.04); box-shadow: 0 0 0 4px rgba(255,93,58,0.28); z-index: 3; }
       </style>
 
       <div class="fc-wrap">
@@ -1051,8 +1058,9 @@ export function mount(container, ctx) {
         <div id="fc-stage"></div>
       </div>
 
-      <div id="fc-odds-modal" class="fc-modal" style="display:none;"></div>
-      <div id="fc-dex-modal" class="fc-modal" style="display:none;"></div>
+      <div id="fc-popup-modal" class="fc-modal" style="display:none;z-index:75;"></div>
+      <div id="fc-odds-modal" class="fc-modal" style="display:none;z-index:85;"></div>
+      <div id="fc-dex-modal" class="fc-modal" style="display:none;z-index:85;"></div>
     </div>
   `;
 
@@ -1062,9 +1070,11 @@ export function mount(container, ctx) {
   const commentEl = container.querySelector('#fc-comment');
   const dotsEl = container.querySelector('#fc-dots');
   const slotTxtEl = container.querySelector('#fc-slot-txt');
+  const goBtn = container.querySelector('#fc-go');
   const stageEl = container.querySelector('#fc-stage');
   const dexBtn = container.querySelector('#fc-dex-btn');
   const dexCountEl = container.querySelector('#fc-dex-count');
+  const popupModalEl = container.querySelector('#fc-popup-modal');
   const oddsModalEl = container.querySelector('#fc-odds-modal');
   const dexModalEl = container.querySelector('#fc-dex-modal');
 
@@ -1086,7 +1096,13 @@ export function mount(container, ctx) {
       d.className = `fc-dot${i < b.slots ? ' on' : ''}`;
       dotsEl.appendChild(d);
     }
-    slotTxtEl.textContent = `${b.slots} / 6 個`;
+    if (score < 10) {
+      slotTxtEl.textContent = '0 格（全部 22 種強制抽籤！）';
+      goBtn.textContent = '🎲 列出全部 22 種・強制抽籤！';
+    } else {
+      slotTxtEl.textContent = `${b.slots} / 6 個`;
+      goBtn.textContent = '🔮 揭曉我的未來職業！';
+    }
     if (playTick) ctx.sound.click();
   }
 
@@ -1334,7 +1350,7 @@ export function mount(container, ctx) {
                     return `
                       <tr class="${isCur ? 'cur' : ''}">
                         <td>${row.min}～${row.max}分</td>
-                        <td>${row.slots}格</td>
+                        <td>${row.slots === 0 ? '強制抽' : `${row.slots}格`}</td>
                         <td>${row.weights[1]}%</td>
                         <td>${row.weights[2]}%</td>
                         <td>${row.weights[3]}%</td>
@@ -1366,9 +1382,164 @@ export function mount(container, ctx) {
     });
   }
 
+  function openUnderTenPopup(job, isNew = false) {
+    selectedJob = job;
+    const r = RARITY[job.tier];
+    popupModalEl.style.display = 'flex';
+    popupModalEl.innerHTML = `
+      <div class="fc-modal-card" style="max-width:600px;border-color:#FF8E72;">
+        <div class="fc-modal-head" style="background:#FFF0EA;border-bottom-color:#FBC8B8;">
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:900;color:#B83B1D;">🎲 低於 10 分・命運強制抽出！</div>
+          <button id="fc-pop-close" type="button" style="border:none;background:#fff;border:2px solid #F5B5A2;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;color:#9C2C1E;">看全部列表 ✕</button>
+        </div>
+        <div class="fc-modal-body">
+          <div class="fc-rev-head">
+            <div class="fc-rev-ico">${job.emoji}</div>
+            <div style="flex:1;min-width:180px;">
+              <div class="fc-rev-fancy">
+                <span class="fc-rarity-pill" style="background:${r.bg};color:${r.color};border-color:${r.border};">${r.emoji} ${r.code} ${r.name}（100% 必中）</span>
+                <span>✨ ${job.fancyTitle}</span>
+              </div>
+              <div class="fc-rev-real-wrap">
+                <span class="fc-rev-real-lbl">翻譯成人話</span>
+                <span class="fc-rev-real">${job.realTitle}</span>
+                ${isNew ? '<span class="fc-rev-new">NEW 收錄圖鑑！</span>' : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-compare">
+            <div class="fc-cmp-box fc-cmp-fancy">
+              <div class="fc-cmp-lbl">📜 徵才簡章這樣寫</div>
+              <div>${job.fancyDesc}</div>
+            </div>
+            <div class="fc-cmp-box fc-cmp-real">
+              <div class="fc-cmp-lbl">😂 實際上你在做的事</div>
+              <div>${job.realDesc}</div>
+            </div>
+          </div>
+
+          <div class="fc-meta-box">
+            <div>💰 薪資潛力：${job.salary}</div>
+            <div>💬 命運吐槽：${job.roast}</div>
+          </div>
+
+          ${showThreeYears ? `<div class="fc-future-box">⏳ ${job.threeYears}</div>` : ''}
+
+          <div class="fc-rev-actions">
+            <button id="fc-pop-odds" class="fc-btn fc-btn-purple" type="button">📊 查看機率表</button>
+            ${!showThreeYears ? `<button id="fc-pop-3yr" class="fc-btn fc-btn-blue" type="button">🎰 3 年後發展</button>` : ''}
+            <button id="fc-pop-again" class="fc-btn fc-btn-mint" type="button">🎲 不服再抽一次！</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    popupModalEl.querySelector('#fc-pop-close').addEventListener('click', () => {
+      popupModalEl.style.display = 'none';
+    });
+    popupModalEl.querySelector('#fc-pop-odds').addEventListener('click', () => {
+      ctx.sound.click();
+      showOddsModal = true;
+      renderOddsModal();
+    });
+    const btn3 = popupModalEl.querySelector('#fc-pop-3yr');
+    if (btn3) {
+      btn3.addEventListener('click', () => {
+        showThreeYears = true;
+        ctx.sound.win();
+        ctx.scorePop?.('3 年後大逆轉！', { theme: 'gold', duration: 900 });
+        openUnderTenPopup(job, false);
+      });
+    }
+    popupModalEl.querySelector('#fc-pop-again').addEventListener('click', () => {
+      popupModalEl.style.display = 'none';
+      triggerRoll();
+    });
+  }
+
+  function runUnderTenLottery() {
+    const pool = CAREERS.filter((c) => c.tier === 1);
+    const winnerIdx = Math.floor(Math.random() * pool.length);
+    const winner = pool[winnerIdx];
+    currentRoll = { bracket: getBracket(score), odds: getOddsForScore(score), cards: pool };
+    selectedJob = null;
+    showThreeYears = false;
+    popupModalEl.style.display = 'none';
+
+    stageEl.innerHTML = `
+      <div class="fc-lotto-banner">
+        <span>⚠️ ${score} 分低於 10 分！沒有選擇權，以下全部 ${pool.length} 種普通打工直接隨機硬抽！</span>
+        <button id="fc-lotto-reroll" type="button" style="border:none;background:#FF6B4A;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #C44226;">🎲 再抽一次</button>
+      </div>
+      <div class="fc-lotto-grid">
+        ${pool.map((j, i) => `
+          <div class="fc-lotto-item" data-lidx="${i}">
+            <span style="font-size:22px;flex-shrink:0;">${j.emoji}</span>
+            <span>${j.fancyTitle}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    stageEl.querySelector('#fc-lotto-reroll').addEventListener('click', () => triggerRoll());
+
+    const items = [...stageEl.querySelectorAll('.fc-lotto-item')];
+    let step = 0;
+    const totalSteps = 14;
+    let lastIdx = -1;
+
+    const hop = () => {
+      if (lastIdx >= 0 && items[lastIdx]) items[lastIdx].classList.remove('active');
+      if (step < totalSteps) {
+        let nextIdx = Math.floor(Math.random() * pool.length);
+        if (nextIdx === lastIdx && pool.length > 1) nextIdx = (nextIdx + 1) % pool.length;
+        items[nextIdx]?.classList.add('active');
+        lastIdx = nextIdx;
+        ctx.sound.click();
+        step += 1;
+        const delay = Math.round(60 + (step / totalSteps) * 140);
+        rollingTimer = setTimeout(hop, delay);
+      } else {
+        items[winnerIdx]?.classList.add('picked');
+        items[winnerIdx]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        const isNew = !dex.has(winner.id);
+        if (isNew) {
+          dex.add(winner.id);
+          saveDex(dex);
+          dexCountEl.textContent = `${dex.size}/${CAREERS.length}`;
+          if (dex.size > (ctx.getBest(0) || 0)) ctx.setBest(dex.size);
+        }
+
+        ctx.sound.bigEat();
+        ctx.scorePop?.(`抽中：${winner.realTitle}！`, {
+          sub: `${winner.emoji} ${winner.fancyTitle}`,
+          theme: 'coral',
+          duration: 1200
+        });
+
+        rollingTimer = setTimeout(() => {
+          openUnderTenPopup(winner, isNew);
+        }, 320);
+      }
+    };
+
+    ctx.sound.pop();
+    rollingTimer = setTimeout(hop, 70);
+  }
+
   function triggerRoll() {
     clearTimeout(rollingTimer);
+    popupModalEl.style.display = 'none';
     selectedJob = null;
+
+    // 低於 10 分：列出全部可能職業，並跳燈隨機彈出一個結果！
+    if (score < 10) {
+      runUnderTenLottery();
+      return;
+    }
+
     ctx.sound.pop();
     currentRoll = rollCareers(score);
     renderCards(true);
@@ -1387,7 +1558,7 @@ export function mount(container, ctx) {
         renderCards(false);
         const b = currentRoll.bracket;
         ctx.scorePop?.(`${b.slots} 個職業可選！`, {
-          sub: score <= 10 ? '0～10 分只有普通打工啊 😅' : b.slots === 6 ? '學霸特權！6 格全開 👑' : '快挑一個最順眼的頭銜！',
+          sub: b.slots === 6 ? '學霸特權！6 格全開 👑' : '快挑一個最順眼的頭銜！',
           theme: b.slots >= 5 ? 'gold' : b.slots <= 2 ? 'coral' : 'mint',
           duration: 1000
         });
@@ -1473,6 +1644,12 @@ export function mount(container, ctx) {
     ctx.sound.click();
     showDexModal = true;
     renderDexModal();
+  });
+
+  popupModalEl.addEventListener('click', (e) => {
+    if (e.target === popupModalEl) {
+      popupModalEl.style.display = 'none';
+    }
   });
 
   oddsModalEl.addEventListener('click', (e) => {
