@@ -1382,15 +1382,63 @@ export function mount(container, ctx) {
     });
   }
 
-  function openUnderTenPopup(job, isNew = false) {
+  function openUnderTenPopup(job, isNew = false, revealed = false) {
     selectedJob = job;
     const r = RARITY[job.tier];
     popupModalEl.style.display = 'flex';
+
+    if (!revealed) {
+      // 第一階段：只彈出好聽的名字，不劇透真相！
+      popupModalEl.innerHTML = `
+        <div class="fc-modal-card" style="max-width:520px;border-color:#FF9A76;">
+          <div class="fc-modal-head" style="background:#FFF3EB;border-bottom-color:#FBC8B8;">
+            <div style="font-family:var(--font-display);font-size:18px;font-weight:900;color:#B83B1D;">🎉 命運分配結果出爐！</div>
+            <button id="fc-pop-close" type="button" style="border:none;background:#fff;border:2px solid #F5B5A2;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;color:#9C2C1E;">先看列表 ✕</button>
+          </div>
+          <div class="fc-modal-body" style="align-items:center;text-align:center;padding:28px 22px;gap:16px;">
+            <div style="font-size:13px;font-weight:800;color:#2F7A48;background:#EFF7EC;padding:4px 12px;border-radius:999px;border:1.5px solid #C6DFC0;">${job.dept}</div>
+            <div id="fc-pop-teaser" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;">
+              <div style="width:92px;height:92px;border-radius:28px;background:#FFF2EC;border:3.5px solid #FFBDA8;display:grid;place-items:center;font-size:52px;box-shadow:0 8px 20px rgba(255,120,90,0.18);">${job.emoji}</div>
+              <div style="font-family:var(--font-display);font-size:clamp(22px,6vw,28px);font-weight:900;color:#233323;line-height:1.3;">${job.fancyTitle}</div>
+              <div style="font-size:13.5px;font-weight:700;color:#6E7F6E;">聽起來超厲害對吧…？點下去看看實際上在做什麼！</div>
+            </div>
+            <button id="fc-pop-reveal" class="fc-go-btn" type="button" style="margin-top:4px;font-size:18px;padding:14px 18px;">✨ 點擊揭曉職業真相！</button>
+          </div>
+        </div>
+      `;
+
+      const doReveal = () => {
+        showThreeYears = false;
+        const newlyUnlocked = !dex.has(job.id);
+        if (newlyUnlocked) {
+          dex.add(job.id);
+          saveDex(dex);
+          dexCountEl.textContent = `${dex.size}/${CAREERS.length}`;
+          if (dex.size > (ctx.getBest(0) || 0)) ctx.setBest(dex.size);
+        }
+        ctx.sound.bigEat();
+        ctx.scorePop?.(`其實是…${job.realTitle}！`, {
+          sub: `${job.emoji} ${r.code} ${r.name}`,
+          theme: 'coral',
+          duration: 1200
+        });
+        openUnderTenPopup(job, newlyUnlocked, true);
+      };
+
+      popupModalEl.querySelector('#fc-pop-close').addEventListener('click', () => {
+        popupModalEl.style.display = 'none';
+      });
+      popupModalEl.querySelector('#fc-pop-reveal').addEventListener('click', doReveal);
+      popupModalEl.querySelector('#fc-pop-teaser').addEventListener('click', doReveal);
+      return;
+    }
+
+    // 第二階段：揭曉完整職業細節
     popupModalEl.innerHTML = `
       <div class="fc-modal-card" style="max-width:600px;border-color:#FF8E72;">
         <div class="fc-modal-head" style="background:#FFF0EA;border-bottom-color:#FBC8B8;">
-          <div style="font-family:var(--font-display);font-size:18px;font-weight:900;color:#B83B1D;">🎲 低於 10 分・命運強制抽出！</div>
-          <button id="fc-pop-close" type="button" style="border:none;background:#fff;border:2px solid #F5B5A2;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;color:#9C2C1E;">看全部列表 ✕</button>
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:900;color:#B83B1D;">🔍 職業真相大公開！</div>
+          <button id="fc-pop-close" type="button" style="border:none;background:#fff;border:2px solid #F5B5A2;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;color:#9C2C1E;">回全部列表 ✕</button>
         </div>
         <div class="fc-modal-body">
           <div class="fc-rev-head">
@@ -1449,7 +1497,7 @@ export function mount(container, ctx) {
         showThreeYears = true;
         ctx.sound.win();
         ctx.scorePop?.('3 年後大逆轉！', { theme: 'gold', duration: 900 });
-        openUnderTenPopup(job, false);
+        openUnderTenPopup(job, false, true);
       });
     }
     popupModalEl.querySelector('#fc-pop-again').addEventListener('click', () => {
@@ -1469,22 +1517,35 @@ export function mount(container, ctx) {
 
     stageEl.innerHTML = `
       <div class="fc-lotto-banner">
-        <span>⚠️ ${score} 分低於 10 分！沒有選擇權，以下全部 ${pool.length} 種普通打工直接隨機硬抽！</span>
+        <span>⚠️ ${score} 分低於 10 分！全部 ${pool.length} 種打工強制抽籤（下方每格都可以點開看！）</span>
         <button id="fc-lotto-reroll" type="button" style="border:none;background:#FF6B4A;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #C44226;">🎲 再抽一次</button>
       </div>
       <div class="fc-lotto-grid">
         ${pool.map((j, i) => `
-          <div class="fc-lotto-item" data-lidx="${i}">
+          <button class="fc-lotto-item" type="button" data-lidx="${i}" style="cursor:pointer;text-align:left;">
             <span style="font-size:22px;flex-shrink:0;">${j.emoji}</span>
             <span>${j.fancyTitle}</span>
-          </div>
+          </button>
         `).join('')}
       </div>
     `;
 
     stageEl.querySelector('#fc-lotto-reroll').addEventListener('click', () => triggerRoll());
 
+    // 之後可以一個一個點下面每個職業看詳細資訊！
     const items = [...stageEl.querySelectorAll('.fc-lotto-item')];
+    items.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.lidx);
+        const job = pool[idx];
+        if (!job) return;
+        ctx.sound.click();
+        showThreeYears = false;
+        const alreadyKnown = dex.has(job.id);
+        openUnderTenPopup(job, false, alreadyKnown);
+      });
+    });
+
     let step = 0;
     const totalSteps = 14;
     let lastIdx = -1;
@@ -1504,23 +1565,16 @@ export function mount(container, ctx) {
         items[winnerIdx]?.classList.add('picked');
         items[winnerIdx]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-        const isNew = !dex.has(winner.id);
-        if (isNew) {
-          dex.add(winner.id);
-          saveDex(dex);
-          dexCountEl.textContent = `${dex.size}/${CAREERS.length}`;
-          if (dex.size > (ctx.getBest(0) || 0)) ctx.setBest(dex.size);
-        }
-
-        ctx.sound.bigEat();
-        ctx.scorePop?.(`抽中：${winner.realTitle}！`, {
-          sub: `${winner.emoji} ${winner.fancyTitle}`,
-          theme: 'coral',
-          duration: 1200
+        ctx.sound.pop();
+        // 先用好聽的名字彈出來，不提前劇透！
+        ctx.scorePop?.(`✨ ${winner.fancyTitle}！`, {
+          sub: `${winner.emoji} 點開看看是什麼工作！`,
+          theme: 'gold',
+          duration: 1100
         });
 
         rollingTimer = setTimeout(() => {
-          openUnderTenPopup(winner, isNew);
+          openUnderTenPopup(winner, !dex.has(winner.id), false);
         }, 320);
       }
     };
