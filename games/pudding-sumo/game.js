@@ -2,7 +2,7 @@
 // 布丁彈力相撲 (Pudding Sumo) — 1–4 Player Turn-Based Elastic Plate Knockoff!
 // Drag back to flick your bouncy pudding and bump rivals off the cream plate!
 // ============================================================================
-import { createPartyController, PLAYERS_PRESET } from '../../core/party.js';
+import { createPartyController, PLAYERS_PRESET } from '../../core/party.js?v=44';
 
 export function mount(container, ctx) {
   container.innerHTML = `

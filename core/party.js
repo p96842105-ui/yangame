@@ -3,7 +3,7 @@
 // ============================================================================
 import { loadJSON, saveJSON, qualifiesTop3, addLeaderboardEntry, getLastPlayerName, setLastPlayerName } from './storage.js';
 import { renderTop3ListHTML } from './leaderboard-ui.js';
-import { triggerFireworksFX } from './effects.js';
+import { triggerFireworksFX, showScorePop } from './effects.js';
 
 export const PLAYERS_PRESET = [
   { id: 0, name: '1P 小熊', short: '1P', emoji: '🐻', color: '#FF7A59', bg: '#FFE8D6', stroke: '#DF5A3A' },
@@ -96,7 +96,10 @@ export function createPartyController(hostEl, ctx, opts) {
 
 
 
+  let partyFinishTimer = null;
+
   function showSetup() {
+    clearTimeout(partyFinishTimer);
     overlay.style.display = 'flex';
     overlay.innerHTML = `
       <div style="width:100%;max-width:440px;background:#FFFFFF;border:3px solid var(--border);border-radius:28px;padding:22px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.14);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
@@ -163,6 +166,7 @@ export function createPartyController(hostEl, ctx, opts) {
   }
 
   function startMatch() {
+    clearTimeout(partyFinishTimer);
     players = PLAYERS_PRESET.slice(0, playerCount).map((p) => ({ ...p, score: 0, bestTurn: 0, zeros: 0 }));
     round = 1;
     turnIdx = 0;
@@ -413,7 +417,8 @@ export function createPartyController(hostEl, ctx, opts) {
     }
 
     // Brief beat so everyone sees the score pop over the board before handoff
-    setTimeout(() => {
+    clearTimeout(partyFinishTimer);
+    partyFinishTimer = setTimeout(() => {
       if (!hostEl.isConnected) return;
       if (round > totalRounds) {
         showPodium();

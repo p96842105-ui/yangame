@@ -2,7 +2,7 @@
 // 搖搖鬆餅疊疊樂 (Pancake Stack) — 1–4 Player Pure 1-Click Timing Judgment!
 // Click anywhere when the swinging pancake lines up with the stack!
 // ============================================================================
-import { createPartyController } from '../../core/party.js';
+import { createPartyController } from '../../core/party.js?v=44';
 
 export function mount(container, ctx) {
   container.innerHTML = `

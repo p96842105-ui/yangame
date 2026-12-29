@@ -3,19 +3,19 @@
 // 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 15 款單人物理／益智／吞噬小遊戲
 // ============================================================================
 
-import * as curlingParty from './curling-party/game.js';
-import * as balloonPump from './balloon-pump/game.js';
-import * as frogJump from './frog-jump/game.js';
-import * as pancakeStack from './pancake-stack/game.js';
-import * as dartWheel from './dart-wheel/game.js';
-import * as cuteDiving from './cute-diving/game.js';
-import * as candyBowling from './candy-bowling/game.js';
-import * as puddingSumo from './pudding-sumo/game.js';
-import * as clawCatcher from './claw-catcher/game.js';
-import * as creamPiping from './cream-piping/game.js';
-import * as molePop from './mole-pop/game.js';
-import * as cakeDraw from './cake-draw/game.js';
-import * as cornerTap from './corner-tap/game.js?v=33';
+import * as curlingParty from './curling-party/game.js?v=44';
+import * as balloonPump from './balloon-pump/game.js?v=44';
+import * as frogJump from './frog-jump/game.js?v=44';
+import * as pancakeStack from './pancake-stack/game.js?v=44';
+import * as dartWheel from './dart-wheel/game.js?v=44';
+import * as cuteDiving from './cute-diving/game.js?v=44';
+import * as candyBowling from './candy-bowling/game.js?v=44';
+import * as puddingSumo from './pudding-sumo/game.js?v=44';
+import * as clawCatcher from './claw-catcher/game.js?v=44';
+import * as creamPiping from './cream-piping/game.js?v=44';
+import * as molePop from './mole-pop/game.js?v=44';
+import * as cakeDraw from './cake-draw/game.js?v=44';
+import * as cornerTap from './corner-tap/game.js?v=44';
 
 import * as ballEat from './ball-eat/game.js?v=30';
 import * as gliderStars from './glider-stars/game.js';

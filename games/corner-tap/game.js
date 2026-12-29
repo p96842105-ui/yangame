@@ -2,7 +2,7 @@
 // 搶拍大按鈕 (Corner Tap) — 1–4 Player SIMULTANEOUS Corner Buzzer Battle!
 // Everyone keeps a finger near their corner — smash FIRST when it turns green!
 // ============================================================================
-import { createPartyController, PLAYERS_PRESET } from '../../core/party.js';
+import { createPartyController, PLAYERS_PRESET } from '../../core/party.js?v=44';
 
 export function mount(container, ctx) {
   container.innerHTML = `

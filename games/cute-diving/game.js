@@ -2,7 +2,7 @@
 // 花式跳水大挑戰 (Cute Diving) — Upgraded to 1–4 Player Turn-Based Competition!
 // Pure mouse/touch: Click to jump -> Hold to tuck & spin -> Release to dive!
 // ============================================================================
-import { createPartyController } from '../../core/party.js';
+import { createPartyController } from '../../core/party.js?v=44';
 
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 

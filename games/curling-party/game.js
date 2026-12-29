@@ -2,7 +2,7 @@
 // 桌上 Q 版冰壺 (Curling Party) — 1–4 Player Turn-Based Elastic Ice Curling!
 // Pure mouse / touch drag-back to slide your stone and knock rivals out!
 // ============================================================================
-import { createPartyController } from '../../core/party.js';
+import { createPartyController } from '../../core/party.js?v=44';
 
 export function mount(container, ctx) {
   container.innerHTML = `
