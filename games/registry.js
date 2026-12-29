@@ -6,7 +6,7 @@
 import * as curlingParty from './curling-party/game.js?v=44';
 import * as balloonPump from './balloon-pump/game.js?v=44';
 import * as frogJump from './frog-jump/game.js?v=45';
-import * as pancakeStack from './pancake-stack/game.js?v=45';
+import * as pancakeStack from './pancake-stack/game.js?v=48';
 import * as dartWheel from './dart-wheel/game.js?v=44';
 import * as cuteDiving from './cute-diving/game.js?v=45';
 import * as candyBowling from './candy-bowling/game.js?v=44';
@@ -134,7 +134,7 @@ export const GAMES = [
     footerBg: '#FFF4DC',
     footerColor: '#9A6700',
     emoji: '🥞',
-    description: '抓準時機點一下放下鬆餅，大家輪流接力疊高塔！',
+    description: '一人一口氣無限往上疊！偏掉會切細，只剩一點點或掉下去就換下一位！',
     bestFormat: (v) => `最高 ${v} 分`,
     module: pancakeStack
   },
