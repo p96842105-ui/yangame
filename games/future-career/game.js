@@ -1128,6 +1128,79 @@ export function mount(container, ctx) {
         .fc-lotto-item { background: #fff; border: 2.5px solid #D5E4D0; border-radius: 16px; padding: 10px 10px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #2F412F; line-height: 1.25; transition: transform 0.08s, border-color 0.08s, background 0.08s, box-shadow 0.08s; }
         .fc-lotto-item.active { background: #FFF1D6; border-color: #FF944D; transform: scale(1.04); box-shadow: 0 0 0 3px rgba(255,148,77,0.32); z-index: 2; }
         .fc-lotto-item.picked { background: #FFE6DE; border-color: #FF5D3A; color: #9B240C; transform: scale(1.04); box-shadow: 0 0 0 4px rgba(255,93,58,0.28); z-index: 3; }
+
+        /* Desktop & large touchscreen PC enlargement */
+        @media (min-width: 900px) {
+          .fc-wrap { max-width: 1180px; gap: 22px; }
+          .fc-title-pill { font-size: 21px; padding: 10px 22px; }
+          .fc-dex-btn { font-size: 18px; padding: 10px 20px; }
+
+          .fc-paper { padding: 28px 32px 30px; border-radius: 30px; }
+          .fc-score-badge { padding: 12px 24px; border-radius: 24px; }
+          .fc-score-input { width: 126px; font-size: 66px; }
+          .fc-score-unit { font-size: 26px; }
+          .fc-tier-tag { font-size: 16px; padding: 6px 16px; }
+          .fc-comment { font-size: 19px; line-height: 1.5; }
+          .fc-slot-meter { font-size: 16px; gap: 8px; }
+          .fc-dot { width: 18px; height: 18px; }
+
+          .fc-slider-wrap { margin-top: 22px; gap: 14px; }
+          .fc-step-btn { width: 56px; height: 56px; font-size: 22px; border-radius: 16px; }
+          .fc-slider { height: 18px; }
+
+          .fc-presets { margin-top: 16px; gap: 10px; }
+          .fc-chip { font-size: 16px; padding: 10px 18px; }
+
+          .fc-go-btn { margin-top: 22px; padding: 18px 26px; font-size: 26px; border-radius: 24px; }
+
+          .fc-grid-title { font-size: 24px; }
+          .fc-grid-sub { font-size: 16px; }
+
+          .fc-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+          .fc-card { padding: 22px 20px; gap: 12px; border-radius: 26px; }
+          .fc-card-emoji { font-size: 38px; }
+          .fc-card-dept { font-size: 13.5px; padding: 4px 12px; }
+          .fc-card-fancy { font-size: 22px; line-height: 1.35; }
+          .fc-card-cta { font-size: 15px; }
+
+          .fc-card-locked { min-height: 176px; padding: 22px 18px; border-radius: 26px; }
+          .fc-card-locked .lk-ico { font-size: 34px; }
+          .fc-card-locked .lk-txt { font-size: 17px; }
+          .fc-card-locked .lk-sub { font-size: 14px; }
+
+          .fc-lotto-banner { font-size: 18px; padding: 16px 22px; border-radius: 22px; }
+          .fc-lotto-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+          .fc-lotto-item { font-size: 17.5px; padding: 16px 16px; gap: 12px; border-radius: 20px; line-height: 1.3; }
+          .fc-lotto-item > span:first-child { font-size: 32px !important; }
+
+          .fc-reveal { padding: 30px 30px; gap: 20px; border-radius: 30px; }
+          .fc-rev-ico { width: 92px; height: 92px; font-size: 52px; border-radius: 28px; }
+          .fc-rev-fancy { font-size: 17px; }
+          .fc-rarity-pill { font-size: 14.5px; padding: 4px 13px; }
+          .fc-rev-real-lbl { font-size: 16px; padding: 4px 12px; }
+          .fc-rev-real { font-size: 38px; }
+          .fc-rev-new { font-size: 14px; padding: 4px 12px; }
+          .fc-cmp-box { font-size: 17px; padding: 16px 18px; border-radius: 20px; line-height: 1.6; }
+          .fc-cmp-lbl { font-size: 15px; margin-bottom: 6px; }
+          .fc-meta-box { font-size: 17px; padding: 16px 20px; border-radius: 20px; gap: 8px; }
+          .fc-future-box { font-size: 18px; padding: 18px 20px; border-radius: 20px; }
+          .fc-btn { font-size: 18.5px; padding: 15px 18px; border-radius: 18px; }
+
+          .fc-modal-card { max-width: 880px !important; border-radius: 30px; border-width: 4px; }
+          .fc-modal-head { padding: 20px 26px; }
+          .fc-modal-head > div { font-size: 23px !important; }
+          .fc-modal-head button { font-size: 16px !important; padding: 8px 18px !important; }
+          .fc-modal-body { padding: 26px 28px; gap: 18px; }
+
+          .fc-odds-top { font-size: 17px; }
+          .fc-odds-top > span:last-child { font-size: 20px !important; }
+          .fc-table { font-size: 14.5px; }
+          .fc-table th, .fc-table td { padding: 10px 8px; }
+          .fc-table td:last-child { font-size: 14px !important; line-height: 1.55 !important; }
+
+          .fc-dex-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+          .fc-dex-item { padding: 16px; border-radius: 18px; }
+        }
       </style>
 
       <div class="fc-wrap">
