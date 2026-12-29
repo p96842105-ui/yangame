@@ -2364,7 +2364,7 @@ export function mount(container, ctx) {
       <div class="fc-lotto-grid">
         ${pool.map((j, i) => `
           <button class="fc-lotto-item" type="button" data-lidx="${i}" style="cursor:pointer;text-align:left;">
-            <span style="width:28px;height:28px;border-radius:10px;background:${dex.has(j.id) ? '#EFF7EC' : '#FFF4EC'};border:2px ${dex.has(j.id) ? 'solid #C4DDC0' : 'dashed #FFBDA8'};display:grid;place-items:center;font-size:${dex.has(j.id) ? '18px' : '15px'};font-weight:900;color:#E0603E;flex-shrink:0;">${dex.has(j.id) ? j.emoji : '？'}</span>
+            <span style="width:28px;height:28px;border-radius:10px;background:#FFF4EC;border:2px dashed #FFBDA8;display:grid;place-items:center;font-size:15px;font-weight:900;color:#E0603E;flex-shrink:0;">？</span>
             <span>${j.fancyTitle}</span>
           </button>
         `).join('')}
@@ -2373,7 +2373,7 @@ export function mount(container, ctx) {
 
     stageEl.querySelector('#fc-lotto-reroll').addEventListener('click', () => triggerRoll());
 
-    // 之後可以一個一個點下面每個職業看詳細資訊！
+    // 每次抽完，下方所有卡片都維持隱藏中；點下去會先顯示好聽頭銜，再按一次才揭曉真相！
     const items = [...stageEl.querySelectorAll('.fc-lotto-item')];
     items.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2382,8 +2382,7 @@ export function mount(container, ctx) {
         if (!job) return;
         ctx.sound.click();
         showThreeYears = false;
-        const alreadyKnown = dex.has(job.id);
-        openUnderTenPopup(job, false, alreadyKnown);
+        openUnderTenPopup(job, false, false);
       });
     });
 
