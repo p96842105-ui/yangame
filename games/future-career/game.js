@@ -1002,15 +1002,15 @@ const BRACKETS = [
     comment: (s) => s === 0 ? '0 分！連選擇權都被沒收了，只能從這 8 種基礎打工裡硬抽！' : '0～9 分沒有選擇權！只能從這個區間的 8 種基礎打工隨機抽一個！'
   },
   {
-    id: 'b1', band: 1, min: 10, max: 19, slots: 2,
-    label: '10～19 分・體力新手區', badge: '😵 2 選 1 起步',
+    id: 'b1', band: 1, min: 10, max: 19, slots: 3,
+    label: '10～19 分・體力新手區', badge: '😵 3 選 1 起步',
     color: '#D64D4D', bg: '#FFF0F0',
     weights: { 1: 100, 2: 0, 3: 0, 4: 0, 5: 0 },
     bandWeights: { 0: 30, 1: 70 },
-    comment: () => '好險有 10 分以上，勉強保住 2 個選擇權，但還是在基礎體力打工區！'
+    comment: () => '好險有 10 分以上，勉強保住 3 個選擇權，但還是在基礎體力打工區！'
   },
   {
-    id: 'b2', band: 2, min: 20, max: 29, slots: 2,
+    id: 'b2', band: 2, min: 20, max: 29, slots: 4,
     label: '20～29 分・街頭打拼區', badge: '😓 選擇仍有限',
     color: '#DF6442', bg: '#FFF2ED',
     weights: { 1: 100, 2: 0, 3: 0, 4: 0, 5: 0 },
@@ -1018,15 +1018,15 @@ const BRACKETS = [
     comment: () => '解鎖了街頭跑腿跟基礎操作類打工，但高階職業還在鎖著喔！'
   },
   {
-    id: 'b3', band: 3, min: 30, max: 39, slots: 3,
-    label: '30～39 分・穩定基層區', badge: '🙂 升級 3 選 1',
+    id: 'b3', band: 3, min: 30, max: 39, slots: 4,
+    label: '30～39 分・穩定基層區', badge: '🙂 4 選 1 選擇',
     color: '#D97724', bg: '#FFF6E8',
     weights: { 1: 55, 2: 45, 3: 0, 4: 0, 5: 0 },
     bandWeights: { 1: 15, 2: 25, 3: 60 },
-    comment: () => '可選格數增加到 3 格！開始出現比較穩定的基層與服務職缺囉！'
+    comment: () => '可選格數維持 4 格，開始解鎖穩定基層職！開始出現比較穩定的基層與服務職缺囉！'
   },
   {
-    id: 'b4', band: 4, min: 40, max: 49, slots: 3,
+    id: 'b4', band: 4, min: 40, max: 49, slots: 5,
     label: '40～49 分・街頭實戰區', badge: '🛵 熱門服務業',
     color: '#CE8A1D', bg: '#FFF9E6',
     weights: { 1: 10, 2: 90, 3: 0, 4: 0, 5: 0 },
@@ -1034,15 +1034,15 @@ const BRACKETS = [
     comment: () => '進入街頭實戰區！外送、手搖飲、超商這些高人氣職業都解鎖啦！'
   },
   {
-    id: 'b5', band: 5, min: 50, max: 59, slots: 4,
-    label: '50～59 分・差點及格區', badge: '😅 升級 4 選 1',
+    id: 'b5', band: 5, min: 50, max: 59, slots: 6,
+    label: '50～59 分・差點及格區', badge: '😅 升級 6 選 1',
     color: '#7A9A2B', bg: '#F3F9E6',
     weights: { 1: 0, 2: 50, 3: 50, 4: 0, 5: 0 },
     bandWeights: { 4: 20, 5: 60, 6: 20 },
-    comment: (s) => s === 59 ? '59 分！就差 1 分及格超可惜！但已經有 4 個職業可以選了！' : '開放 4 個選項！開始有機會抽到設計、客服、寵物美容等專業入門職！'
+    comment: (s) => s === 59 ? '59 分！就差 1 分及格超可惜！但已經有 6 個職業可以選了！' : '開放 6 個選項！開始有機會抽到設計、客服、寵物美容等專業入門職！'
   },
   {
-    id: 'b6', band: 6, min: 60, max: 69, slots: 4,
+    id: 'b6', band: 6, min: 60, max: 69, slots: 6,
     label: '60～69 分・及格技術區', badge: '🛠️ 專業手藝開跑',
     color: '#2F8A68', bg: '#E8F8F0',
     weights: { 1: 0, 2: 10, 3: 80, 4: 10, 5: 0 },
@@ -1050,15 +1050,15 @@ const BRACKETS = [
     comment: () => '及格萬歲！烘焙、美髮、冷氣技師、影音剪輯等一技之長職業大開門！'
   },
   {
-    id: 'b7', band: 7, min: 70, max: 79, slots: 5,
-    label: '70～79 分・專業菁英區', badge: '💼 升級 5 選 1',
+    id: 'b7', band: 7, min: 70, max: 79, slots: 7,
+    label: '70～79 分・專業菁英區', badge: '💼 升級 7 選 1',
     color: '#2579A8', bg: '#EAF5FF',
     weights: { 1: 0, 2: 0, 3: 25, 4: 75, 5: 0 },
     bandWeights: { 6: 15, 7: 60, 8: 25 },
-    comment: () => '很厲害！開放 5 個選項，軟體工程師、建築師、獸醫、同步口譯員都在向你招手！'
+    comment: () => '很厲害！開放 7 個選項，軟體工程師、建築師、獸醫、同步口譯員都在向你招手！'
   },
   {
-    id: 'b8', band: 8, min: 80, max: 89, slots: 5,
+    id: 'b8', band: 8, min: 80, max: 89, slots: 8,
     label: '80～89 分・高薪王牌區', badge: '✈️ 頂尖高薪群',
     color: '#6B48C8', bg: '#F3EEFF',
     weights: { 1: 0, 2: 0, 3: 0, 4: 70, 5: 30 },
@@ -1066,16 +1066,16 @@ const BRACKETS = [
     comment: () => '超強學霸！民航機師、牙醫師、半導體工程師機率超高，還有機會衝上頂尖傳說職！'
   },
   {
-    id: 'b9', band: 9, min: 90, max: 100, slots: 6,
-    label: '90～100 分・頂尖實力區', badge: '👑 6 格全開・純靠本事',
+    id: 'b9', band: 9, min: 90, max: 100, slots: 9,
+    label: '90～100 分・頂尖實力區', badge: '👑 9 格全開・純靠本事',
     color: '#B57A10', bg: '#FFF8DC',
     weights: { 1: 0, 2: 0, 3: 0, 4: 20, 5: 80 },
     bandWeights: { 8: 20, 9: 80 },
-    comment: (s) => s === 100 ? '滿分 100！！6 格全開，90% 都是靠個人實力拼出來的頂尖夢幻職業！' : '90 分以上全部靠本事！太空人、AI 科學家、腦神經外科名醫等你來挑！'
+    comment: (s) => s === 100 ? '滿分 100！！9 格全開，90% 都是靠個人實力拼出來的頂尖夢幻職業！' : '90 分以上全部靠本事！太空人、AI 科學家、腦神經外科名醫等你來挑！'
   }
 ];
 
-const LOCK_THRESHOLDS = [0, 0, 30, 50, 70, 90];
+const LOCK_THRESHOLDS = [0, 0, 0, 20, 40, 50, 70, 80, 90];
 
 function getBracket(score) {
   return BRACKETS.find((b) => score >= b.min && score <= b.max) || BRACKETS[0];
@@ -1700,7 +1700,7 @@ export function mount(container, ctx) {
     commentEl.textContent = b.comment(score);
 
     dotsEl.innerHTML = '';
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 9; i++) {
       const d = document.createElement('span');
       d.className = `fc-dot${i < b.slots ? ' on' : ''}`;
       dotsEl.appendChild(d);
@@ -1710,7 +1710,7 @@ export function mount(container, ctx) {
       slotTxtEl.textContent = `0 格（全部 ${b0Count} 種基礎打工強制抽！）`;
       goBtn.textContent = `🎲 列出 0～9 分全部 ${b0Count} 種・強制抽籤！`;
     } else {
-      slotTxtEl.textContent = `${b.slots} / 6 個`;
+      slotTxtEl.textContent = `${b.slots} / 9 個`;
       goBtn.textContent = '🔮 揭曉我的未來職業！';
     }
     if (playTick) ctx.sound.click();
@@ -1727,12 +1727,12 @@ export function mount(container, ctx) {
     }
 
     const { cards } = currentRoll;
-    const lockedCount = 6 - cards.length;
+    const lockedCount = 9 - cards.length;
 
     let html = `
       <div class="fc-grid-head">
         <div class="fc-grid-title">🎯 ${score} 分可選的未來職業（點一張簽約！）</div>
-        <div class="fc-grid-sub">已解鎖 ${cards.length} / 6 格・選完可看機率表</div>
+        <div class="fc-grid-sub">已解鎖 ${cards.length} / 9 格・選完可看機率表</div>
       </div>
       <div class="fc-cards">
     `;
@@ -2242,8 +2242,8 @@ export function mount(container, ctx) {
         renderCards(false);
         const b = currentRoll.bracket;
         ctx.scorePop?.(`${b.slots} 個職業可選！`, {
-          sub: b.slots === 6 ? '學霸特權！6 格全開 👑' : '快挑一個最順眼的頭銜！',
-          theme: b.slots >= 5 ? 'gold' : b.slots <= 2 ? 'coral' : 'mint',
+          sub: b.slots === 9 ? '學霸特權！9 格全開 👑' : '快挑一個最順眼的頭銜！',
+          theme: b.slots >= 8 ? 'gold' : b.slots <= 3 ? 'coral' : 'mint',
           duration: 1000
         });
       }
