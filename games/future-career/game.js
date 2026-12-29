@@ -895,7 +895,7 @@ export function mount(container, ctx) {
   }
 
   container.innerHTML = `
-    <div id="fc-root" style="position:relative;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#F5F9F1 0%,#ECF4E6 100%);padding:max(58px,calc(env(safe-area-inset-top) + 48px)) 16px 36px;box-sizing:border-box;font-family:var(--font-body);">
+    <div id="fc-root" style="position:relative;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#F5F9F1 0%,#ECF4E6 100%);padding:max(74px,calc(env(safe-area-inset-top) + 66px)) 16px 36px;box-sizing:border-box;font-family:var(--font-body);">
       <style>
         #fc-root * { box-sizing: border-box; }
         .fc-wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
