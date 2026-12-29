@@ -1,10 +1,18 @@
-// 未來職業占卜機 — 輸入 0~100 分，揭曉你的「高大上」未來職業！
-// 100% 滑鼠／觸控可玩（支援拉桿、快捷按鈕、也可直接點數字輸入）
+// 未來職業分配機 — 輸入 0~100 分，分數越高選擇越多、稀有好職業機率越高！
+// 100% 滑鼠／觸控可玩（支援拉桿、快捷按鈕、也可直接點數字輸入）+ 選完可查看機率表
 
 const DEX_KEY = 'yangame_career_dex_v1';
 
+const RARITY = {
+  1: { code: 'N',   name: '普通求生', color: '#7A867A', bg: '#F0F3EF', border: '#C9D3C7', emoji: '⚪' },
+  2: { code: 'R',   name: '街頭實戰', color: '#2F8A68', bg: '#E6F7EF', border: '#9CD8BC', emoji: '🟢' },
+  3: { code: 'SR',  name: '專業技術', color: '#2579A8', bg: '#E7F4FF', border: '#97CCF5', emoji: '🔵' },
+  4: { code: 'SSR', name: '菁英高薪', color: '#8A48C8', bg: '#F4ECFF', border: '#CCA6F5', emoji: '🟣' },
+  5: { code: 'UR',  name: '傳說夢幻', color: '#C47E00', bg: '#FFF6D8', border: '#F2C55C', emoji: '🟡' }
+};
+
 const CAREERS = [
-  // === Tier 1: 0–39 分（求生打工區 — 只能選 2 個）===
+  // === Tier 1 (N 普通求生 — 10 種) ===
   {
     id: 'dishwasher',
     tier: 1,
@@ -83,8 +91,60 @@ const CAREERS = [
     roast: '你對地球的貢獻比很多只會開會的人類大太多了！',
     threeYears: '3 年後：靠著精準眼光在回收堆裡撿到絕版公仔，直接賺進第一桶金！'
   },
+  {
+    id: 'cart-herder',
+    tier: 1,
+    emoji: '🛒',
+    dept: '載具歸位部',
+    fancyTitle: '大型賣場四輪載具軌跡歸位師',
+    realTitle: '大賣場收手推車工讀生',
+    fancyDesc: '負責高容量金屬網格載具之串聯編隊、轉向力學平衡與停車區集中調度。',
+    realDesc: '在停車場頂著大太陽，把一整排像火車一樣長的購物推車推回門口！',
+    salary: '⭐☆☆☆☆（腿力跟核心肌群練到像運動員）',
+    roast: '一次推 20 台推車轉彎不翻車，這操作技術根本秋名山車神！',
+    threeYears: '3 年後：手臂肌肉線條太完美，被健身房挖角當核心訓練教練！'
+  },
+  {
+    id: 'toilet-cleaner',
+    tier: 1,
+    emoji: '🚽',
+    dept: '衛生陶瓷部',
+    fancyTitle: '公共衛生陶瓷器皿潔淨維護師',
+    realTitle: '公廁清潔員',
+    fancyDesc: '維護都市高頻使用白瓷衛浴設備之抑菌標準，確保公共微空間氣味清新舒適。',
+    realDesc: '拿著馬桶刷跟漂白水，把廁所刷到亮晶晶、香噴噴！',
+    salary: '⭐⭐☆☆☆（大家最感謝的幕後英雄）',
+    roast: '沒有你，全人類出門在外都會陷入絕望，你是真正的城市守護者！',
+    threeYears: '3 年後：成為百貨公司五星級廁所評鑑總監，所到之處閃閃發光！'
+  },
+  {
+    id: 'ironing',
+    tier: 1,
+    emoji: '👔',
+    dept: '織品平整部',
+    fancyTitle: '高溫蒸氣紡織品分子平整師',
+    realTitle: '洗衣店燙衣服員工',
+    fancyDesc: '運用高壓水蒸氣軟化棉質與聚酯纖維氫鍵，精準消除三維織物表面皺褶。',
+    realDesc: '拿著重重的蒸氣熨斗，把客人皺巴巴的襯衫燙得平平整整！',
+    salary: '⭐⭐☆☆☆（冬天上班超溫暖，夏天練耐熱）',
+    roast: '強迫症患者的天堂，把皺襯衫燙平的那一瞬間超療癒！',
+    threeYears: '3 年後：研發零皺褶神級燙衣法，連精品西裝品牌都找你合作！'
+  },
+  {
+    id: 'weeder',
+    tier: 1,
+    emoji: '🌾',
+    dept: '生態除障部',
+    fancyTitle: '有機農田非目標植被清除專家',
+    realTitle: '田裡拔草除草工',
+    fancyDesc: '執行生態系競爭植物精準移除作業，優化主作物日照與土壤養分吸收率。',
+    realDesc: '戴著斗笠蹲在田裡，頂著太陽把雜草一根一根拔乾淨！',
+    salary: '⭐☆☆☆☆（免費大自然芬多精＋小麥色健康肌膚）',
+    roast: '別人花錢去農場體驗一日農夫，你天天體驗還有錢拿！',
+    threeYears: '3 年後：悟出有機種植祕訣，種出超甜水果變成團購爆款！'
+  },
 
-  // === Tier 2: 40–59 分（差點及格區 — 解鎖 3 個選項）===
+  // === Tier 2 (R 街頭實戰 — 10 種) ===
   {
     id: 'delivery',
     tier: 2,
@@ -163,8 +223,60 @@ const CAREERS = [
     roast: '大家永遠覺得差一公分就套中，然後又掏了一百塊！',
     threeYears: '3 年後：成為夜市主委，連國外觀光客都專程來找你挑戰！'
   },
+  {
+    id: 'parking-guide',
+    tier: 2,
+    emoji: '🅿️',
+    dept: '靜態交通部',
+    fancyTitle: '都市機動載具靜態空間引導官',
+    realTitle: '停車場指揮交通員',
+    fancyDesc: '手持發光信號棒協調多輛動力載具之轉彎半徑與泊車間距，防止物理碰撞發生。',
+    realDesc: '拿著螢光棒吹哨子揮手：「來來來～左打到底～好！停！」',
+    salary: '⭐⭐☆☆☆（哨子吹得超響，全場都聽你指揮）',
+    roast: '手一舉起來連百萬超跑都得乖乖停下，氣場直接拉滿！',
+    threeYears: '3 年後：指揮手勢優雅到像交響樂指揮家，紅到上新聞！'
+  },
+  {
+    id: 'claw-restocker',
+    tier: 2,
+    emoji: '🧸',
+    dept: '引力娛樂部',
+    fancyTitle: '自動化夾取機台引力調校師',
+    realTitle: '娃娃機台主補貨員',
+    fancyDesc: '精密微調三爪機械臂張力係數與玩偶重心擺位，維持娛樂裝置最佳心跳平衡。',
+    realDesc: '開玻璃門補娃娃、擺出看起來超好夾的位置，順便偷偷調一下爪力！',
+    salary: '⭐⭐⭐☆☆（懂擺位真的會默默賺很爽）',
+    roast: '你決定了多少路人今天能不能抱著卡比獸回家！',
+    threeYears: '3 年後：開了一整間 24 小時零食夾娃娃樂園，天天客滿！'
+  },
+  {
+    id: 'fish-seller',
+    tier: 2,
+    emoji: '🐟',
+    dept: '水域鮮食部',
+    fancyTitle: '生鮮水域生物急速保鮮主理人',
+    realTitle: '菜市場賣魚老闆助手',
+    fancyDesc: '於碎冰低溫陣列中展演高蛋白海洋物種，並以精準刀工執行去鱗與解剖服務。',
+    realDesc: '穿雨鞋在市場喊「現撈喔～新鮮海魚便宜賣，阿姨幫你多送兩隻蝦！」',
+    salary: '⭐⭐⭐☆☆（早起很拚，但現金流超穩）',
+    roast: '嘴甜喊一聲「美女姊姊」，整攤魚不到中午就全部秒殺！',
+    threeYears: '3 年後：開了海產直播間，喊一聲「+1」一晚賣出上千箱海鮮！'
+  },
+  {
+    id: 'laundry-pro',
+    tier: 2,
+    emoji: '👕',
+    dept: '家務美學部',
+    fancyTitle: '高空懸掛織品光能乾燥管理員',
+    realTitle: '家事代洗代摺達人',
+    fancyDesc: '結合紫外線殺菌與空間摺疊幾何學，將凌亂衣櫃升級為精品展示級收納矩陣。',
+    realDesc: '幫忙碌的上班族洗衣服、曬被子、把衣服摺得像豆腐塊一樣整齊！',
+    salary: '⭐⭐⭐☆☆（現代懶人超多，預約根本排不完）',
+    roast: '大家最討厭摺衣服，你只要會摺衣服就能成為大家眼中的神！',
+    threeYears: '3 年後：成立「極致收納家政團隊」，客戶排隊排到半年後！'
+  },
 
-  // === Tier 3: 60–74 分（安全及格區 — 解鎖 4 個選項）===
+  // === Tier 3 (SR 專業技術 — 9 種) ===
   {
     id: 'baker',
     tier: 3,
@@ -243,8 +355,47 @@ const CAREERS = [
     roast: '記性比電腦還強，不管誰走進來一律叫帥哥美女就對了！',
     threeYears: '3 年後：蛋餅脆到上新聞，開了超人氣連鎖早午餐店！'
   },
+  {
+    id: 'nail-artist',
+    tier: 3,
+    emoji: '💅',
+    dept: '指尖微雕部',
+    fancyTitle: '指尖光療樹脂微距彩繪師',
+    realTitle: '美甲師',
+    fancyDesc: '於平方公分級角質表面以 UV 聚合膠繪製微距珠光藝術，大幅提升客戶心情指數。',
+    realDesc: '幫客人修指甲、塗閃亮亮光療膠、貼蝴蝶結水鑽，聊八卦聊到忘記時間！',
+    salary: '⭐⭐⭐⭐☆（手藝好客單價超高，自由度滿分）',
+    roast: '一雙手就能畫出整片星空，根本是微距界的畢卡索！',
+    threeYears: '3 年後：開了自己的質感美甲沙龍，網美預約要排三個月！'
+  },
+  {
+    id: 'video-editor',
+    tier: 3,
+    emoji: '🎬',
+    dept: '節奏多巴胺部',
+    fancyTitle: '動態影像節奏多巴胺調音師',
+    realTitle: '短影音剪輯師',
+    fancyDesc: '精準切分每 0.5 秒視覺轉場與音效卡點，讓觀眾手指停在螢幕上完全滑不走。',
+    realDesc: '熬夜剪 Reels 跟 YouTube 影片、上搞笑字幕跟綜藝音效！',
+    salary: '⭐⭐⭐⭐☆（遠端接案超彈性，爆紅片酬直接起飛）',
+    roast: '看到路人跌倒，你腦中自動響起搞笑配樂跟慢動作重播！',
+    threeYears: '3 年後：成為百萬訂閱頻道御用剪輯大神，成立自己的影像工作室！'
+  },
+  {
+    id: 'pet-groomer',
+    tier: 3,
+    emoji: '🐩',
+    dept: '毛絨造型部',
+    fancyTitle: '萌寵毛髮空氣動力學造型總監',
+    realTitle: '寵物美容師',
+    fancyDesc: '針對犬貓柔軟絨毛實施黃金比例圓弧修剪，打造走在路上回頭率 300% 的雲朵造型。',
+    realDesc: '幫比熊犬跟貴賓狗洗澡吹毛，把牠們剪成一顆超圓超萌的棉花糖！',
+    salary: '⭐⭐⭐☆☆（每天被可愛毛孩包圍，療癒度爆表）',
+    roast: '雖然偶爾會被狗狗甩一身水，但剪完變棉花糖的那刻超有成就感！',
+    threeYears: '3 年後：作品紅到國外寵物雜誌，變成超人氣寵物造型名師！'
+  },
 
-  // === Tier 4: 75–89 分（學霸預備區 — 解鎖 5 個選項）===
+  // === Tier 4 (SSR 菁英高薪 — 8 種) ===
   {
     id: 'engineer',
     tier: 4,
@@ -323,8 +474,34 @@ const CAREERS = [
     roast: '雖然偶爾會被貓咪賞巴掌，但看到牠們康復搖尾巴一切都值了！',
     threeYears: '3 年後：開了森林系人氣動物醫院，成為毛孩界最受信賴的名醫！'
   },
+  {
+    id: 'interpreter',
+    tier: 4,
+    emoji: '🎙️',
+    dept: '聲波語意部',
+    fancyTitle: '跨語言即時聲波語意轉換官',
+    realTitle: '國際同步口譯員',
+    fancyDesc: '於零點五秒延遲內將多國語系複雜論述即時解碼並優雅轉譯，串聯全球領袖對話。',
+    realDesc: '坐在玻璃隔音室裡戴耳機，一邊聽英文日文一邊秒翻成流利中文！',
+    salary: '⭐⭐⭐⭐⭐（按小時算高薪，大腦根本雙核心 CPU）',
+    roast: '別人看外國電影要看字幕，你本人就是行走的即時字幕機！',
+    threeYears: '3 年後：成為國際高峰會御用口譯，飛遍全球各大城市！'
+  },
+  {
+    id: 'chip-engineer',
+    tier: 4,
+    emoji: '🔬',
+    dept: '奈米微影部',
+    fancyTitle: '奈米級矽晶微影光刻領航師',
+    realTitle: '半導體製程工程師',
+    fancyDesc: '在比頭髮細一萬倍的矽晶圓上雕刻數百億顆電晶體，推動全球手機與電腦進化。',
+    realDesc: '穿著全身無塵衣在科技廠顧機台，年終獎金領到讓朋友超羨慕！',
+    salary: '⭐⭐⭐⭐⭐（科技業護國神山等級待遇！）',
+    roast: '全世界每個人的手機裡，都藏著你細心雕出來的奈米小宇宙！',
+    threeYears: '3 年後：晉升研發副理，股票分紅直接讓你提早買下夢想新房！'
+  },
 
-  // === Tier 5: 90–100 分（傳說滿分區 — 6 個選項全解鎖！）===
+  // === Tier 5 (UR 傳說夢幻 — 8 種) ===
   {
     id: 'astronaut',
     tier: 5,
@@ -402,30 +579,105 @@ const CAREERS = [
     salary: '⭐⭐⭐⭐⭐（財富自由天花板，羨煞全宇宙）',
     roast: '考這麼高分最後選擇快樂躺平，這才是真正的人生智慧啊！',
     threeYears: '3 年後：又多買了兩棟海景民宿，過著天天吃下午茶的神仙生活！'
+  },
+  {
+    id: 'game-director',
+    tier: 5,
+    emoji: '🎮',
+    dept: '幻想造夢部',
+    fancyTitle: '全球虛擬樂園沉浸體驗造夢師',
+    realTitle: '世界級遊戲製作人',
+    fancyDesc: '構築橫跨億萬玩家心靈的奇幻互動世界，讓全人類在你的創意宇宙裡歡笑冒險。',
+    realDesc: '把腦子裡最酷的點子做成神級電玩，全球玩家搶著熬夜破關！',
+    salary: '⭐⭐⭐⭐⭐（名留遊戲史，走到哪都有粉絲要簽名）',
+    roast: '上班合法打電動還拿年度最佳遊戲大獎，人生贏家無誤！',
+    threeYears: '3 年後：新作狂賣 2000 萬套，直接舉辦全球專屬玩家嘉年華！'
+  },
+  {
+    id: 'bio-scientist',
+    tier: 5,
+    emoji: '🧬',
+    dept: '生命密碼部',
+    fancyTitle: '跨世紀基因密碼生命解譯大師',
+    realTitle: '諾貝爾級生技科學家',
+    fancyDesc: '破解雙股螺旋深處的演化密碼，開發改變人類健康與壽命極限的奇蹟新科技。',
+    realDesc: '在超先進實驗室裡解開生命奧祕，拯救無數人的超級大英雄！',
+    salary: '⭐⭐⭐⭐⭐（榮譽、獎金與歷史地位全部拉滿）',
+    roast: '名字直接印在未來小朋友的生物課本上，讓他們背你的名字！',
+    threeYears: '3 年後：受邀前往瑞典領取世界最高榮譽科學獎章！'
   }
 ];
 
-const TIER_META = [
-  { tier: 1, minScore: 0,  maxScore: 39,  slots: 2, label: '求生打工區', badge: '💀 選擇超有限', color: '#E05A5A', bg: '#FFF0F0', comment: (s) => s === 0 ? '0 分？！老師已經在旁邊深呼吸了…' : s < 20 ? '考卷背面是不是完全沒翻開？！' : '分數偏低，系統只能幫你配對最硬核的基礎職缺…' },
-  { tier: 2, minScore: 40, maxScore: 59,  slots: 3, label: '差點及格區', badge: '😅 再努力一點', color: '#D97724', bg: '#FFF6E8', comment: (s) => s === 59 ? '59 分！就差 1 分及格，心痛到無法呼吸！' : '差一點點就及格了，先從街頭實戰系職業起步吧！' },
-  { tier: 3, minScore: 60, maxScore: 74,  slots: 4, label: '安全及格區', badge: '🙂 穩健過關', color: '#2F8A68', bg: '#E8F8F0', comment: () => '及格萬歲！已經有滿多不錯的職業可以挑囉～' },
-  { tier: 4, minScore: 75, maxScore: 89,  slots: 5, label: '學霸預備區', badge: '😎 選擇超豐富', color: '#2579A8', bg: '#EAF5FF', comment: () => '很厲害耶！各大熱門高薪行業都向你敞開大門！' },
-  { tier: 5, minScore: 90, maxScore: 100, slots: 6, label: '傳說滿分區', badge: '👑 全職業解鎖', color: '#B57A10', bg: '#FFF8DC', comment: (s) => s === 100 ? '滿分 100！！全宇宙的夢幻職業任你隨便挑！' : '超級學霸降臨！全部 6 個職業格子直接全開！' }
+// Score brackets with exact selectable slot counts AND real probability weights [Tier1..Tier5]
+// 0–10 分：只有 2 個普通職業（100% N），分數越高選擇越多、高階職業機率越高！
+const BRACKETS = [
+  {
+    id: 'b0', min: 0, max: 10, slots: 2,
+    label: '0～10 分・極限求生區', badge: '💀 僅限普通打工',
+    color: '#D64545', bg: '#FFECEC',
+    weights: { 1: 100, 2: 0, 3: 0, 4: 0, 5: 0 },
+    comment: (s) => s === 0 ? '0 分？！老師已經在旁邊深呼吸了…目前只有 2 個普通職業能選！' : '0～10 分超級危險！高階職業全部鎖死，只能從最普通的工作起步…'
+  },
+  {
+    id: 'b1', min: 11, max: 39, slots: 2,
+    label: '11～39 分・基礎打工區', badge: '😵 選擇超有限',
+    color: '#E05A5A', bg: '#FFF0F0',
+    weights: { 1: 78, 2: 20, 3: 2, 4: 0, 5: 0 },
+    comment: (s) => s < 25 ? '考卷背面是不是完全沒翻開？！選項很少，幾乎都是普通工作喔！' : '分數偏低，只有 2 個選項，偶爾才有機會抽到街頭實戰職缺…'
+  },
+  {
+    id: 'b2', min: 40, max: 59, slots: 3,
+    label: '40～59 分・差點及格區', badge: '😅 再努力一點',
+    color: '#D97724', bg: '#FFF6E8',
+    weights: { 1: 28, 2: 50, 3: 19, 4: 3, 5: 0 },
+    comment: (s) => s === 59 ? '59 分！就差 1 分及格，心痛到無法呼吸！但解鎖到 3 個選項囉！' : '差一點點就及格了！解鎖 3 個選項，還有 3% 微弱奇蹟能抽到高薪職！'
+  },
+  {
+    id: 'b3', min: 60, max: 74, slots: 4,
+    label: '60～74 分・安全及格區', badge: '🙂 穩健過關',
+    color: '#2F8A68', bg: '#E8F8F0',
+    weights: { 1: 12, 2: 26, 3: 44, 4: 16, 5: 2 },
+    comment: () => '及格萬歲！開放 4 個選項，專業技術職機率大增，開始有機會碰運氣抽傳說！'
+  },
+  {
+    id: 'b4', min: 75, max: 89, slots: 5,
+    label: '75～89 分・學霸預備區', badge: '😎 高薪機率大增',
+    color: '#2579A8', bg: '#EAF5FF',
+    weights: { 1: 6, 2: 12, 3: 26, 4: 44, 5: 12 },
+    comment: () => '很厲害耶！開放 5 個選項，菁英高薪職機率衝到 44%，傳說夢幻職也大幅提升！'
+  },
+  {
+    id: 'b5', min: 90, max: 100, slots: 6,
+    label: '90～100 分・傳說滿分區', badge: '👑 全開＋夢幻高機率',
+    color: '#B57A10', bg: '#FFF8DC',
+    weights: { 1: 3, 2: 5, 3: 10, 4: 32, 5: 50 },
+    comment: (s) => s === 100 ? '滿分 100！！6 格全開、傳說夢幻職機率爆衝最高！（但小心 3% 隱藏洗碗陷阱 😂）' : '超級學霸降臨！6 個職業全開，有一半機率直接出傳說級夢幻職業！'
+  }
 ];
 
 const LOCK_THRESHOLDS = [0, 0, 40, 60, 75, 90];
 
-function getTierInfo(score) {
-  return TIER_META.find((t) => score >= t.minScore && score <= t.maxScore) || TIER_META[0];
+function getBracket(score) {
+  return BRACKETS.find((b) => score >= b.min && score <= b.max) || BRACKETS[0];
 }
 
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+// Compute exact probabilities for any score 0..100 (adds a tiny extra UR boost at 100!)
+function getOddsForScore(score) {
+  const b = getBracket(score);
+  if (score === 100) {
+    return { 1: 3, 2: 4, 3: 8, 4: 25, 5: 60 };
   }
-  return a;
+  return { ...b.weights };
+}
+
+function pickWeightedTier(odds) {
+  const r = Math.random() * 100;
+  let acc = 0;
+  for (let t = 1; t <= 5; t++) {
+    acc += odds[t] || 0;
+    if (r < acc) return t;
+  }
+  return 1;
 }
 
 function loadDex() {
@@ -444,49 +696,32 @@ function saveDex(set) {
   } catch {}
 }
 
-// Pick `slots` career cards tailored to the player's score tier.
-// Low score -> strictly low tier (few choices!).
-// Higher score -> guarantees top unlocked tier options + mix of lower tiers (for funny title-trap surprises!).
+// Genuine weighted random draw matching the displayed probability table!
 function rollCareers(score) {
-  const info = getTierInfo(score);
-  const maxTier = info.tier;
-  const count = info.slots;
+  const bracket = getBracket(score);
+  const odds = getOddsForScore(score);
+  const count = bracket.slots;
   const picked = [];
   const usedIds = new Set();
 
-  const addFromTier = (tier, n) => {
-    const pool = shuffle(CAREERS.filter((c) => c.tier === tier && !usedIds.has(c.id)));
-    for (const item of pool.slice(0, n)) {
-      picked.push(item);
-      usedIds.add(item.id);
+  for (let i = 0; i < count; i++) {
+    let tier = pickWeightedTier(odds);
+    let pool = CAREERS.filter((c) => c.tier === tier && !usedIds.has(c.id));
+    // Fallback if that tier ran out of unused entries
+    if (pool.length === 0) {
+      pool = CAREERS.filter((c) => !usedIds.has(c.id) && (odds[c.tier] || 0) > 0);
     }
-  };
-
-  if (maxTier === 1) {
-    // Low score: ONLY 2 Tier-1 jobs!
-    addFromTier(1, 2);
-  } else if (maxTier === 2) {
-    // 3 slots: 2 from Tier 2 + 1 from Tier 1
-    addFromTier(2, 2);
-    addFromTier(1, 1);
-  } else if (maxTier === 3) {
-    // 4 slots: 2 from Tier 3 + 1 from Tier 2 + 1 from Tier 1
-    addFromTier(3, 2);
-    addFromTier(2, 1);
-    addFromTier(1, 1);
-  } else if (maxTier === 4) {
-    // 5 slots: 3 from Tier 4 + 1 from Tier 3 + 1 from Tier 1~2
-    addFromTier(4, 3);
-    addFromTier(3, 1);
-    addFromTier(Math.random() < 0.5 ? 1 : 2, 1);
-  } else {
-    // Tier 5 (90~100): ALL 6 slots! 3 from Tier 5 + 2 from Tier 4 + 1 funny wildcard from Tier 1~2!
-    addFromTier(5, 3);
-    addFromTier(4, 2);
-    addFromTier(Math.random() < 0.65 ? 1 : 2, 1);
+    if (pool.length === 0) {
+      pool = CAREERS.filter((c) => !usedIds.has(c.id));
+    }
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    if (chosen) {
+      picked.push(chosen);
+      usedIds.add(chosen.id);
+    }
   }
 
-  return { info, cards: shuffle(picked).slice(0, count) };
+  return { bracket, odds, cards: picked };
 }
 
 export function mount(container, ctx) {
@@ -495,10 +730,10 @@ export function mount(container, ctx) {
   let currentRoll = null;
   let selectedJob = null;
   let showThreeYears = false;
+  let showOddsModal = false;
   let showDexModal = false;
   let rollingTimer = null;
 
-  // Sync encyclopedia count to best score if already collected
   if (dex.size > 0 && dex.size > (ctx.getBest(0) || 0)) {
     ctx.setBest(dex.size);
   }
@@ -507,7 +742,7 @@ export function mount(container, ctx) {
     <div id="fc-root" style="position:relative;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#F5F9F1 0%,#ECF4E6 100%);padding:max(58px,calc(env(safe-area-inset-top) + 48px)) 16px 36px;box-sizing:border-box;font-family:var(--font-body);">
       <style>
         #fc-root * { box-sizing: border-box; }
-        .fc-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        .fc-wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
         .fc-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
         .fc-title-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 2.5px solid #C8DFC2; font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #2E402E; box-shadow: 0 3px 10px rgba(46,64,46,0.08); }
         .fc-dex-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 999px; background: #FFF8E1; border: 2.5px solid #F0C45A; color: #8A5A00; font-family: var(--font-display); font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #E0B243; transition: transform 0.1s; }
@@ -523,7 +758,7 @@ export function mount(container, ctx) {
 
         .fc-comment-box { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 6px; }
         .fc-tier-tag { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
-        .fc-comment { font-size: 15px; font-weight: 700; color: #3D503D; line-height: 1.45; }
+        .fc-comment { font-size: 14.5px; font-weight: 700; color: #3D503D; line-height: 1.45; }
         .fc-slot-meter { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13px; font-weight: 700; color: #5F735F; }
         .fc-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #C8DFC2; background: #E9F1E6; transition: all 0.18s; }
         .fc-dot.on { background: #4CC39A; border-color: #2B8A68; transform: scale(1.1); }
@@ -542,11 +777,11 @@ export function mount(container, ctx) {
         .fc-go-btn { margin-top: 16px; width: 100%; padding: 15px 20px; border-radius: 20px; border: none; background: linear-gradient(180deg, #FF8E72 0%, #F26444 100%); color: #fff; font-family: var(--font-display); font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 5px 0 #C84528, 0 8px 20px rgba(242,100,68,0.28); transition: transform 0.1s; letter-spacing: 0.5px; }
         .fc-go-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #C84528; }
 
-        .fc-grid-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
+        .fc-grid-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; flex-wrap: wrap; }
         .fc-grid-title { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: #2E402E; }
         .fc-grid-sub { font-size: 13px; font-weight: 700; color: #647A64; }
 
-        .fc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+        .fc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
         @media (max-width: 520px) { .fc-cards { grid-template-columns: 1fr 1fr; gap: 10px; } }
 
         .fc-card { position: relative; background: #FFF; border: 3px solid #C8DFC2; border-radius: 22px; padding: 16px 14px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 5px 0 #D4E6CF; transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s; }
@@ -569,8 +804,9 @@ export function mount(container, ctx) {
         @keyframes fcPopIn { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
         .fc-rev-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .fc-rev-ico { width: 68px; height: 68px; border-radius: 22px; background: #FFF2EC; border: 3px solid #FFBDA8; display: grid; place-items: center; font-size: 38px; flex-shrink: 0; }
-        .fc-rev-fancy { font-size: 13px; font-weight: 800; color: #7C8F7C; }
-        .fc-rev-real-wrap { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+        .fc-rev-fancy { font-size: 13px; font-weight: 800; color: #7C8F7C; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .fc-rarity-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 900; border: 1.5px solid; }
+        .fc-rev-real-wrap { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
         .fc-rev-real-lbl { font-size: 13px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #FF785A; color: #fff; }
         .fc-rev-real { font-family: var(--font-display); font-size: 28px; font-weight: 900; color: #243524; }
         .fc-rev-new { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #FFD166; color: #6B4400; }
@@ -586,16 +822,30 @@ export function mount(container, ctx) {
         .fc-future-box { background: #EEF6FF; border: 2.5px solid #9AC8F5; border-radius: 16px; padding: 13px 15px; font-size: 14px; font-weight: 800; color: #1E4B7A; line-height: 1.5; animation: fcPopIn 0.25s ease; }
 
         .fc-rev-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-        .fc-btn { flex: 1; min-width: 140px; padding: 12px 16px; border-radius: 16px; border: none; font-family: var(--font-display); font-size: 15px; font-weight: 800; cursor: pointer; transition: transform 0.1s; }
+        .fc-btn { flex: 1; min-width: 140px; padding: 12px 14px; border-radius: 16px; border: none; font-family: var(--font-display); font-size: 15px; font-weight: 800; cursor: pointer; transition: transform 0.1s; }
         .fc-btn:active { transform: translateY(2px); }
+        .fc-btn-purple { background: #8E5CE6; color: #fff; box-shadow: 0 4px 0 #6638B8; }
         .fc-btn-blue { background: #4DA3FF; color: #fff; box-shadow: 0 4px 0 #2A78CC; }
         .fc-btn-mint { background: #3FC198; color: #fff; box-shadow: 0 4px 0 #238E6B; }
         .fc-btn-cream { background: #FFF; color: #384E38; border: 2.5px solid #C8DFC2; box-shadow: 0 4px 0 #C8DFC2; }
 
-        .fc-dex-modal { position: fixed; inset: 0; z-index: 80; background: rgba(30,45,30,0.45); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; }
-        .fc-dex-card { width: 100%; max-width: 680px; max-height: 84vh; background: #FFFDF7; border: 3px solid #C8DFC2; border-radius: 26px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.22); }
-        .fc-dex-head { padding: 16px 20px; background: #EFF7EC; border-bottom: 2px solid #D4E6CF; display: flex; align-items: center; justify-content: space-between; }
-        .fc-dex-body { padding: 16px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; }
+        .fc-modal { position: fixed; inset: 0; z-index: 80; background: rgba(30,45,30,0.48); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 14px; }
+        .fc-modal-card { width: 100%; max-width: 680px; max-height: 86vh; background: #FFFDF7; border: 3px solid #C8DFC2; border-radius: 26px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.24); }
+        .fc-modal-head { padding: 15px 18px; background: #EFF7EC; border-bottom: 2px solid #D4E6CF; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .fc-modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+
+        .fc-odds-row { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; border-radius: 14px; border: 2px solid #E3ECE0; background: #fff; }
+        .fc-odds-row.hit { border-color: #FF8E72; background: #FFF6F2; box-shadow: 0 0 0 2px rgba(255,142,114,0.2); }
+        .fc-odds-top { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 800; gap: 8px; }
+        .fc-bar-bg { height: 10px; border-radius: 999px; background: #EDF3EB; overflow: hidden; }
+        .fc-bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+        .fc-table { width: 100%; border-collapse: collapse; font-size: 12px; font-weight: 700; text-align: center; }
+        .fc-table th, .fc-table td { padding: 7px 4px; border-bottom: 1.5px solid #E3ECE0; }
+        .fc-table th { background: #F1F8EE; color: #365036; font-weight: 800; }
+        .fc-table tr.cur td { background: #FFF4DF; color: #8A4F00; font-weight: 900; }
+
+        .fc-dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
         .fc-dex-item { border-radius: 16px; padding: 12px; border: 2px solid #D5E5D0; background: #fff; display: flex; flex-direction: column; gap: 4px; }
         .fc-dex-item.locked { background: #F2F5F0; border-style: dashed; color: #8A9A8A; }
       </style>
@@ -630,9 +880,9 @@ export function mount(container, ctx) {
           </div>
 
           <div class="fc-presets">
-            <button class="fc-chip" type="button" data-val="12">💀 12 分</button>
-            <button class="fc-chip" type="button" data-val="45">😅 45 分</button>
-            <button class="fc-chip" type="button" data-val="59">💔 59 分</button>
+            <button class="fc-chip" type="button" data-val="5">💀 5 分</button>
+            <button class="fc-chip" type="button" data-val="25">😵 25 分</button>
+            <button class="fc-chip" type="button" data-val="55">😅 55 分</button>
             <button class="fc-chip" type="button" data-val="68">🙂 68 分</button>
             <button class="fc-chip" type="button" data-val="84">😎 84 分</button>
             <button class="fc-chip" type="button" data-val="100">👑 100 分</button>
@@ -645,7 +895,8 @@ export function mount(container, ctx) {
         <div id="fc-stage"></div>
       </div>
 
-      <div id="fc-dex-modal" class="fc-dex-modal" style="display:none;"></div>
+      <div id="fc-odds-modal" class="fc-modal" style="display:none;"></div>
+      <div id="fc-dex-modal" class="fc-modal" style="display:none;"></div>
     </div>
   `;
 
@@ -658,6 +909,7 @@ export function mount(container, ctx) {
   const stageEl = container.querySelector('#fc-stage');
   const dexBtn = container.querySelector('#fc-dex-btn');
   const dexCountEl = container.querySelector('#fc-dex-count');
+  const oddsModalEl = container.querySelector('#fc-odds-modal');
   const dexModalEl = container.querySelector('#fc-dex-modal');
 
   function setScore(val, playTick = false) {
@@ -665,20 +917,20 @@ export function mount(container, ctx) {
     score = clamped;
     scoreInput.value = String(score);
     sliderEl.value = String(score);
-    const info = getTierInfo(score);
-    scoreInput.style.color = info.color;
-    tierTagEl.textContent = `${info.badge} · ${info.label}`;
-    tierTagEl.style.background = info.bg;
-    tierTagEl.style.color = info.color;
-    commentEl.textContent = info.comment(score);
+    const b = getBracket(score);
+    scoreInput.style.color = b.color;
+    tierTagEl.textContent = `${b.badge} · ${b.label}`;
+    tierTagEl.style.background = b.bg;
+    tierTagEl.style.color = b.color;
+    commentEl.textContent = b.comment(score);
 
     dotsEl.innerHTML = '';
     for (let i = 0; i < 6; i++) {
       const d = document.createElement('span');
-      d.className = `fc-dot${i < info.slots ? ' on' : ''}`;
+      d.className = `fc-dot${i < b.slots ? ' on' : ''}`;
       dotsEl.appendChild(d);
     }
-    slotTxtEl.textContent = `${info.slots} / 6 個`;
+    slotTxtEl.textContent = `${b.slots} / 6 個`;
     if (playTick) ctx.sound.click();
   }
 
@@ -686,19 +938,19 @@ export function mount(container, ctx) {
     if (!currentRoll) {
       stageEl.innerHTML = `
         <div style="text-align:center;padding:24px 16px;color:#6A806A;font-size:14px;font-weight:700;">
-          👆 拖動滑桿或點選分數，再按「揭曉我的未來職業」看看你能選哪些神級頭銜！
+          👆 拖動滑桿或點選分數，再按「揭曉我的未來職業」！分數越高可選越多、稀有好職業機率越高喔！
         </div>
       `;
       return;
     }
 
-    const { info, cards } = currentRoll;
+    const { cards } = currentRoll;
     const lockedCount = 6 - cards.length;
 
     let html = `
       <div class="fc-grid-head">
         <div class="fc-grid-title">🎯 ${score} 分可選的未來職業（點一張簽約！）</div>
-        <div class="fc-grid-sub">已解鎖 ${cards.length} / 6 格</div>
+        <div class="fc-grid-sub">已解鎖 ${cards.length} / 6 格・選完可看機率表</div>
       </div>
       <div class="fc-cards">
     `;
@@ -723,7 +975,7 @@ export function mount(container, ctx) {
         <div class="fc-card-locked">
           <div class="lk-ico">🔒</div>
           <div class="lk-txt">分數不足，已鎖定</div>
-          <div class="lk-sub">需要 ${req} 分以上才能解鎖！</div>
+          <div class="lk-sub">需要 ${req} 分以上解鎖！</div>
         </div>
       `;
     }
@@ -756,15 +1008,19 @@ export function mount(container, ctx) {
       }
     }
 
-    if (job.tier >= 4) {
+    const r = RARITY[job.tier];
+    if (job.tier === 5) {
+      ctx.sound.firework();
+      ctx.scorePop?.(`UR ${job.realTitle}！`, { sub: `${job.emoji} 傳說夢幻大獎！`, theme: 'gold', duration: 1300 });
+    } else if (job.tier === 4) {
       ctx.sound.win();
-      ctx.scorePop?.(`${job.realTitle}！`, { sub: `${job.emoji} 恭喜錄取高階夢幻職缺！`, theme: 'gold', duration: 1200 });
+      ctx.scorePop?.(`SSR ${job.realTitle}！`, { sub: `${job.emoji} 恭喜錄取高薪職缺！`, theme: 'gold', duration: 1200 });
     } else if (job.tier === 3) {
       ctx.sound.bigEat();
-      ctx.scorePop?.(`${job.realTitle}！`, { sub: `${job.emoji} 真相大公開！`, theme: 'mint', duration: 1100 });
+      ctx.scorePop?.(`SR ${job.realTitle}！`, { sub: `${job.emoji} 專業技術職！`, theme: 'mint', duration: 1100 });
     } else {
       ctx.sound.pop();
-      ctx.scorePop?.(`其實是…${job.realTitle}！`, { sub: `${job.emoji} 哈哈哈哈哈`, theme: 'coral', duration: 1200 });
+      ctx.scorePop?.(`其實是…${job.realTitle}！`, { sub: `${job.emoji} ${r.code} ${r.name}`, theme: 'coral', duration: 1200 });
     }
 
     renderReveal(isNew);
@@ -773,13 +1029,19 @@ export function mount(container, ctx) {
   function renderReveal(isNew = false) {
     const job = selectedJob;
     if (!job) return;
+    const r = RARITY[job.tier];
+    const rollOdds = currentRoll?.odds || getOddsForScore(score);
+    const hitPct = rollOdds[job.tier] ?? 0;
 
     stageEl.innerHTML = `
       <div class="fc-reveal">
         <div class="fc-rev-head">
           <div class="fc-rev-ico">${job.emoji}</div>
           <div style="flex:1;min-width:180px;">
-            <div class="fc-rev-fancy">✨ 履歷職稱：${job.fancyTitle}</div>
+            <div class="fc-rev-fancy">
+              <span class="fc-rarity-pill" style="background:${r.bg};color:${r.color};border-color:${r.border};">${r.emoji} ${r.code} ${r.name}（機率 ${hitPct}%）</span>
+              <span>✨ ${job.fancyTitle}</span>
+            </div>
             <div class="fc-rev-real-wrap">
               <span class="fc-rev-real-lbl">翻譯成人話</span>
               <span class="fc-rev-real">${job.realTitle}</span>
@@ -807,12 +1069,19 @@ export function mount(container, ctx) {
         ${showThreeYears ? `<div class="fc-future-box">⏳ ${job.threeYears}</div>` : ''}
 
         <div class="fc-rev-actions">
-          ${!showThreeYears ? `<button id="fc-3yr" class="fc-btn fc-btn-blue" type="button">🎰 看看 3 年後的發展</button>` : ''}
-          <button id="fc-back-cards" class="fc-btn fc-btn-cream" type="button">↩️ 看同分數其他選項</button>
-          <button id="fc-reroll" class="fc-btn fc-btn-mint" type="button">🔄 換個分數再測！</button>
+          <button id="fc-odds-btn" class="fc-btn fc-btn-purple" type="button">📊 查看機率表</button>
+          ${!showThreeYears ? `<button id="fc-3yr" class="fc-btn fc-btn-blue" type="button">🎰 3 年後發展</button>` : ''}
+          <button id="fc-back-cards" class="fc-btn fc-btn-cream" type="button">↩️ 看其他選項</button>
+          <button id="fc-reroll" class="fc-btn fc-btn-mint" type="button">🔄 換分數重測</button>
         </div>
       </div>
     `;
+
+    stageEl.querySelector('#fc-odds-btn').addEventListener('click', () => {
+      ctx.sound.click();
+      showOddsModal = true;
+      renderOddsModal();
+    });
 
     const btn3yr = stageEl.querySelector('#fc-3yr');
     if (btn3yr) {
@@ -839,6 +1108,108 @@ export function mount(container, ctx) {
     });
   }
 
+  function renderOddsModal() {
+    if (!showOddsModal) {
+      oddsModalEl.style.display = 'none';
+      return;
+    }
+    oddsModalEl.style.display = 'flex';
+    const b = currentRoll?.bracket || getBracket(score);
+    const odds = currentRoll?.odds || getOddsForScore(score);
+    const hitTier = selectedJob?.tier || null;
+
+    const sampleExamples = {
+      1: '洗碗工、掃地清潔工、發傳單、收手推車…',
+      2: '美食外送員、鹽酥雞師傅、手搖飲、娃娃機補貨…',
+      3: '麵包師傅、髮型師、冷氣師傅、美甲師、短影音剪輯…',
+      4: '軟體工程師、民航機師、牙醫師、半導體工程師…',
+      5: '太空人、AI 科學家、科技 CEO、包租公、遊戲製作人…'
+    };
+
+    oddsModalEl.innerHTML = `
+      <div class="fc-modal-card">
+        <div class="fc-modal-head">
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:#2E402E;">📊 未來職業機率表（本次 ${score} 分・${b.slots} 選 1）</div>
+          <button id="fc-odds-close" type="button" style="border:none;background:#fff;border:2px solid #C8DFC2;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;color:#2E402E;">關閉 ✕</button>
+        </div>
+        <div class="fc-modal-body">
+          <div style="font-size:13px;font-weight:700;color:#4B614B;background:#F3FAF0;border:2px solid #CFE3CA;border-radius:14px;padding:10px 12px;line-height:1.5;">
+            🎯 目前分數 <b>${score} 分</b>（${b.label}）：每張職業卡都會依下方真實機率抽出，分數越高，不只能選的卡片越多，抽到 <b>SSR / UR 好職業</b> 的機率也越高！
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${[5, 4, 3, 2, 1].map((t) => {
+              const r = RARITY[t];
+              const pct = odds[t] || 0;
+              const isHit = hitTier === t;
+              return `
+                <div class="fc-odds-row${isHit ? ' hit' : ''}">
+                  <div class="fc-odds-top">
+                    <span style="color:${r.color};">${r.emoji} ${r.code} ${r.name}${isHit ? ' 🎯 你剛抽到這個！' : ''}</span>
+                    <span style="font-family:var(--font-display);font-size:16px;color:${pct > 0 ? r.color : '#9AA69A'};">${pct}%</span>
+                  </div>
+                  <div class="fc-bar-bg">
+                    <div class="fc-bar-fill" style="width:${pct}%;background:${r.color};"></div>
+                  </div>
+                  <div style="font-size:11.5px;color:#6A7D6A;font-weight:600;">代表職業：${sampleExamples[t]}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div>
+            <div style="font-family:var(--font-display);font-size:15px;font-weight:800;color:#2E402E;margin-bottom:6px;">📈 各分數段機率對照表</div>
+            <div style="overflow-x:auto;border:2px solid #D8E7D4;border-radius:14px;background:#fff;">
+              <table class="fc-table">
+                <thead>
+                  <tr>
+                    <th>分數區間</th>
+                    <th>可選</th>
+                    <th>⚪ N</th>
+                    <th>🟢 R</th>
+                    <th>🔵 SR</th>
+                    <th>🟣 SSR</th>
+                    <th>🟡 UR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${BRACKETS.map((row) => {
+                    const isCur = row.id === b.id && score !== 100;
+                    return `
+                      <tr class="${isCur ? 'cur' : ''}">
+                        <td>${row.min}～${row.max}分</td>
+                        <td>${row.slots}格</td>
+                        <td>${row.weights[1]}%</td>
+                        <td>${row.weights[2]}%</td>
+                        <td>${row.weights[3]}%</td>
+                        <td>${row.weights[4]}%</td>
+                        <td>${row.weights[5]}%</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                  <tr class="${score === 100 ? 'cur' : ''}">
+                    <td>100滿分</td>
+                    <td>6格</td>
+                    <td>3%</td>
+                    <td>4%</td>
+                    <td>8%</td>
+                    <td>25%</td>
+                    <td>60%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    oddsModalEl.querySelector('#fc-odds-close').addEventListener('click', () => {
+      showOddsModal = false;
+      renderOddsModal();
+    });
+  }
+
   function triggerRoll() {
     clearTimeout(rollingTimer);
     selectedJob = null;
@@ -858,10 +1229,10 @@ export function mount(container, ctx) {
         ctx.sound.bigEat();
         currentRoll = rollCareers(score);
         renderCards(false);
-        const info = currentRoll.info;
-        ctx.scorePop?.(`${info.slots} 個職業可選！`, {
-          sub: info.slots <= 2 ? '分數太低，選擇好少啊 😅' : info.slots === 6 ? '學霸特權！全部解鎖 👑' : '快挑一個最順眼的頭銜！',
-          theme: info.slots >= 5 ? 'gold' : info.slots <= 2 ? 'coral' : 'mint',
+        const b = currentRoll.bracket;
+        ctx.scorePop?.(`${b.slots} 個職業可選！`, {
+          sub: score <= 10 ? '0～10 分只有普通打工啊 😅' : b.slots === 6 ? '學霸特權！6 格全開 👑' : '快挑一個最順眼的頭銜！',
+          theme: b.slots >= 5 ? 'gold' : b.slots <= 2 ? 'coral' : 'mint',
           duration: 1000
         });
       }
@@ -875,36 +1246,41 @@ export function mount(container, ctx) {
       return;
     }
     dexModalEl.style.display = 'flex';
-    const tierHint = { 1: '0~39分', 2: '40~59分', 3: '60~74分', 4: '75~89分', 5: '90~100分' };
     dexModalEl.innerHTML = `
-      <div class="fc-dex-card">
-        <div class="fc-dex-head">
+      <div class="fc-modal-card">
+        <div class="fc-modal-head">
           <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:#2E402E;">📚 未來職業圖鑑（${dex.size} / ${CAREERS.length}）</div>
           <button id="fc-dex-close" type="button" style="border:none;background:#fff;border:2px solid #C8DFC2;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;color:#2E402E;">關閉 ✕</button>
         </div>
-        <div class="fc-dex-body">
-          ${CAREERS.map((c) => {
-            const unlocked = dex.has(c.id);
-            if (unlocked) {
-              return `
-                <div class="fc-dex-item">
-                  <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span style="font-size:22px;">${c.emoji}</span>
-                    <span style="font-size:11px;font-weight:800;color:#5B785B;background:#EFF7EC;padding:2px 8px;border-radius:999px;">${tierHint[c.tier]}</span>
+        <div class="fc-modal-body">
+          <div class="fc-dex-grid">
+            ${CAREERS.map((c) => {
+              const r = RARITY[c.tier];
+              const unlocked = dex.has(c.id);
+              if (unlocked) {
+                return `
+                  <div class="fc-dex-item" style="border-color:${r.border};">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <span style="font-size:22px;">${c.emoji}</span>
+                      <span style="font-size:11px;font-weight:900;color:${r.color};background:${r.bg};padding:2px 8px;border-radius:999px;">${r.emoji} ${r.code}</span>
+                    </div>
+                    <div style="font-size:13px;font-weight:800;color:#233323;line-height:1.3;">${c.fancyTitle}</div>
+                    <div style="font-size:12px;font-weight:800;color:#E86240;">＝ ${c.realTitle}</div>
                   </div>
-                  <div style="font-size:13px;font-weight:800;color:#233323;line-height:1.3;">${c.fancyTitle}</div>
-                  <div style="font-size:12px;font-weight:800;color:#E86240;">＝ ${c.realTitle}</div>
+                `;
+              }
+              return `
+                <div class="fc-dex-item locked">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:18px;">🔒</span>
+                    <span style="font-size:11px;font-weight:800;color:${r.color};">${r.code} ${r.name}</span>
+                  </div>
+                  <div style="font-size:13px;font-weight:800;">尚未解鎖</div>
+                  <div style="font-size:11px;font-weight:700;">多多嘗試不同分數吧！</div>
                 </div>
               `;
-            }
-            return `
-              <div class="fc-dex-item locked">
-                <div style="font-size:20px;">🔒</div>
-                <div style="font-size:13px;font-weight:800;">尚未解鎖</div>
-                <div style="font-size:11px;font-weight:700;">試試 ${tierHint[c.tier]} 區間！</div>
-              </div>
-            `;
-          }).join('')}
+            }).join('')}
+          </div>
         </div>
       </div>
     `;
@@ -941,6 +1317,13 @@ export function mount(container, ctx) {
     ctx.sound.click();
     showDexModal = true;
     renderDexModal();
+  });
+
+  oddsModalEl.addEventListener('click', (e) => {
+    if (e.target === oddsModalEl) {
+      showOddsModal = false;
+      renderOddsModal();
+    }
   });
 
   dexModalEl.addEventListener('click', (e) => {
