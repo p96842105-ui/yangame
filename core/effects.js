@@ -158,10 +158,11 @@ export function showScorePop(text, opts = {}) {
 
   const el = document.createElement('div');
   el.className = `yg-score-pop is-${theme}`;
+  el.style.animationDuration = `${duration}ms`;
   el.innerHTML = `<div class="yg-score-main"></div>${sub ? `<div class="yg-score-sub"></div>` : ''}`;
   el.querySelector('.yg-score-main').textContent = text;
   if (sub) el.querySelector('.yg-score-sub').textContent = sub;
 
   layer.appendChild(el);
-  setTimeout(() => el.remove(), duration);
+  setTimeout(() => el.remove(), duration + 80);
 }

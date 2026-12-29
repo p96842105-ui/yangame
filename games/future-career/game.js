@@ -2585,7 +2585,7 @@ export function mount(container, ctx) {
       ctx.scorePop?.(`SR ${job.realTitle}！`, { sub: `${job.emoji} 專業技術職！`, theme: 'mint', duration: 1100 });
     } else {
       ctx.sound.pop();
-      ctx.scorePop?.(`其實是…\n${job.realTitle}！`, { sub: `${job.emoji} ${r.code} ${r.name}`, theme: 'coral', duration: 1200 });
+      ctx.scorePop?.(`其實是…\n${job.realTitle}！`, { sub: `${job.emoji} ${r.code} ${r.name}`, theme: 'coral', duration: 2600 });
     }
 
     renderReveal(isNew);
@@ -2820,7 +2820,7 @@ export function mount(container, ctx) {
         ctx.scorePop?.(`其實是…\n${job.realTitle}！`, {
           sub: `${job.emoji} ${r.code} ${r.name}`,
           theme: 'coral',
-          duration: 1200
+          duration: 2600
         });
         openUnderTenPopup(job, newlyUnlocked, true);
       };

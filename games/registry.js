@@ -32,7 +32,7 @@ import * as bubblePop from './bubble-pop/game.js?v=33';
 import * as game2048 from './game-2048/game.js';
 import * as gameReaction from './game-reaction/game.js?v=33';
 import * as gameMemory from './game-memory/game.js?v=33';
-import * as futureCareer from './future-career/game.js?v=54';
+import * as futureCareer from './future-career/game.js?v=55';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },
