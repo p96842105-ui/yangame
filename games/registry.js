@@ -32,6 +32,7 @@ import * as bubblePop from './bubble-pop/game.js?v=33';
 import * as game2048 from './game-2048/game.js';
 import * as gameReaction from './game-reaction/game.js?v=33';
 import * as gameMemory from './game-memory/game.js?v=33';
+import * as futureCareer from './future-career/game.js?v=34';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },
@@ -43,6 +44,25 @@ export const CATEGORIES = [
 ];
 
 export const GAMES = [
+  {
+    id: 'future-career',
+    title: '未來職業分配機',
+    category: 'puzzle',
+    categoryLabel: '趣味占卜',
+    stars: '★★★',
+    status: 'playable',
+    featured: true,
+    edgeToEdge: true,
+    coverImg: './assets/cover-future-career.jpg',
+    bgColor: '#F3F9EE',
+    borderColor: '#C4DDC0',
+    footerBg: '#FFF4E6',
+    footerColor: '#C8522E',
+    emoji: '🔮',
+    description: '輸入 0～100 分抽未來職業！分數越低選擇越少，點擊簽約揭曉「高大上頭銜」的爆笑真相！',
+    bestFormat: (v) => `圖鑑 ${v}/30`,
+    module: futureCareer
+  },
   // === 1–4 Player Turn-Based Party Games ===
   {
     id: 'curling-party',
