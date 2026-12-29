@@ -1295,15 +1295,15 @@ const BRACKETS = [
     color: '#C93A3A', bg: '#FFECEC',
     weights: { 1: 100, 2: 0, 3: 0, 4: 0, 5: 0 },
     bandWeights: { 0: 100 },
-    comment: (s) => s === 0 ? '0 分！連選擇權都被沒收了，只能從這 8 種基礎打工裡硬抽！' : '0～9 分沒有選擇權！只能從這個區間的 8 種基礎打工隨機抽一個！'
+    comment: (s) => { const n = CAREERS.filter((c) => c.band === 0).length; return s === 0 ? `0 分！連選擇權都被沒收了，只能從這 ${n} 種基礎打工裡硬抽！` : `0～9 分沒有選擇權！只能從這個區間的 ${n} 種基礎打工隨機抽一個！`; }
   },
   {
     id: 'b1', band: 1, min: 10, max: 19, slots: 3,
-    label: '10～19 分・體力新手區', badge: '😵 3 選 1 起步',
+    label: '10～19 分・體力新手區', badge: '😵 基礎打工池',
     color: '#D64D4D', bg: '#FFF0F0',
     weights: { 1: 100, 2: 0, 3: 0, 4: 0, 5: 0 },
     bandWeights: { 0: 30, 1: 70 },
-    comment: () => '好險有 10 分以上，勉強保住 3 個選擇權，但還是在基礎體力打工區！'
+    comment: () => '好險有 10 分以上，多了一點新手打工可以抽，但還是要靠體力硬撐！'
   },
   {
     id: 'b2', band: 2, min: 20, max: 29, slots: 4,
@@ -1315,11 +1315,11 @@ const BRACKETS = [
   },
   {
     id: 'b3', band: 3, min: 30, max: 39, slots: 4,
-    label: '30～39 分・穩定基層區', badge: '🙂 4 選 1 選擇',
+    label: '30～39 分・穩定基層區', badge: '🙂 基層服務池',
     color: '#D97724', bg: '#FFF6E8',
     weights: { 1: 55, 2: 45, 3: 0, 4: 0, 5: 0 },
     bandWeights: { 1: 15, 2: 25, 3: 60 },
-    comment: () => '可選格數維持 4 格，開始解鎖穩定基層職！開始出現比較穩定的基層與服務職缺囉！'
+    comment: () => '開始出現比較穩定的基層與服務職缺，不用只靠最硬核的打工囉！'
   },
   {
     id: 'b4', band: 4, min: 40, max: 49, slots: 5,
@@ -1331,11 +1331,11 @@ const BRACKETS = [
   },
   {
     id: 'b5', band: 5, min: 50, max: 59, slots: 6,
-    label: '50～59 分・差點及格區', badge: '😅 升級 6 選 1',
+    label: '50～59 分・差點及格區', badge: '😅 接近及格池',
     color: '#7A9A2B', bg: '#F3F9E6',
     weights: { 1: 0, 2: 50, 3: 50, 4: 0, 5: 0 },
     bandWeights: { 4: 20, 5: 60, 6: 20 },
-    comment: (s) => s === 59 ? '59 分！就差 1 分及格超可惜！但已經有 6 個職業可以選了！' : '開放 6 個選項！開始有機會抽到設計、客服、寵物美容等專業入門職！'
+    comment: (s) => s === 59 ? '59 分！就差 1 分及格超可惜！不過已經能抽到不錯的入門技術職了！' : '開始有機會抽到設計、客服、寵物美容等專業入門職！'
   },
   {
     id: 'b6', band: 6, min: 60, max: 69, slots: 6,
@@ -1347,11 +1347,11 @@ const BRACKETS = [
   },
   {
     id: 'b7', band: 7, min: 70, max: 79, slots: 7,
-    label: '70～79 分・專業菁英區', badge: '💼 升級 7 選 1',
+    label: '70～79 分・專業菁英區', badge: '💼 專業菁英池',
     color: '#2579A8', bg: '#EAF5FF',
     weights: { 1: 0, 2: 0, 3: 25, 4: 75, 5: 0 },
     bandWeights: { 6: 15, 7: 60, 8: 25 },
-    comment: () => '很厲害！開放 7 個選項，軟體工程師、建築師、獸醫、同步口譯員都在向你招手！'
+    comment: () => '很厲害！軟體工程師、建築師、獸醫、物理治療師都在獎池裡等你抽！'
   },
   {
     id: 'b8', band: 8, min: 80, max: 89, slots: 8,
@@ -1363,11 +1363,11 @@ const BRACKETS = [
   },
   {
     id: 'b9', band: 9, min: 90, max: 100, slots: 9,
-    label: '90～100 分・頂尖實力區', badge: '👑 9 格全開・純靠本事',
+    label: '90～100 分・頂尖實力區', badge: '👑 頂尖實力・純靠本事',
     color: '#B57A10', bg: '#FFF8DC',
     weights: { 1: 0, 2: 0, 3: 0, 4: 20, 5: 80 },
     bandWeights: { 8: 20, 9: 80 },
-    comment: (s) => s === 100 ? '滿分 100！！9 格全開，90% 都是靠個人實力拼出來的頂尖夢幻職業！' : '90 分以上全部靠本事！太空人、AI 科學家、腦神經外科名醫等你來挑！'
+    comment: (s) => s === 100 ? '滿分 100！！90% 機率直接抽出靠個人實力拼出來的頂尖夢幻職業！' : '90 分以上全部靠本事！太空人、AI 科學家、腦神經外科名醫等你來抽！'
   }
 ];
 
@@ -2339,7 +2339,7 @@ export function mount(container, ctx) {
         </div>
         <div class="fc-modal-body">
           <div style="font-size:13px;font-weight:700;color:#4B614B;background:#F3FAF0;border:2px solid #CFE3CA;border-radius:14px;padding:10px 12px;line-height:1.5;">
-            🎯 目前分數 <b>${score} 分</b>（${b.label}）：分數越高，<b>能選的格數越多</b>，且越容易抽到靠個人實力的 <b>SSR / UR 高階職業</b>！
+            🎯 目前分數 <b>${score} 分</b>（${b.label}）：分數越高，<b>獎池等級越高</b>，越容易直接抽出靠個人實力的 <b>SSR / UR 高階職業</b>！
           </div>
 
           <div style="display:flex;flex-direction:column;gap:8px;">
@@ -2369,7 +2369,7 @@ export function mount(container, ctx) {
                 <thead>
                   <tr>
                     <th style="text-align:center;white-space:nowrap;">分數</th>
-                    <th style="text-align:center;white-space:nowrap;">可選</th>
+                    <th style="text-align:center;white-space:nowrap;">獎池</th>
                     <th>專屬區間職業（共 ${CAREERS.length} 種・全靠實力）</th>
                   </tr>
                 </thead>
@@ -2381,7 +2381,7 @@ export function mount(container, ctx) {
                     return `
                       <tr class="${isCur ? 'cur' : ''}">
                         <td style="text-align:center;white-space:nowrap;font-weight:800;">${row.min}～${row.max}</td>
-                        <td style="text-align:center;white-space:nowrap;">${row.slots === 0 ? '強制抽' : `${row.slots}格`}</td>
+                        <td style="text-align:center;white-space:nowrap;">${CAREERS.filter((c) => (row.bandWeights[c.band] || 0) > 0).length}種</td>
                         <td style="font-size:11.5px;line-height:1.45;">${jobNames}</td>
                       </tr>
                     `;
