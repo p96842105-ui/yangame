@@ -997,6 +997,144 @@ function rollCareers(score) {
   return { bracket, odds, cards: picked };
 }
 
+
+// Extra multi-column reality details: boss/customer yelling, humble pain points, and tiny perks!
+const JOB_REALITY = {
+  // Band 0 (0–9 分 — 最卑微、最容易被老闆罵！)
+  'dishwasher': {
+    boss: '「動作快一點！後面還有三疊碗沒洗，這個盤子油成這樣你是用眼睛洗的嗎？重洗！」',
+    pain: '冬天用冷水洗到十根手指又紅又皺，圍裙全濕透，還被濺到一臉廚餘水。',
+    perk: '偶爾廚師會偷偷留一碗邊角料滷肉飯給你墊肚子。'
+  },
+  'sweeper': {
+    boss: '「剛掃完怎麼地上又有紙屑？風吹的？那你就跟在風後面再掃一次！」',
+    pain: '彎腰掃地掃到腰快斷掉，路人還邊走邊直接從你剛掃好的垃圾堆踩過去。',
+    perk: '每天準時下班，順便達成日行 15,000 步不用花錢上健身房。'
+  },
+  'toilet-cleaner': {
+    boss: '「三號門怎麼還有一點味道？客人都在皺眉了，拿刷子再給我蹲下去刷一遍！」',
+    pain: '遇到沒公德心的客人留下一團恐怖現場，屏住呼吸邊乾嘔邊把地板刷乾淨。',
+    perk: '手握全棟最高潔癖標準，只要戴上耳機刷地沒人敢靠近打擾你。'
+  },
+  'weeder': {
+    boss: '「這一整排雜草今天不拔完不能收工！太陽大？那我幫你把草帽壓低一點好了！」',
+    pain: '蹲在泥土裡拔草三小時，站起來眼前一片黑，小腿還被小黑蚊咬成紅豆冰。',
+    perk: '收工時喝一瓶冰涼運動飲料，那個爽度比中獎還誇張。'
+  },
+  'pool-leaves': {
+    boss: '「剛才不是撈乾淨了嗎？風一吹又飄十片下來！別發呆，快點再繞泳池走三圈！」',
+    pain: '頂著 37 度大太陽舉著長網子撈樹葉，汗滴進眼睛痛到睜不開。',
+    perk: '偶爾可以偷偷把腳伸進冰涼的池水邊緣降溫一秒。'
+  },
+  'freezer-ice': {
+    boss: '「這個冰霜厚到門都關不起來了，半小時內鏟不完，今天飲料你請客！」',
+    pain: '手凍到像兩塊冷凍貢丸，小冰屑一直飛進領口裡，打噴嚏打不停。',
+    perk: '整片厚冰塊「喀啦」掉下來的瞬間，比捏一百顆泡泡紙還療癒！'
+  },
+  'bench-tester': {
+    boss: '「叫你測溫度不是叫你睡著！口水都滴到椅子上了，扣半小時薪水！」',
+    pain: '大太陽把木椅曬到燙屁股，還要硬撐著微笑寫「本小時座椅體感：微燙」。',
+    perk: '雖然薪水少得可憐，但至少真的沒什麼業績壓力。'
+  },
+  'lights-off': {
+    boss: '「昨天三樓走廊的廁所燈沒關！你知道一度電多少錢嗎？今晚全棟再多檢查兩遍！」',
+    pain: '整層樓烏漆嘛黑只剩逃生綠光，關完最後一盞燈要百米衝刺衝進電梯。',
+    perk: '一個人獨佔空蕩蕩的整棟樓，偶爾可以偷偷大喊一聲測試回音。'
+  },
+  // Band 1 (10–19 分)
+  'flyer': {
+    boss: '「怎麼一小時才發掉 20 張？笑大聲一點！不要站著像電線桿一樣！」',
+    pain: '微笑遞出 50 張傳單被 48 個人當空氣，好不容易拿去的那張 3 秒後躺在垃圾桶。',
+    perk: '終於有一位可愛阿嬤溫柔接過去還說「辛苦囉」。'
+  },
+  'cart-herder': {
+    boss: '「B2 那邊又塞車了！你不會一次多推五台喔？速度太慢了！」',
+    pain: '大太陽下推著 15 台像火車一樣歪掉的推車，還差點擦到旁邊的進口車。',
+    perk: '練出超穩核心與鐵腿，走起路來都自帶風。'
+  },
+  'plastic-bag': {
+    boss: '「客人後面排一排了！一個袋子開這麼久？先舔手指啊（開玩笑別真的舔）！」',
+    pain: '冬天手太乾搓半天打不開塑膠袋，後面客人嘆氣的白眼像雷射一樣射在背上。',
+    perk: '把整籃雜貨塞得像藝術品一樣穩固，成就感莫名爆棚。'
+  },
+  'mascot-suit': {
+    boss: '「不能拿頭套下來透氣！小朋友在看！再跳三遍可愛的舞！」',
+    pain: '布偶裝裡面熱到像移動烤箱，汗流到眼睛都睜不開，頭套還被熊孩子用力拍打。',
+    perk: '在裡面偷偷翻白眼、做鬼臉，外面永遠沒人發現！'
+  },
+  'traffic-cone': {
+    boss: '「歪了！第三顆歪了兩公分！全部給我重排到跟尺量的一樣直！」',
+    pain: '大太陽下扛著一疊超重的橡膠三角錐來回奔跑，手套裡全是沙子。',
+    perk: '排成一條完美筆直的橘色線，強迫症看了超滿足。'
+  },
+  'bike-pump': {
+    boss: '「這個客人趕時間，打氣打快一點！不要只用嘴巴喘氣！」',
+    pain: '幫二十台輪胎全扁的腳踏車狂打氣，隔天雙手酸到連湯匙都拿不穩。',
+    perk: '客人連聲說「謝謝帥哥／美女」心情瞬間好一半。'
+  },
+  // Band 2 (20–29 分)
+  'window-cleaner': {
+    boss: '「那邊逆光還有一條水痕！客人從裡面看超明顯，再爬上去擦一次！」',
+    pain: '擦完兩大面落地窗手快抬不起來，剛擦亮不到五分鐘就開始飄毛毛雨。',
+    perk: '玻璃亮到透明的那一刻，自己照鏡子都覺得帥氣。'
+  },
+  'ironing': {
+    boss: '「客人的襯衫領子沒燙平！你燙壞一件賠十件薪水喔！」',
+    pain: '站在蒸氣熨斗旁邊滿頭大汗，手背不小心燙到一小條紅紅的印子。',
+    perk: '皺巴巴的衣服一滑過變筆挺，超級解壓！'
+  },
+  'recycler': {
+    boss: '「這個寶特瓶裡面還有半口飲料你沒倒？重新拆開分類！」',
+    pain: '夏天回收場味道超重，還要把一座小山高的紙箱一個個割開壓扁綁緊。',
+    perk: '偶爾撿到全新未拆的小擺飾或舊書，像在尋寶一樣。'
+  },
+  'ticket-tear': {
+    boss: '「不要只顧著看海報！那位沒買票的差點走進去了，眼睛睜大！」',
+    pain: '假日尖峰連站四小時撕了 800 張票，嘴角笑到快僵硬抽筋。',
+    perk: '整天吹著電影院超強冷氣，空氣裡永遠是甜滋滋焦糖爆米花香。'
+  },
+  'megaphone': {
+    boss: '「聲音太小了！對面馬路都聽不到！大聲喊『最後一天』！」',
+    pain: '喊到下午三點喉嚨沙啞到像鴨子叫，路人經過還掩住耳朵加速跑掉。',
+    perk: '老闆看你喊得這麼賣力，終於賞你一盒超商潤喉糖。'
+  },
+  'sweet-potato': {
+    boss: '「這顆烤焦了！你要常翻面啊！烤焦的自己買回家吃！」',
+    pain: '鐵桶旁邊熱到臉紅通通，不小心沒戴好手套還被地瓜燙到「啊」一聲。',
+    perk: '寒流來的晚上聞著蜜地瓜香氣，整個人都是暖呼呼的。'
+  }
+};
+
+function getJobReality(job) {
+  if (JOB_REALITY[job.id]) return JOB_REALITY[job.id];
+  if (job.band <= 3) {
+    return {
+      boss: '「手腳再俐落一點！排隊的人越來越多，不要讓客人等太久！」',
+      pain: '工時長、體力消耗大，偶爾還得低頭微笑賠不是，下班只想立刻躺平。',
+      perk: '領薪水當天直接去夜市大吃一頓慰勞自己！'
+    };
+  }
+  if (job.band <= 5) {
+    return {
+      boss: '「這組客人比較趕，你多盯一下細節，下班前一定要弄好喔！」',
+      pain: '偶爾遇到超難搞的奧客或突發狀況，只能深呼吸告訴自己「為了薪水忍住」。',
+      perk: '累積了超強實戰經驗，已經開始能獨當一面啦！'
+    };
+  }
+  if (job.band <= 7) {
+    return {
+      boss: '「客戶說很喜歡你的提案，不過…能再微調一版，明天早上給嗎？」',
+      pain: '需要動腦跟技術，雖然薪水不錯，但偶爾還是會熬夜改稿或修 Bug。',
+      perk: '專業實力看得見，老闆跟客戶都開始尊重你的意見囉！'
+    };
+  }
+  return {
+    boss: '「拜託您了！這個關鍵決定只有您做得來，條件都好談！」',
+    pain: '站得越高責任越重，唯一的煩惱是行程太滿、腦袋轉個不停。',
+    perk: '靠硬實力贏得高薪與尊重，連出國度假都是頭等艙起跳！'
+  };
+}
+
 export function mount(container, ctx) {
   let score = 59;
   let dex = loadDex();
@@ -1091,6 +1229,15 @@ export function mount(container, ctx) {
         .fc-cmp-real { background: #FFF2EE; border: 2px solid #FBC7B8; color: #6E2D1E; }
         .fc-cmp-lbl { font-size: 12px; font-weight: 800; margin-bottom: 4px; opacity: 0.85; }
 
+        .fc-reality-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 580px) { .fc-reality-grid { grid-template-columns: 1fr; } }
+        .fc-real-item { border-radius: 16px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
+        .fc-real-lbl { font-size: 12px; font-weight: 900; opacity: 0.9; }
+        .fc-r-daily { background: #FFF2EE; border: 2px solid #FBC7B8; color: #6E2D1E; }
+        .fc-r-boss { background: #FFECEF; border: 2px solid #F5A3B2; color: #7E1D32; }
+        .fc-r-pain { background: #F1F2F8; border: 2px solid #C8CEE0; color: #36415E; }
+        .fc-r-perk { background: #EEF9F2; border: 2px solid #B6E3C7; color: #1E5A38; }
+
         .fc-meta-box { background: #FFF9E6; border: 2px solid #F2D785; border-radius: 16px; padding: 12px 14px; font-size: 13.5px; color: #5C4308; font-weight: 700; display: flex; flex-direction: column; gap: 6px; }
         .fc-future-box { background: #EEF6FF; border: 2.5px solid #9AC8F5; border-radius: 16px; padding: 13px 15px; font-size: 14px; font-weight: 800; color: #1E4B7A; line-height: 1.5; animation: fcPopIn 0.25s ease; }
 
@@ -1158,7 +1305,7 @@ export function mount(container, ctx) {
 
           .fc-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
           .fc-card { padding: 22px 20px; gap: 12px; border-radius: 26px; }
-          .fc-card-emoji { font-size: 38px; }
+          .fc-card-emoji { width: 48px !important; height: 48px !important; font-size: 26px !important; }
           .fc-card-dept { font-size: 13.5px; padding: 4px 12px; }
           .fc-card-fancy { font-size: 22px; line-height: 1.35; }
           .fc-card-cta { font-size: 15px; }
@@ -1182,6 +1329,8 @@ export function mount(container, ctx) {
           .fc-rev-new { font-size: 14px; padding: 4px 12px; }
           .fc-cmp-box { font-size: 17px; padding: 16px 18px; border-radius: 20px; line-height: 1.6; }
           .fc-cmp-lbl { font-size: 15px; margin-bottom: 6px; }
+          .fc-real-item { font-size: 16.5px; padding: 16px 18px; border-radius: 20px; line-height: 1.55; gap: 6px; }
+          .fc-real-lbl { font-size: 14.5px; }
           .fc-meta-box { font-size: 17px; padding: 16px 20px; border-radius: 20px; gap: 8px; }
           .fc-future-box { font-size: 18px; padding: 18px 20px; border-radius: 20px; }
           .fc-btn { font-size: 18.5px; padding: 15px 18px; border-radius: 18px; }
@@ -1322,7 +1471,7 @@ export function mount(container, ctx) {
       html += `
         <button class="fc-card${shuffling ? ' shuffling' : ''}" type="button" data-idx="${idx}">
           <div class="fc-card-top">
-            <span class="fc-card-emoji">${job.emoji}</span>
+            <span class="fc-card-emoji" style="width:36px;height:36px;border-radius:12px;background:#FFF4EC;border:2px dashed #FFBDA8;display:grid;place-items:center;font-size:20px;font-weight:900;color:#E0603E;">？</span>
             <span class="fc-card-dept">${job.dept}</span>
           </div>
           <div class="fc-card-fancy">${job.fancyTitle}</div>
@@ -1413,14 +1562,27 @@ export function mount(container, ctx) {
           </div>
         </div>
 
-        <div class="fc-compare">
-          <div class="fc-cmp-box fc-cmp-fancy">
-            <div class="fc-cmp-lbl">📜 徵才簡章這樣寫</div>
-            <div>${job.fancyDesc}</div>
-          </div>
-          <div class="fc-cmp-box fc-cmp-real">
-            <div class="fc-cmp-lbl">😂 實際上你在做的事</div>
+        <div class="fc-cmp-box fc-cmp-fancy">
+          <div class="fc-cmp-lbl">📜 徵才簡章這樣寫</div>
+          <div>${job.fancyDesc}</div>
+        </div>
+
+        <div class="fc-reality-grid">
+          <div class="fc-real-item fc-r-daily">
+            <div class="fc-real-lbl">😂 實際日常</div>
             <div>${job.realDesc}</div>
+          </div>
+          <div class="fc-real-item fc-r-boss">
+            <div class="fc-real-lbl">😤 ${job.band <= 5 ? '老闆／客人會這樣罵' : '客人／老闆會這樣說'}</div>
+            <div>${getJobReality(job).boss}</div>
+          </div>
+          <div class="fc-real-item fc-r-pain">
+            <div class="fc-real-lbl">🥲 ${job.band <= 5 ? '最卑微／崩潰瞬間' : '高壓／小煩惱'}</div>
+            <div>${getJobReality(job).pain}</div>
+          </div>
+          <div class="fc-real-item fc-r-perk">
+            <div class="fc-real-lbl">🍜 下班小確幸</div>
+            <div>${getJobReality(job).perk}</div>
           </div>
         </div>
 
@@ -1574,7 +1736,7 @@ export function mount(container, ctx) {
           <div class="fc-modal-body" style="align-items:center;text-align:center;padding:28px 22px;gap:16px;">
             <div style="font-size:13px;font-weight:800;color:#2F7A48;background:#EFF7EC;padding:4px 12px;border-radius:999px;border:1.5px solid #C6DFC0;">${job.dept}</div>
             <div id="fc-pop-teaser" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;">
-              <div style="width:92px;height:92px;border-radius:28px;background:#FFF2EC;border:3.5px solid #FFBDA8;display:grid;place-items:center;font-size:52px;box-shadow:0 8px 20px rgba(255,120,90,0.18);">${job.emoji}</div>
+              <div style="width:92px;height:92px;border-radius:28px;background:#FFF4EC;border:3.5px dashed #FFBDA8;display:grid;place-items:center;font-size:48px;font-weight:900;color:#E0603E;box-shadow:0 8px 20px rgba(255,120,90,0.15);">？</div>
               <div style="font-family:var(--font-display);font-size:clamp(22px,6vw,28px);font-weight:900;color:#233323;line-height:1.3;">${job.fancyTitle}</div>
               <div style="font-size:13.5px;font-weight:700;color:#6E7F6E;">聽起來超厲害對吧…？點下去看看實際上在做什麼！</div>
             </div>
@@ -1632,14 +1794,27 @@ export function mount(container, ctx) {
             </div>
           </div>
 
-          <div class="fc-compare">
-            <div class="fc-cmp-box fc-cmp-fancy">
-              <div class="fc-cmp-lbl">📜 徵才簡章這樣寫</div>
-              <div>${job.fancyDesc}</div>
-            </div>
-            <div class="fc-cmp-box fc-cmp-real">
-              <div class="fc-cmp-lbl">😂 實際上你在做的事</div>
+          <div class="fc-cmp-box fc-cmp-fancy">
+            <div class="fc-cmp-lbl">📜 徵才簡章這樣寫</div>
+            <div>${job.fancyDesc}</div>
+          </div>
+
+          <div class="fc-reality-grid">
+            <div class="fc-real-item fc-r-daily">
+              <div class="fc-real-lbl">😂 實際日常</div>
               <div>${job.realDesc}</div>
+            </div>
+            <div class="fc-real-item fc-r-boss">
+              <div class="fc-real-lbl">😤 ${job.band <= 5 ? '老闆／客人會這樣罵' : '客人／老闆會這樣說'}</div>
+              <div>${getJobReality(job).boss}</div>
+            </div>
+            <div class="fc-real-item fc-r-pain">
+              <div class="fc-real-lbl">🥲 ${job.band <= 5 ? '最卑微／崩潰瞬間' : '高壓／小煩惱'}</div>
+              <div>${getJobReality(job).pain}</div>
+            </div>
+            <div class="fc-real-item fc-r-perk">
+              <div class="fc-real-lbl">🍜 下班小確幸</div>
+              <div>${getJobReality(job).perk}</div>
             </div>
           </div>
 
@@ -1699,7 +1874,7 @@ export function mount(container, ctx) {
       <div class="fc-lotto-grid">
         ${pool.map((j, i) => `
           <button class="fc-lotto-item" type="button" data-lidx="${i}" style="cursor:pointer;text-align:left;">
-            <span style="font-size:22px;flex-shrink:0;">${j.emoji}</span>
+            <span style="width:28px;height:28px;border-radius:10px;background:${dex.has(j.id) ? '#EFF7EC' : '#FFF4EC'};border:2px ${dex.has(j.id) ? 'solid #C4DDC0' : 'dashed #FFBDA8'};display:grid;place-items:center;font-size:${dex.has(j.id) ? '18px' : '15px'};font-weight:900;color:#E0603E;flex-shrink:0;">${dex.has(j.id) ? j.emoji : '？'}</span>
             <span>${j.fancyTitle}</span>
           </button>
         `).join('')}
@@ -1744,7 +1919,7 @@ export function mount(container, ctx) {
         ctx.sound.pop();
         // 先用好聽的名字彈出來，不提前劇透！
         ctx.scorePop?.(`✨ ${winner.fancyTitle}！`, {
-          sub: `${winner.emoji} 點開看看是什麼工作！`,
+          sub: '點擊揭曉真相！',
           theme: 'gold',
           duration: 1100
         });
