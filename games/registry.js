@@ -5,10 +5,10 @@
 
 import * as curlingParty from './curling-party/game.js?v=44';
 import * as balloonPump from './balloon-pump/game.js?v=44';
-import * as frogJump from './frog-jump/game.js?v=44';
-import * as pancakeStack from './pancake-stack/game.js?v=44';
+import * as frogJump from './frog-jump/game.js?v=45';
+import * as pancakeStack from './pancake-stack/game.js?v=45';
 import * as dartWheel from './dart-wheel/game.js?v=44';
-import * as cuteDiving from './cute-diving/game.js?v=44';
+import * as cuteDiving from './cute-diving/game.js?v=45';
 import * as candyBowling from './candy-bowling/game.js?v=44';
 import * as puddingSumo from './pudding-sumo/game.js?v=44';
 import * as clawCatcher from './claw-catcher/game.js?v=44';

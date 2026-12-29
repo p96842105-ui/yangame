@@ -40,8 +40,6 @@ export function mount(container, ctx) {
       frog.y = pondY() - 14;
     }
   }
-  resize();
-
   let phase = 'idle'; // idle | ready | charging | jumping | splash
   let charge = 0;
   let pads = [];
@@ -51,6 +49,8 @@ export function mount(container, ctx) {
   let combo = 0;
   let particles = [];
   let rafId = null, lastTime = 0, nextTimer = null;
+
+  resize();
 
   function pondY() { return H * 0.68; }
 

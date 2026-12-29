@@ -43,8 +43,6 @@ export function mount(container, ctx) {
       if (dropping) { dropping.x += dx; dropping.y += dy; }
     }
   }
-  resize();
-
   const PANCAKE_H = 26;
   let stack = [];
   let swing = { x: 300, w: 150, dir: 1, speed: 240 };
@@ -53,6 +51,8 @@ export function mount(container, ctx) {
   let camY = 0;
   let particles = [];
   let rafId = null, lastTime = 0, nextTimer = null;
+
+  resize();
 
   function plateY() { return H - 72; }
 

@@ -41,14 +41,14 @@ export function mount(container, ctx) {
       diver.y = boardY() - 24;
     }
   }
-  resize();
-
   let phase = 'idle'; // idle | ready | air | splash
   let holding = false;
   let diver = null;
   let droplets = [];
   let resultBanner = null;
   let rafId = null, lastTime = 0, nextTimer = null;
+
+  resize();
 
   function waterY() { return H * 0.78; }
   function boardX() { return Math.max(70, W * 0.22); }
