@@ -32,7 +32,7 @@ import * as bubblePop from './bubble-pop/game.js?v=33';
 import * as game2048 from './game-2048/game.js';
 import * as gameReaction from './game-reaction/game.js?v=33';
 import * as gameMemory from './game-memory/game.js?v=33';
-import * as futureCareer from './future-career/game.js?v=35';
+import * as futureCareer from './future-career/game.js?v=36';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },
@@ -60,7 +60,7 @@ export const GAMES = [
     footerColor: '#C8522E',
     emoji: '🔮',
     description: '輸入 0～100 分抽未來職業！分數越高選擇越多、高薪夢幻職業機率越高，選完還可看機率表！',
-    bestFormat: (v) => `圖鑑 ${v}/45`,
+    bestFormat: (v) => `圖鑑 ${v}/57`,
     module: futureCareer
   },
   // === 1–4 Player Turn-Based Party Games ===
