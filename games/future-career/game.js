@@ -322,6 +322,175 @@ const CAREERS = [
     threeYears: '3 年後：發呆時靈光一閃寫出暢銷療癒散文集，變成慢活哲學家！'
   },
 
+  {
+    id: 'litter-scoop',
+    band: 0,
+    tier: 1,
+    emoji: '💩',
+    dept: '生質代謝部',
+    fancyTitle: '超低溫生物代謝物動態移除師',
+    realTitle: '寵物店鏟貓砂撿便工讀生',
+    fancyDesc: '定期偵測生態沙盆中胺基酸副產物結晶，以多孔篩網執行高效率分層分離作業。',
+    realDesc: '戴著兩層手套蹲在貓砂盆前，一邊閉氣一邊把結塊的便便跟尿塊鏟起來！',
+    salary: '⭐☆☆☆☆（附贈終身免疫各種異味技能）',
+    roast: '每天面對 30 隻主子的黃金產出，你的鼻子早已看破紅塵。',
+    threeYears: '3 年後：學會用貓咪大便的形狀判斷牠心情好不好，變成貓界健康顧問！'
+  },
+  {
+    id: 'trash-stomper',
+    band: 0,
+    tier: 1,
+    emoji: '🗑️',
+    dept: '體積壓縮部',
+    fancyTitle: '非結構性固體廢棄物人工壓縮技師',
+    realTitle: '餐廳後場踩扁垃圾袋小弟',
+    fancyDesc: '運用人體重力加速度將多孔混合廢棄物體積縮減 60%，極大化回收桶空間利用率。',
+    realDesc: '站在滿出來的垃圾桶上面瘋狂用力踩，祈禱垃圾袋不要在腳底破掉！',
+    salary: '⭐☆☆☆☆（鞋子永遠洗不掉淡淡的酸味）',
+    roast: '最刺激的極限運動：垃圾袋隨時會爆開噴到你小腿！',
+    threeYears: '3 年後：練出驚人平衡感與鐵鞋神功，沒人敢跟你搶最後一袋垃圾！'
+  },
+  {
+    id: 'wd40-sprayer',
+    band: 1,
+    tier: 1,
+    emoji: '🧴',
+    dept: '聲學潤滑部',
+    fancyTitle: '大型金屬輪軸高頻摩擦靜音保養員',
+    realTitle: '幫生鏽手推車噴潤滑油小幫手',
+    fancyDesc: '針對旋轉軸承異常分貝來源進行精準油膜噴塗，全面優化空間移動靜音體驗。',
+    realDesc: '拿著一罐 WD-40 追著吱吱叫的推車輪子跟鐵門狂噴！',
+    salary: '⭐☆☆☆☆（噴完手上油膩膩，洗三次肥皂還滑滑的）',
+    roast: '聲音聽起來超像特務，其實你只是在幫阿伯的鐵門止叫！',
+    threeYears: '3 年後：光聽聲音就能判斷哪顆螺絲鬆了，成為整棟大樓最強維護王！'
+  },
+  {
+    id: 'queue-sign',
+    band: 1,
+    tier: 1,
+    emoji: '🪧',
+    dept: '動線吞吐部',
+    fancyTitle: '商業大樓高密度人員垂直吞吐引導員',
+    realTitle: '百貨公司舉「電梯已滿」牌子工讀生',
+    fancyDesc: '於垂直交通尖峰時段動態評估載重閾值，即時發布分流指引以降低擁擠焦慮。',
+    realDesc: '站在電梯口微笑舉牌喊「不好意思滿囉～請搭下一班！」，手臂舉到快抽筋！',
+    salary: '⭐☆☆☆☆（一天重複喊 500 遍同一句台詞）',
+    roast: '明明看到後面還有空間，還是得微笑喊「滿囉」承受客人殺人的眼神！',
+    threeYears: '3 年後：練出超強氣場，只要你一舉牌大家自動排隊不敢亂插！'
+  },
+  {
+    id: 'box-breaker',
+    band: 2,
+    tier: 1,
+    emoji: '📦',
+    dept: '幾何解構部',
+    fancyTitle: '跨區域紙箱立體幾何拆解執行官',
+    realTitle: '倉庫整天拆快遞紙箱工讀生',
+    fancyDesc: '手持精密單刃工具瓦解六面瓦楞結構，將三維立體封裝瞬間降維成平面堆疊矩陣。',
+    realDesc: '拿著美工刀「刷！刷！」劃開幾百個紙箱，手指被紙邊割到貼滿 OK 繃！',
+    salary: '⭐☆☆☆☆（紙箱割手的痛，只有做過的人才懂）',
+    roast: '你拆過一萬個包裹，可惜裡面沒有一個是寄給你的！',
+    threeYears: '3 年後：拆紙箱快到有殘影，成為物流中心傳說級「紙箱終結者」！'
+  },
+  {
+    id: 'feather-duster',
+    band: 2,
+    tier: 1,
+    emoji: '🪶',
+    dept: '微塵動態部',
+    fancyTitle: '室內微塵靜電吸附纖維揮舞師',
+    realTitle: '賣場拿雞毛撢子掃灰塵小幫手',
+    fancyDesc: '運用天然羽毛與靜電場交互作用，對展示型高價值表面執行無接觸式浮塵剝離。',
+    realDesc: '整天拿著一把雞毛撢子在沙發跟櫃子上甩來甩去，灰塵飛滿臉狂打噴嚏！',
+    salary: '⭐☆☆☆☆（過敏兒慎入，衛生紙包到飽）',
+    roast: '其實灰塵沒有消失，它只是從這張桌子搬家到另一張桌子而已！',
+    threeYears: '3 年後：雙手揮動優雅到像指揮交響樂，客人還以為你在表演藝術！'
+  },
+  {
+    id: 'foodcourt-bussing',
+    band: 3,
+    tier: 2,
+    emoji: ' trays'.replace(' trays', '🍽️'),
+    dept: '液態回收部',
+    fancyTitle: '高密度餐飲空間液態殘渣即時回收長',
+    realTitle: '美食街端盤子收廚餘服務生',
+    fancyDesc: '高速穿梭於高翻桌率場域，精準執行多層托盤平衡搬運與複合殘餘物分類清運。',
+    realDesc: '端著又重又晃的托盤收走喝剩的湯跟骨頭，還要蹲著擦客人打翻的奶茶！',
+    salary: '⭐⭐☆☆☆（手腕跟小腿練到比運動員還強）',
+    roast: '最怕客人端一半把碗疊成比薩斜塔，你走一步心臟停一拍！',
+    threeYears: '3 年後：單手端 8 個盤子穩如泰山，轉職飯店宴會廳領班！'
+  },
+  {
+    id: 'self-checkout',
+    band: 3,
+    tier: 2,
+    emoji: '🧾',
+    dept: '終端安撫部',
+    fancyTitle: '全自動自助結帳終端情緒排障專員',
+    realTitle: '站在自助結帳機旁一直說「請再掃一次」的店員',
+    fancyDesc: '擔任人類與光學感測系統間的情感橋梁，即時介入「未知物品在打包區」之危機。',
+    realDesc: '機器每 30 秒就逼逼叫紅燈，你得立刻小跑步過去刷卡解鎖：「不好意思再掃一次～」',
+    salary: '⭐⭐☆☆☆（機器號稱自動化，結果你比人工結帳還累！）',
+    roast: '機器一直對客人大喊「請移走未刷商品」，最後被罵的卻都是你！',
+    threeYears: '3 年後：閉著眼睛都知道哪個條碼會掃不過，變成超商科技排障大神！'
+  },
+  {
+    id: 'night-flagger',
+    band: 4,
+    tier: 2,
+    emoji: '🦺',
+    dept: '夜間安全部',
+    fancyTitle: '高速通行道夜間螢光安全警示體',
+    realTitle: '半夜站在工地旁揮指揮棒的舉旗工',
+    fancyDesc: '披掛高反射光學纖維，於深夜交通節點以等速週期性揮動光柱守護施工場域安全。',
+    realDesc: '穿著反光背心吹冷風站通宵，拿著紅燈棒揮到手快廢掉、蚊子一直飛進嘴裡！',
+    salary: '⭐⭐☆☆☆（大夜班有微薄加給，但生理時鐘完全壞掉）',
+    roast: '整條馬路空蕩蕩半台車都沒有，老闆還是規定你要一直揮！',
+    threeYears: '3 年後：白天睡覺晚上精神超好，成功轉型夜間自由接案設計師！'
+  },
+  {
+    id: 'lint-shaver',
+    band: 4,
+    tier: 2,
+    emoji: '🧶',
+    dept: '微距纖維部',
+    fancyTitle: '高溫蒸氣紡織物毛球微距剷除工程師',
+    realTitle: '二手衣店整天幫毛衣剃毛球店員',
+    fancyDesc: '操作高轉速微距刀網精準刮除纖維表面熵增結球，重塑衣料出廠級平滑手感。',
+    realDesc: '拿著吱吱響的除毛球機對著幾十件起毛球的舊毛衣刮一整天，刮到手指發麻！',
+    salary: '⭐⭐☆☆☆（安靜吹冷氣，但眼睛快看到脫窗）',
+    roast: '看到一整顆圓圓的毛球被吸進去的那一秒，莫名有點上癮！',
+    threeYears: '3 年後：眼光超毒辣，靠二手古着翻新在網路上開小店賺大錢！'
+  },
+  {
+    id: 'meeting-cleanup',
+    band: 5,
+    tier: 2,
+    emoji: '🍱',
+    dept: '戰略撤離部',
+    fancyTitle: '跨部門會議室空瓶與便當盒戰略撤離官',
+    realTitle: '幫主管收便當盒跟擦白板的菜鳥助理',
+    fancyDesc: '於高階決策會議結束後十分鐘內完成空間淨空、殘餘液體處理與白板歸零重置。',
+    realDesc: '開完會大家拍拍屁股走人，只有你留下來收 15 個油膩便當盒跟喝剩的珍奶杯！',
+    salary: '⭐⭐☆☆☆（什麼雜事都要做，順便練就超強讀空氣能力）',
+    roast: '主管說「這是很好的磨練」，其實只是懶得自己把便當盒丟掉！',
+    threeYears: '3 年後：偷聽了三年高層開會，實力大增直接跳槽去當專案經理！'
+  },
+  {
+    id: 'crowd-buffer',
+    band: 5,
+    tier: 2,
+    emoji: ' Megaphone'.replace(' Megaphone', '🚧'),
+    dept: '動能緩衝部',
+    fancyTitle: '大型活動人潮動態壓縮與情緒緩衝師',
+    realTitle: '演唱會門口擋人喊「不要推」的工讀生',
+    fancyDesc: '於高情緒密度場域構築人肉安全防線，即時吸收突發人群推擠動能並降溫衝突。',
+    realDesc: '雙手張開站在鐵欄杆旁邊大喊「排好隊！不要推！」，結果背後一直被擠到快扁掉！',
+    salary: '⭐⭐☆☆☆（可以免費聽兩秒彩排，但整場都要背對舞台）',
+    roast: '偶像在後面唱歌全場尖叫，你只能在門口盯著地面大喊「黃線後退！」',
+    threeYears: '3 年後：抗壓性點到滿格，成為大型音樂祭活動執行總監！'
+  },
+
   // === Tier 2 (R 街頭實戰 — 10 種) ===
   {
     id: 'delivery',
@@ -1000,6 +1169,107 @@ function rollCareers(score) {
 
 // Extra multi-column reality details: boss/customer yelling, humble pain points, and tiny perks!
 const JOB_REALITY = {
+  'litter-scoop': {
+    boss: '「這盆怎麼還有兩顆小的沒鏟？味道都飄到櫃檯了，眼睛放亮一點！」',
+    pain: '蹲到腳麻站不起來，剛鏟乾淨回頭一看，貓咪當著你的面又再上一次。',
+    perk: '偶爾會被店裡的小奶貓蹭腿撒嬌，瞬間忘記剛剛在鏟什麼！'
+  },
+  'trash-stomper': {
+    boss: '「別怕髒！用力踩進去，能少用一個垃圾袋就是幫公司省錢！」',
+    pain: '用力一踩「噗滋」一聲，不明湯汁直接從袋口噴上你的褲管。',
+    perk: '把原本三袋壓成一袋，莫名有種把地球救了的錯覺。'
+  },
+  'wd40-sprayer': {
+    boss: '「二樓那扇門還是有聲音啊！噴準一點，別噴得整地滑滑的！」',
+    pain: '整雙手沾滿洗不掉的油味，去買便當老闆還以為你是修車廠師傅。',
+    perk: '吱吱叫的門瞬間安靜下來，耳朵得到極致救贖！'
+  },
+  'queue-sign': {
+    boss: '「不能靠牆站！雙手舉高一點，微笑不要掉下來！」',
+    pain: '連站四小時手臂酸到抖個不停，還被趕時間的客人兇「為什麼不能再擠一個人？」',
+    perk: '下班把沉重的牌子放下的那一秒，覺得整個人輕得像要飛起來！'
+  },
+  'box-breaker': {
+    boss: '「後門又卸了兩百箱貨！五點前全部拆完壓平，不然不用走了！」',
+    pain: '大拇指被紙箱邊割出三道超痛的小傷口，碰到肥皂跟酒精直接眼淚飆出來。',
+    perk: '把整座紙箱山變成一整疊超整齊的紙板，強迫症大滿足！'
+  },
+  'feather-duster': {
+    boss: '「角落那層灰塵你沒看到嗎？整間店給我從頭再掃一遍！」',
+    pain: '連打 15 個噴嚏，衛生紙塞滿口袋，眼神已經完全渙散。',
+    perk: '沒客人時可以偷偷假裝自己是武林高手在揮拂塵。'
+  },
+  'foodcourt-bussing': {
+    boss: '「那桌客人剛走！三秒內擦乾淨，後面的客人等著坐呢！」',
+    pain: '剛擦完一張桌子，轉頭就看到另一桌小孩把整碗牛肉麵打翻在地。',
+    perk: '收桌的時候永遠不用跟客人尬聊，默默戴口罩做自己的事。'
+  },
+  'self-checkout': {
+    boss: '「怎麼又在排隊了？你走動快一點，不要只顧著盯一台機器！」',
+    pain: '一天說了 600 次「請再掃一次」，客人氣得對著你吼「你們這機器怎麼這麼爛！」',
+    perk: '不用自己狂刷商品，偶爾遇到會自己操作的客人簡直像天使！'
+  },
+  'night-flagger': {
+    boss: '「誰叫你把手放低休息的？保持警戒，揮給大家看！」',
+    pain: '凌晨三點冷風直吹，兩眼發直站著差點睡著，還被經過的蚊子圍攻。',
+    perk: '早上收工直接去買第一爐熱騰騰的豆漿油條，全世界都在睡覺只有你在享受！'
+  },
+  'lint-shaver': {
+    boss: '「這件毛衣領口還有一堆小毛球，客戶要求跟全新的一樣，重剃！」',
+    pain: '手腕震動震到整隻手都在麻，眼睛盯著毛衣看到出現疊影。',
+    perk: '倒出滿滿一盒毛球的時候，莫名覺得超有療癒成就感。'
+  },
+  'meeting-cleanup': {
+    boss: '「順便幫我把剛剛的白板拍下來整理好，對了這杯珍奶我沒喝完麻煩倒掉！」',
+    pain: '明明自己也是付一樣的學費畢業，結果上班都在幫別人收雞腿便當骨頭。',
+    perk: '會議室剩下來沒人拿的全新點心跟小蛋糕，全部歸你！'
+  },
+  'crowd-buffer': {
+    boss: '「全部人往前頂住！不要讓他們衝破封鎖線，大聲一點喊！」',
+    pain: '喉嚨喊到完全沒聲音，肩膀被擠到瘀青，只能背對舞台聞旁邊人的汗味。',
+    perk: '散場後撿到沒人要的限量螢光棒，當作今天的戰利品！'
+  },
+  // Band 8 & 9 — 霸氣反轉！實力強到可以開除老闆！
+  'astronaut': {
+    boss: '「地球總部嗎？不好意思訊號不好，這個任務我想做不做都由我決定！」',
+    pain: '唯一的煩惱是太空食物不能加九層塔跟珍奶，回地球第一件事先吃爆夜市。',
+    perk: '站在地球外面俯瞰全人類，連老闆都要排隊等你的太空通話時間！'
+  },
+  'ai-scientist': {
+    boss: '「老闆，我開除你！想做不做都由我！科技巨頭拿十倍年薪排隊等我點頭呢！」',
+    pain: '唯一的煩惱是開信箱都是世界各地寄來的挖角信，刪到手酸。',
+    perk: 'AI 幫你把繁雜的事都做完，天天睡到自然醒喝抹茶！'
+  },
+  'ceo': {
+    boss: '「這裡沒有誰能管我，我才是老闆！想開除誰就開除誰，想放假就放假！」',
+    pain: '唯一的煩惱是公司賺太多，不知道要買哪一座海島當員工旅遊景點。',
+    perk: '開發表會全場起立鼓掌，整個產業都要看你的臉色！'
+  },
+  'michelin-chef': {
+    boss: '「這道菜今天我心情好才做！不滿意？抱歉，請出門右轉，後面排到明年！」',
+    pain: '唯一的煩惱是追求完美到連一滴醬汁擺偏 1 毫米都要重做。',
+    perk: '全球美食家都得預約半年才吃得到你親手端出的料理！'
+  },
+  'marine-scientist': {
+    boss: '「不好意思，我現在在海溝三千公尺下，訊號收不到，不想回你訊息！」',
+    pain: '唯一的煩惱是潛艇裡不能外送鹽酥雞，只能看深海發光水母解悶。',
+    perk: '發現的新物種全部用你自己的名字命名，直接留名地球歷史！'
+  },
+  'game-director': {
+    boss: '「老闆，再囉嗦我就帶整個團隊自立門戶，連你都被我開除！」',
+    pain: '唯一的煩惱是玩家每天都在敲碗問「下一代什麼時候出啦！」',
+    perk: '上班合法打電動，還能在全球百萬玩家面前接受歡呼！'
+  },
+  'bio-scientist': {
+    boss: '「別催我的進度，這項研究想做不做都由我說了算，全世界都在等我發表！」',
+    pain: '唯一的煩惱是諾貝爾獎致詞要準備英文還是中文比較帥。',
+    perk: '一輩子的研究成果印在全世界教科書上，受盡全人類敬重！'
+  },
+  'neurosurgeon': {
+    boss: '「進手術室只有我說了算！院長太吵一樣請他出去，想開哪一台由我決定！」',
+    pain: '唯一的煩惱是雙手太珍貴，連削蘋果都要小心翼翼保護手指。',
+    perk: '純靠頂尖實力救回無數生命，走到哪裡大家都對你鞠躬致敬！'
+  },
   // Band 0 (0–9 分 — 最卑微、最容易被老闆罵！)
   'dishwasher': {
     boss: '「動作快一點！後面還有三疊碗沒洗，這個盤子油成這樣你是用眼睛洗的嗎？重洗！」',
@@ -1129,9 +1399,9 @@ function getJobReality(job) {
     };
   }
   return {
-    boss: '「拜託您了！這個關鍵決定只有您做得來，條件都好談！」',
-    pain: '站得越高責任越重，唯一的煩惱是行程太滿、腦袋轉個不停。',
-    perk: '靠硬實力贏得高薪與尊重，連出國度假都是頭等艙起跳！'
+    boss: '「老闆，我開除你！這份工作想做不做都由我決定，外面一堆公司搶著要我！」',
+    pain: '站得越高責任越重，唯一的煩惱是邀約太多、行程排到明年。',
+    perk: '靠硬實力贏得最高薪與絕對話語權，出國度假頭等艙起跳！'
   };
 }
 
@@ -1573,7 +1843,7 @@ export function mount(container, ctx) {
             <div>${job.realDesc}</div>
           </div>
           <div class="fc-real-item fc-r-boss">
-            <div class="fc-real-lbl">😤 ${job.band <= 5 ? '老闆／客人會這樣罵' : '客人／老闆會這樣說'}</div>
+            <div class="fc-real-lbl">😤 ${job.band <= 5 ? '老闆／客人會這樣罵' : job.band >= 8 ? '😎 你對老闆說（霸氣反轉）' : '客人／老闆會這樣說'}</div>
             <div>${getJobReality(job).boss}</div>
           </div>
           <div class="fc-real-item fc-r-pain">
@@ -1594,6 +1864,7 @@ export function mount(container, ctx) {
         ${showThreeYears ? `<div class="fc-future-box">⏳ ${job.threeYears}</div>` : ''}
 
         <div class="fc-rev-actions">
+          ${job.band >= 8 ? `<button id="fc-fire-boss" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FFD166,#F0A500);color:#5A3500;box-shadow:0 4px 0 #C47E00;">😎 開除老闆！</button>` : ''}
           <button id="fc-odds-btn" class="fc-btn fc-btn-purple" type="button">📊 查看機率表</button>
           ${!showThreeYears ? `<button id="fc-3yr" class="fc-btn fc-btn-blue" type="button">🎰 3 年後發展</button>` : ''}
           <button id="fc-back-cards" class="fc-btn fc-btn-cream" type="button">↩️ 看其他選項</button>
@@ -1601,6 +1872,14 @@ export function mount(container, ctx) {
         </div>
       </div>
     `;
+
+    const fireBtn = stageEl.querySelector('#fc-fire-boss');
+    if (fireBtn) {
+      fireBtn.addEventListener('click', () => {
+        ctx.sound.firework();
+        ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 1300 });
+      });
+    }
 
     stageEl.querySelector('#fc-odds-btn').addEventListener('click', () => {
       ctx.sound.click();
@@ -1690,7 +1969,7 @@ export function mount(container, ctx) {
                   <tr>
                     <th style="text-align:center;white-space:nowrap;">分數</th>
                     <th style="text-align:center;white-space:nowrap;">可選</th>
-                    <th>專屬區間職業（共 57 種・全靠實力）</th>
+                    <th>專屬區間職業（共 ${CAREERS.length} 種・全靠實力）</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1805,7 +2084,7 @@ export function mount(container, ctx) {
               <div>${job.realDesc}</div>
             </div>
             <div class="fc-real-item fc-r-boss">
-              <div class="fc-real-lbl">😤 ${job.band <= 5 ? '老闆／客人會這樣罵' : '客人／老闆會這樣說'}</div>
+              <div class="fc-real-lbl">😤 ${job.band <= 5 ? '老闆／客人會這樣罵' : job.band >= 8 ? '😎 你對老闆說（霸氣反轉）' : '客人／老闆會這樣說'}</div>
               <div>${getJobReality(job).boss}</div>
             </div>
             <div class="fc-real-item fc-r-pain">
