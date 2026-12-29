@@ -1638,7 +1638,7 @@ export function mount(container, ctx) {
               <span id="fc-tier-tag" class="fc-tier-tag"></span>
               <div id="fc-comment" class="fc-comment"></div>
               <div class="fc-slot-meter">
-                <span>可選職業數：</span>
+                <span>分數等級：</span>
                 <div id="fc-dots" style="display:flex;gap:5px;"></div>
                 <span id="fc-slot-txt"></span>
               </div>
@@ -1699,20 +1699,18 @@ export function mount(container, ctx) {
     tierTagEl.style.color = b.color;
     commentEl.textContent = b.comment(score);
 
+    const bw = getBandWeights(score);
+    const poolCount = CAREERS.filter((c) => (bw[c.band] || 0) > 0).length;
     dotsEl.innerHTML = '';
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 10; i++) {
       const d = document.createElement('span');
-      d.className = `fc-dot${i < b.slots ? ' on' : ''}`;
+      d.className = `fc-dot${i <= b.band ? ' on' : ''}`;
       dotsEl.appendChild(d);
     }
-    if (score < 10) {
-      const b0Count = CAREERS.filter((c) => c.band === 0).length;
-      slotTxtEl.textContent = `0 格（全部 ${b0Count} 種基礎打工強制抽！）`;
-      goBtn.textContent = `🎲 列出 0～9 分全部 ${b0Count} 種・強制抽籤！`;
-    } else {
-      slotTxtEl.textContent = `${b.slots} / 9 個`;
-      goBtn.textContent = '🔮 揭曉我的未來職業！';
-    }
+    slotTxtEl.textContent = `獎池共 ${poolCount} 種可能（全部列出直接抽！）`;
+    goBtn.textContent = score < 10
+      ? `🎲 列出 0～9 分全部 ${poolCount} 種・強制抽籤！`
+      : `🎲 列出 ${b.min}～${b.max} 分全部 ${poolCount} 種・開始抽籤！`;
     if (playTick) ctx.sound.click();
   }
 
@@ -2062,7 +2060,7 @@ export function mount(container, ctx) {
             <div class="fc-rev-ico">${job.emoji}</div>
             <div style="flex:1;min-width:180px;">
               <div class="fc-rev-fancy">
-                <span class="fc-rarity-pill" style="background:${r.bg};color:${r.color};border-color:${r.border};">${r.emoji} ${r.code} ${r.name}（100% 必中）</span>
+                <span class="fc-rarity-pill" style="background:${r.bg};color:${r.color};border-color:${r.border};">${r.emoji} ${r.code} ${r.name}（機率 ${(currentRoll?.odds || getOddsForScore(score))[job.tier] ?? 0}%）</span>
                 <span>✨ ${job.fancyTitle}</span>
               </div>
               <div class="fc-rev-real-wrap">
@@ -2105,6 +2103,7 @@ export function mount(container, ctx) {
           ${showThreeYears ? `<div class="fc-future-box">⏳ ${job.threeYears}</div>` : ''}
 
           <div class="fc-rev-actions">
+            ${job.band >= 8 ? `<button id="fc-pop-fire-boss" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FFD166,#F0A500);color:#5A3500;box-shadow:0 4px 0 #C47E00;">😎 開除老闆！</button>` : ''}
             <button id="fc-pop-odds" class="fc-btn fc-btn-purple" type="button">📊 查看機率表</button>
             ${!showThreeYears ? `<button id="fc-pop-3yr" class="fc-btn fc-btn-blue" type="button">🎰 3 年後發展</button>` : ''}
             <button id="fc-pop-again" class="fc-btn fc-btn-mint" type="button">🎲 不服再抽一次！</button>
@@ -2116,6 +2115,13 @@ export function mount(container, ctx) {
     popupModalEl.querySelector('#fc-pop-close').addEventListener('click', () => {
       popupModalEl.style.display = 'none';
     });
+    const popFireBtn = popupModalEl.querySelector('#fc-pop-fire-boss');
+    if (popFireBtn) {
+      popFireBtn.addEventListener('click', () => {
+        ctx.sound.firework();
+        ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 1300 });
+      });
+    }
     popupModalEl.querySelector('#fc-pop-odds').addEventListener('click', () => {
       ctx.sound.click();
       showOddsModal = true;
@@ -2137,18 +2143,31 @@ export function mount(container, ctx) {
   }
 
   function runUnderTenLottery() {
-    const pool = CAREERS.filter((c) => c.band === 0);
-    const winnerIdx = Math.floor(Math.random() * pool.length);
-    const winner = pool[winnerIdx];
-    currentRoll = { bracket: getBracket(score), odds: getOddsForScore(score), cards: pool };
+    const b = getBracket(score);
+    const bw = getBandWeights(score);
+    const pool = CAREERS.filter((c) => (bw[c.band] || 0) > 0);
+    // Weighted pick obeying the score's exact band probability!
+    const targetBand = pickWeightedKey(bw);
+    const bandPool = pool.filter((c) => c.band === targetBand);
+    const winner = bandPool.length > 0
+      ? bandPool[Math.floor(Math.random() * bandPool.length)]
+      : pool[Math.floor(Math.random() * pool.length)];
+    const winnerIdx = Math.max(0, pool.findIndex((c) => c.id === winner.id));
+
+    currentRoll = { bracket: b, odds: getOddsForScore(score), cards: pool };
     selectedJob = null;
     showThreeYears = false;
     popupModalEl.style.display = 'none';
 
+    const bannerStyle = `background:${b.bg};border-color:${b.color};color:${b.color};`;
+    const bannerTxt = score < 10
+      ? `⚠️ ${score} 分（0～9 分）！沒得選，以下全部 ${pool.length} 種基礎打工直接抽（下方每格都能點開看！）`
+      : `🎯 ${score} 分（${b.label}）全部 ${pool.length} 種可能都在這！（下方每格都能點開看！）`;
+
     stageEl.innerHTML = `
-      <div class="fc-lotto-banner">
-        <span>⚠️ ${score} 分（0～9 分區間）！沒得選，只有這 ${pool.length} 種基礎打工可抽（下方每格都能點開看！）</span>
-        <button id="fc-lotto-reroll" type="button" style="border:none;background:#FF6B4A;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #C44226;">🎲 再抽一次</button>
+      <div class="fc-lotto-banner" style="${bannerStyle}">
+        <span>${bannerTxt}</span>
+        <button id="fc-lotto-reroll" type="button" style="border:none;background:${b.color};color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,0.2);">🎲 再抽一次</button>
       </div>
       <div class="fc-lotto-grid">
         ${pool.map((j, i) => `
@@ -2218,11 +2237,9 @@ export function mount(container, ctx) {
     popupModalEl.style.display = 'none';
     selectedJob = null;
 
-    // 低於 10 分：列出全部可能職業，並跳燈隨機彈出一個結果！
-    if (score < 10) {
-      runUnderTenLottery();
-      return;
-    }
+    // 全部 0～100 分統一採用「列出全部可能 → 跑馬燈抽籤 → 先彈好聽頭銜 → 點開看真相」！
+    runUnderTenLottery();
+    return;
 
     ctx.sound.pop();
     currentRoll = rollCareers(score);
