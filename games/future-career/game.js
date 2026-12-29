@@ -15,6 +15,7 @@ const CAREERS = [
   // === Tier 1 (N 普通求生 — 10 種) ===
   {
     id: 'dishwasher',
+    band: 0,
     tier: 1,
     emoji: '🍽️',
     dept: '水下精密部',
@@ -28,6 +29,7 @@ const CAREERS = [
   },
   {
     id: 'sweeper',
+    band: 0,
     tier: 1,
     emoji: '🧹',
     dept: '環境粒子部',
@@ -41,6 +43,7 @@ const CAREERS = [
   },
   {
     id: 'window-cleaner',
+    band: 2,
     tier: 1,
     emoji: '🪟',
     dept: '光學介質部',
@@ -54,6 +57,7 @@ const CAREERS = [
   },
   {
     id: 'flyer',
+    band: 1,
     tier: 1,
     emoji: '📄',
     dept: '線下增長部',
@@ -67,6 +71,7 @@ const CAREERS = [
   },
   {
     id: 'guard',
+    band: 3,
     tier: 1,
     emoji: '🔦',
     dept: '邊界安防部',
@@ -80,6 +85,7 @@ const CAREERS = [
   },
   {
     id: 'recycler',
+    band: 2,
     tier: 1,
     emoji: '♻️',
     dept: '永續資源部',
@@ -93,6 +99,7 @@ const CAREERS = [
   },
   {
     id: 'cart-herder',
+    band: 1,
     tier: 1,
     emoji: '🛒',
     dept: '載具歸位部',
@@ -106,6 +113,7 @@ const CAREERS = [
   },
   {
     id: 'toilet-cleaner',
+    band: 0,
     tier: 1,
     emoji: '🚽',
     dept: '衛生陶瓷部',
@@ -119,6 +127,7 @@ const CAREERS = [
   },
   {
     id: 'ironing',
+    band: 2,
     tier: 1,
     emoji: '👔',
     dept: '織品平整部',
@@ -132,6 +141,7 @@ const CAREERS = [
   },
   {
     id: 'weeder',
+    band: 0,
     tier: 1,
     emoji: '🌾',
     dept: '生態除障部',
@@ -145,6 +155,7 @@ const CAREERS = [
   },
   {
     id: 'mascot-suit',
+    band: 1,
     tier: 1,
     emoji: '🐻',
     dept: '人偶動力部',
@@ -158,6 +169,7 @@ const CAREERS = [
   },
   {
     id: 'ticket-tear',
+    band: 2,
     tier: 1,
     emoji: '🎟️',
     dept: '票證分離部',
@@ -171,6 +183,7 @@ const CAREERS = [
   },
   {
     id: 'traffic-cone',
+    band: 1,
     tier: 1,
     emoji: '🚧',
     dept: '陣列定位部',
@@ -184,6 +197,7 @@ const CAREERS = [
   },
   {
     id: 'elevator-btn',
+    band: 3,
     tier: 1,
     emoji: '🛗',
     dept: '垂直運輸部',
@@ -197,6 +211,7 @@ const CAREERS = [
   },
   {
     id: 'megaphone',
+    band: 2,
     tier: 1,
     emoji: '📣',
     dept: '聲波促銷部',
@@ -210,6 +225,7 @@ const CAREERS = [
   },
   {
     id: 'plastic-bag',
+    band: 1,
     tier: 1,
     emoji: '🛍️',
     dept: '薄膜展開部',
@@ -223,6 +239,7 @@ const CAREERS = [
   },
   {
     id: 'pool-leaves',
+    band: 0,
     tier: 1,
     emoji: '🏊',
     dept: '水面攔截部',
@@ -236,6 +253,7 @@ const CAREERS = [
   },
   {
     id: 'freezer-ice',
+    band: 0,
     tier: 1,
     emoji: '🧊',
     dept: '低溫除障部',
@@ -249,6 +267,7 @@ const CAREERS = [
   },
   {
     id: 'lights-off',
+    band: 0,
     tier: 1,
     emoji: '💡',
     dept: '節能終端部',
@@ -262,6 +281,7 @@ const CAREERS = [
   },
   {
     id: 'bike-pump',
+    band: 1,
     tier: 1,
     emoji: '🚲',
     dept: '胎壓補給部',
@@ -275,6 +295,7 @@ const CAREERS = [
   },
   {
     id: 'sweet-potato',
+    band: 2,
     tier: 1,
     emoji: '🍠',
     dept: '炭火翻面部',
@@ -288,6 +309,7 @@ const CAREERS = [
   },
   {
     id: 'bench-tester',
+    band: 0,
     tier: 1,
     emoji: '🪑',
     dept: '人體工學部',
@@ -303,6 +325,7 @@ const CAREERS = [
   // === Tier 2 (R 街頭實戰 — 10 種) ===
   {
     id: 'delivery',
+    band: 4,
     tier: 2,
     emoji: '🛵',
     dept: '即時物流部',
@@ -316,6 +339,7 @@ const CAREERS = [
   },
   {
     id: 'fried-chicken',
+    band: 5,
     tier: 2,
     emoji: '🍗',
     dept: '熱力烹調部',
@@ -329,6 +353,7 @@ const CAREERS = [
   },
   {
     id: 'convenience-store',
+    band: 4,
     tier: 2,
     emoji: '🏪',
     dept: '零售終端部',
@@ -342,6 +367,7 @@ const CAREERS = [
   },
   {
     id: 'boba-tea',
+    band: 4,
     tier: 2,
     emoji: '🧋',
     dept: '飲品調配部',
@@ -355,6 +381,7 @@ const CAREERS = [
   },
   {
     id: 'car-wash',
+    band: 4,
     tier: 2,
     emoji: '🚗',
     dept: '載具美學部',
@@ -368,6 +395,7 @@ const CAREERS = [
   },
   {
     id: 'night-market',
+    band: 5,
     tier: 2,
     emoji: '🏮',
     dept: '夜間商務部',
@@ -381,6 +409,7 @@ const CAREERS = [
   },
   {
     id: 'parking-guide',
+    band: 3,
     tier: 2,
     emoji: '🅿️',
     dept: '靜態交通部',
@@ -394,6 +423,7 @@ const CAREERS = [
   },
   {
     id: 'claw-restocker',
+    band: 4,
     tier: 2,
     emoji: '🧸',
     dept: '引力娛樂部',
@@ -407,6 +437,7 @@ const CAREERS = [
   },
   {
     id: 'fish-seller',
+    band: 3,
     tier: 2,
     emoji: '🐟',
     dept: '水域鮮食部',
@@ -420,6 +451,7 @@ const CAREERS = [
   },
   {
     id: 'laundry-pro',
+    band: 3,
     tier: 2,
     emoji: '👕',
     dept: '家務美學部',
@@ -435,6 +467,7 @@ const CAREERS = [
   // === Tier 3 (SR 專業技術 — 9 種) ===
   {
     id: 'baker',
+    band: 6,
     tier: 3,
     emoji: '🥐',
     dept: '烘焙工程部',
@@ -448,6 +481,7 @@ const CAREERS = [
   },
   {
     id: 'barber',
+    band: 6,
     tier: 3,
     emoji: '✂️',
     dept: '造型雕塑部',
@@ -461,6 +495,7 @@ const CAREERS = [
   },
   {
     id: 'designer',
+    band: 5,
     tier: 3,
     emoji: '🎨',
     dept: '視覺架構部',
@@ -474,6 +509,7 @@ const CAREERS = [
   },
   {
     id: 'customer-service',
+    band: 5,
     tier: 3,
     emoji: '🎧',
     dept: '情緒維穩部',
@@ -487,6 +523,7 @@ const CAREERS = [
   },
   {
     id: 'ac-tech',
+    band: 6,
     tier: 3,
     emoji: '❄️',
     dept: '微氣候部',
@@ -500,6 +537,7 @@ const CAREERS = [
   },
   {
     id: 'breakfast',
+    band: 6,
     tier: 3,
     emoji: '🥪',
     dept: '晨間補給部',
@@ -513,6 +551,7 @@ const CAREERS = [
   },
   {
     id: 'nail-artist',
+    band: 6,
     tier: 3,
     emoji: '💅',
     dept: '指尖微雕部',
@@ -526,6 +565,7 @@ const CAREERS = [
   },
   {
     id: 'video-editor',
+    band: 6,
     tier: 3,
     emoji: '🎬',
     dept: '節奏多巴胺部',
@@ -539,6 +579,7 @@ const CAREERS = [
   },
   {
     id: 'pet-groomer',
+    band: 5,
     tier: 3,
     emoji: '🐩',
     dept: '毛絨造型部',
@@ -554,6 +595,7 @@ const CAREERS = [
   // === Tier 4 (SSR 菁英高薪 — 8 種) ===
   {
     id: 'engineer',
+    band: 7,
     tier: 4,
     emoji: '💻',
     dept: '系統核心部',
@@ -567,6 +609,7 @@ const CAREERS = [
   },
   {
     id: 'pilot',
+    band: 8,
     tier: 4,
     emoji: '✈️',
     dept: '高空航道部',
@@ -580,6 +623,7 @@ const CAREERS = [
   },
   {
     id: 'dentist',
+    band: 8,
     tier: 4,
     emoji: '🦷',
     dept: '琺瑯質防護部',
@@ -593,6 +637,7 @@ const CAREERS = [
   },
   {
     id: 'architect',
+    band: 7,
     tier: 4,
     emoji: '🏛️',
     dept: '空間美學部',
@@ -606,6 +651,7 @@ const CAREERS = [
   },
   {
     id: 'finance',
+    band: 8,
     tier: 4,
     emoji: '📈',
     dept: '資本趨勢部',
@@ -619,6 +665,7 @@ const CAREERS = [
   },
   {
     id: 'vet',
+    band: 7,
     tier: 4,
     emoji: '🐶',
     dept: '萌寵健康部',
@@ -632,6 +679,7 @@ const CAREERS = [
   },
   {
     id: 'interpreter',
+    band: 7,
     tier: 4,
     emoji: '🎙️',
     dept: '聲波語意部',
@@ -645,6 +693,7 @@ const CAREERS = [
   },
   {
     id: 'chip-engineer',
+    band: 8,
     tier: 4,
     emoji: '🔬',
     dept: '奈米微影部',
@@ -660,6 +709,7 @@ const CAREERS = [
   // === Tier 5 (UR 傳說夢幻 — 8 種) ===
   {
     id: 'astronaut',
+    band: 9,
     tier: 5,
     emoji: '🚀',
     dept: '星際探索部',
@@ -673,6 +723,7 @@ const CAREERS = [
   },
   {
     id: 'ai-scientist',
+    band: 9,
     tier: 5,
     emoji: '🤖',
     dept: '未來智慧部',
@@ -686,6 +737,7 @@ const CAREERS = [
   },
   {
     id: 'ceo',
+    band: 9,
     tier: 5,
     emoji: '👑',
     dept: '帝國決策部',
@@ -699,6 +751,7 @@ const CAREERS = [
   },
   {
     id: 'michelin-chef',
+    band: 9,
     tier: 5,
     emoji: '👨‍🍳',
     dept: '味蕾藝術部',
@@ -712,6 +765,7 @@ const CAREERS = [
   },
   {
     id: 'marine-scientist',
+    band: 9,
     tier: 5,
     emoji: '🐙',
     dept: '深海探索部',
@@ -724,20 +778,22 @@ const CAREERS = [
     threeYears: '3 年後：發現超可愛深海新品種，拍成紀錄片風靡全球！'
   },
   {
-    id: 'landlord',
+    id: 'neurosurgeon',
+    band: 9,
     tier: 5,
-    emoji: '🏠',
-    dept: '資產自由部',
-    fancyTitle: '不動產現金流永續管理主席',
-    realTitle: '終極包租公／包租婆',
-    fancyDesc: '掌管黃金地段複合式空間資產，實現全自動月度被動現金流與人生時間絕對主權。',
-    realDesc: '每天睡到自然醒，穿拖鞋拿一串鑰匙收房租，想去哪玩就去哪玩！',
-    salary: '⭐⭐⭐⭐⭐（財富自由天花板，羨煞全宇宙）',
-    roast: '考這麼高分最後選擇快樂躺平，這才是真正的人生智慧啊！',
-    threeYears: '3 年後：又多買了兩棟海景民宿，過著天天吃下午茶的神仙生活！'
+    emoji: '🧠',
+    dept: '神經微創部',
+    fancyTitle: '中樞神經迴路微創精準修復官',
+    realTitle: '腦神經外科名醫',
+    fancyDesc: '於顯微鏡下以次毫米級穩健雙手操刀人類最精密的大腦網路，改寫無數患者的生命軌跡。',
+    realDesc: '戴著超高倍手術放大鏡專注開腦手術，穩到連手都不會抖一下！',
+    salary: '⭐⭐⭐⭐⭐（頂尖實力與高薪的代表，純靠本事！）',
+    roast: '你的雙手比精密機器手臂還穩，全醫院最讓人佩服的定海神針！',
+    threeYears: '3 年後：創下高難度微創手術零失誤紀錄，成為國際醫學會議主講大師！'
   },
   {
     id: 'game-director',
+    band: 9,
     tier: 5,
     emoji: '🎮',
     dept: '幻想造夢部',
@@ -751,6 +807,7 @@ const CAREERS = [
   },
   {
     id: 'bio-scientist',
+    band: 9,
     tier: 5,
     emoji: '🧬',
     dept: '生命密碼部',
@@ -764,76 +821,136 @@ const CAREERS = [
   }
 ];
 
-// Score brackets with exact selectable slot counts AND real probability weights [Tier1..Tier5]
-// 0–10 分：只有 2 個普通職業（100% N），分數越高選擇越多、高階職業機率越高！
+// Detailed 10-point career bands (0–9, 10–19, ..., 90–100)
+// 0–9 分只能抽 Band 0 的 8 種基礎打工（沒得選・強制抽籤）；分數越高解鎖更多選項，高階靠實力職業機率越高！
 const BRACKETS = [
   {
-    id: 'b0', min: 0, max: 9, slots: 0,
-    label: '0～9 分・命運強制抽籤區', badge: '🎲 沒得選・硬抽！',
-    color: '#D64545', bg: '#FFECEC',
+    id: 'b0', band: 0, min: 0, max: 9, slots: 0,
+    label: '0～9 分・極限基礎打工', badge: '🎲 沒得選・硬抽',
+    color: '#C93A3A', bg: '#FFECEC',
     weights: { 1: 100, 2: 0, 3: 0, 4: 0, 5: 0 },
-    comment: (s) => s === 0 ? '0 分？！連選擇權都被沒收了！全部 22 種打工直接幫你隨機硬抽！' : '低於 10 分沒有選擇權！系統會列出全部 22 種普通打工，直接幫你抽一個命定結果！'
+    bandWeights: { 0: 100 },
+    comment: (s) => s === 0 ? '0 分！連選擇權都被沒收了，只能從這 8 種基礎打工裡硬抽！' : '0～9 分沒有選擇權！只能從這個區間的 8 種基礎打工隨機抽一個！'
   },
   {
-    id: 'b1', min: 10, max: 39, slots: 2,
-    label: '10～39 分・基礎打工區', badge: '😵 選擇超有限',
-    color: '#E05A5A', bg: '#FFF0F0',
-    weights: { 1: 78, 2: 20, 3: 2, 4: 0, 5: 0 },
-    comment: (s) => s < 25 ? '好險有 10 分以上，勉強保住 2 個選擇權，但幾乎都是普通工作喔！' : '分數偏低，只有 2 個選項，偶爾才有機會抽到街頭實戰職缺…'
+    id: 'b1', band: 1, min: 10, max: 19, slots: 2,
+    label: '10～19 分・體力新手區', badge: '😵 2 選 1 起步',
+    color: '#D64D4D', bg: '#FFF0F0',
+    weights: { 1: 100, 2: 0, 3: 0, 4: 0, 5: 0 },
+    bandWeights: { 0: 30, 1: 70 },
+    comment: () => '好險有 10 分以上，勉強保住 2 個選擇權，但還是在基礎體力打工區！'
   },
   {
-    id: 'b2', min: 40, max: 59, slots: 3,
-    label: '40～59 分・差點及格區', badge: '😅 再努力一點',
+    id: 'b2', band: 2, min: 20, max: 29, slots: 2,
+    label: '20～29 分・街頭打拼區', badge: '😓 選擇仍有限',
+    color: '#DF6442', bg: '#FFF2ED',
+    weights: { 1: 100, 2: 0, 3: 0, 4: 0, 5: 0 },
+    bandWeights: { 0: 15, 1: 25, 2: 60 },
+    comment: () => '解鎖了街頭跑腿跟基礎操作類打工，但高階職業還在鎖著喔！'
+  },
+  {
+    id: 'b3', band: 3, min: 30, max: 39, slots: 3,
+    label: '30～39 分・穩定基層區', badge: '🙂 升級 3 選 1',
     color: '#D97724', bg: '#FFF6E8',
-    weights: { 1: 28, 2: 50, 3: 19, 4: 3, 5: 0 },
-    comment: (s) => s === 59 ? '59 分！就差 1 分及格，心痛到無法呼吸！但解鎖到 3 個選項囉！' : '差一點點就及格了！解鎖 3 個選項，還有 3% 微弱奇蹟能抽到高薪職！'
+    weights: { 1: 55, 2: 45, 3: 0, 4: 0, 5: 0 },
+    bandWeights: { 1: 15, 2: 25, 3: 60 },
+    comment: () => '可選格數增加到 3 格！開始出現比較穩定的基層與服務職缺囉！'
   },
   {
-    id: 'b3', min: 60, max: 74, slots: 4,
-    label: '60～74 分・安全及格區', badge: '🙂 穩健過關',
+    id: 'b4', band: 4, min: 40, max: 49, slots: 3,
+    label: '40～49 分・街頭實戰區', badge: '🛵 熱門服務業',
+    color: '#CE8A1D', bg: '#FFF9E6',
+    weights: { 1: 10, 2: 90, 3: 0, 4: 0, 5: 0 },
+    bandWeights: { 2: 10, 3: 20, 4: 60, 5: 10 },
+    comment: () => '進入街頭實戰區！外送、手搖飲、超商這些高人氣職業都解鎖啦！'
+  },
+  {
+    id: 'b5', band: 5, min: 50, max: 59, slots: 4,
+    label: '50～59 分・差點及格區', badge: '😅 升級 4 選 1',
+    color: '#7A9A2B', bg: '#F3F9E6',
+    weights: { 1: 0, 2: 50, 3: 50, 4: 0, 5: 0 },
+    bandWeights: { 4: 20, 5: 60, 6: 20 },
+    comment: (s) => s === 59 ? '59 分！就差 1 分及格超可惜！但已經有 4 個職業可以選了！' : '開放 4 個選項！開始有機會抽到設計、客服、寵物美容等專業入門職！'
+  },
+  {
+    id: 'b6', band: 6, min: 60, max: 69, slots: 4,
+    label: '60～69 分・及格技術區', badge: '🛠️ 專業手藝開跑',
     color: '#2F8A68', bg: '#E8F8F0',
-    weights: { 1: 12, 2: 26, 3: 44, 4: 16, 5: 2 },
-    comment: () => '及格萬歲！開放 4 個選項，專業技術職機率大增，開始有機會碰運氣抽傳說！'
+    weights: { 1: 0, 2: 10, 3: 80, 4: 10, 5: 0 },
+    bandWeights: { 5: 15, 6: 65, 7: 20 },
+    comment: () => '及格萬歲！烘焙、美髮、冷氣技師、影音剪輯等一技之長職業大開門！'
   },
   {
-    id: 'b4', min: 75, max: 89, slots: 5,
-    label: '75～89 分・學霸預備區', badge: '😎 高薪機率大增',
+    id: 'b7', band: 7, min: 70, max: 79, slots: 5,
+    label: '70～79 分・專業菁英區', badge: '💼 升級 5 選 1',
     color: '#2579A8', bg: '#EAF5FF',
-    weights: { 1: 6, 2: 12, 3: 26, 4: 44, 5: 12 },
-    comment: () => '很厲害耶！開放 5 個選項，菁英高薪職機率衝到 44%，傳說夢幻職也大幅提升！'
+    weights: { 1: 0, 2: 0, 3: 25, 4: 75, 5: 0 },
+    bandWeights: { 6: 15, 7: 60, 8: 25 },
+    comment: () => '很厲害！開放 5 個選項，軟體工程師、建築師、獸醫、同步口譯員都在向你招手！'
   },
   {
-    id: 'b5', min: 90, max: 100, slots: 6,
-    label: '90～100 分・傳說滿分區', badge: '👑 全開＋夢幻高機率',
+    id: 'b8', band: 8, min: 80, max: 89, slots: 5,
+    label: '80～89 分・高薪王牌區', badge: '✈️ 頂尖高薪群',
+    color: '#6B48C8', bg: '#F3EEFF',
+    weights: { 1: 0, 2: 0, 3: 0, 4: 70, 5: 30 },
+    bandWeights: { 7: 15, 8: 55, 9: 30 },
+    comment: () => '超強學霸！民航機師、牙醫師、半導體工程師機率超高，還有機會衝上頂尖傳說職！'
+  },
+  {
+    id: 'b9', band: 9, min: 90, max: 100, slots: 6,
+    label: '90～100 分・頂尖實力區', badge: '👑 6 格全開・純靠本事',
     color: '#B57A10', bg: '#FFF8DC',
-    weights: { 1: 3, 2: 5, 3: 10, 4: 32, 5: 50 },
-    comment: (s) => s === 100 ? '滿分 100！！6 格全開、傳說夢幻職機率爆衝最高！（但小心 3% 隱藏洗碗陷阱 😂）' : '超級學霸降臨！6 個職業全開，有一半機率直接出傳說級夢幻職業！'
+    weights: { 1: 0, 2: 0, 3: 0, 4: 20, 5: 80 },
+    bandWeights: { 8: 20, 9: 80 },
+    comment: (s) => s === 100 ? '滿分 100！！6 格全開，90% 都是靠個人實力拼出來的頂尖夢幻職業！' : '90 分以上全部靠本事！太空人、AI 科學家、腦神經外科名醫等你來挑！'
   }
 ];
 
-const LOCK_THRESHOLDS = [0, 0, 40, 60, 75, 90];
+const LOCK_THRESHOLDS = [0, 0, 30, 50, 70, 90];
 
 function getBracket(score) {
   return BRACKETS.find((b) => score >= b.min && score <= b.max) || BRACKETS[0];
 }
 
-// Compute exact probabilities for any score 0..100 (adds a tiny extra UR boost at 100!)
-function getOddsForScore(score) {
-  const b = getBracket(score);
-  if (score === 100) {
-    return { 1: 3, 2: 4, 3: 8, 4: 25, 5: 60 };
-  }
-  return { ...b.weights };
+function getBandWeights(score) {
+  if (score === 100) return { 8: 10, 9: 90 };
+  return { ...getBracket(score).bandWeights };
 }
 
-function pickWeightedTier(odds) {
-  const r = Math.random() * 100;
-  let acc = 0;
-  for (let t = 1; t <= 5; t++) {
-    acc += odds[t] || 0;
-    if (r < acc) return t;
+function getOddsForScore(score) {
+  const bw = getBandWeights(score);
+  const tierTotals = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  for (const [bStr, w] of Object.entries(bw)) {
+    const b = Number(bStr);
+    const jobs = CAREERS.filter((c) => c.band === b);
+    if (!jobs.length || !w) continue;
+    for (const j of jobs) {
+      tierTotals[j.tier] += w / jobs.length;
+    }
   }
-  return 1;
+  const rounded = {};
+  let sum = 0;
+  for (let t = 1; t <= 5; t++) {
+    rounded[t] = Math.round(tierTotals[t]);
+    sum += rounded[t];
+  }
+  // Adjust rounding drift to sum to 100%
+  if (sum !== 100) {
+    const maxT = [5, 4, 3, 2, 1].sort((a, b) => rounded[b] - rounded[a])[0];
+    rounded[maxT] += (100 - sum);
+  }
+  return rounded;
+}
+
+function pickWeightedKey(weightObj) {
+  const entries = Object.entries(weightObj).filter(([, w]) => w > 0);
+  const total = entries.reduce((a, [, w]) => a + w, 0);
+  let r = Math.random() * total;
+  for (const [k, w] of entries) {
+    r -= w;
+    if (r <= 0) return Number(k);
+  }
+  return Number(entries[0]?.[0] ?? 0);
 }
 
 function loadDex() {
@@ -852,20 +969,20 @@ function saveDex(set) {
   } catch {}
 }
 
-// Genuine weighted random draw matching the displayed probability table!
+// Genuine weighted random draw by 10-point band!
 function rollCareers(score) {
   const bracket = getBracket(score);
+  const bw = getBandWeights(score);
   const odds = getOddsForScore(score);
   const count = bracket.slots;
   const picked = [];
   const usedIds = new Set();
 
   for (let i = 0; i < count; i++) {
-    let tier = pickWeightedTier(odds);
-    let pool = CAREERS.filter((c) => c.tier === tier && !usedIds.has(c.id));
-    // Fallback if that tier ran out of unused entries
+    let targetBand = pickWeightedKey(bw);
+    let pool = CAREERS.filter((c) => c.band === targetBand && !usedIds.has(c.id));
     if (pool.length === 0) {
-      pool = CAREERS.filter((c) => !usedIds.has(c.id) && (odds[c.tier] || 0) > 0);
+      pool = CAREERS.filter((c) => (bw[c.band] || 0) > 0 && !usedIds.has(c.id));
     }
     if (pool.length === 0) {
       pool = CAREERS.filter((c) => !usedIds.has(c.id));
@@ -1097,8 +1214,9 @@ export function mount(container, ctx) {
       dotsEl.appendChild(d);
     }
     if (score < 10) {
-      slotTxtEl.textContent = '0 格（全部 22 種強制抽籤！）';
-      goBtn.textContent = '🎲 列出全部 22 種・強制抽籤！';
+      const b0Count = CAREERS.filter((c) => c.band === 0).length;
+      slotTxtEl.textContent = `0 格（全部 ${b0Count} 種基礎打工強制抽！）`;
+      goBtn.textContent = `🎲 列出 0～9 分全部 ${b0Count} 種・強制抽籤！`;
     } else {
       slotTxtEl.textContent = `${b.slots} / 6 個`;
       goBtn.textContent = '🔮 揭曉我的未來職業！';
@@ -1291,22 +1409,22 @@ export function mount(container, ctx) {
     const hitTier = selectedJob?.tier || null;
 
     const sampleExamples = {
-      1: '洗碗工、穿布偶裝發糖果、撕票根、擺三角錐、公園長椅測溫員…（共 22 種）',
-      2: '美食外送員、鹽酥雞師傅、手搖飲、娃娃機補貨…',
-      3: '麵包師傅、髮型師、冷氣師傅、美甲師、短影音剪輯…',
-      4: '軟體工程師、民航機師、牙醫師、半導體工程師…',
-      5: '太空人、AI 科學家、科技 CEO、包租公、遊戲製作人…'
+      1: '洗碗工、掃地工、公廁清潔、拔草、發傳單、收手推車、擦玻璃、警衛…',
+      2: '美食外送員、超商店員、手搖飲、洗車、鹽酥雞、夜市老闆…',
+      3: '麵包師傅、髮型師、早餐店老闆、美甲師、冷氣師傅、影音剪輯…',
+      4: '軟體工程師、建築師、獸醫師、同步口譯員、民航機師、牙醫師、半導體工程師…',
+      5: '太空人、AI 科學家、科技 CEO、米其林主廚、深海科學家、遊戲製作人、腦神經外科名醫…'
     };
 
     oddsModalEl.innerHTML = `
-      <div class="fc-modal-card">
+      <div class="fc-modal-card" style="max-width:720px;">
         <div class="fc-modal-head">
-          <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:#2E402E;">📊 未來職業機率表（本次 ${score} 分・${b.slots} 選 1）</div>
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:#2E402E;">📊 10 段分數職業分類＆機率表（本次 ${score} 分）</div>
           <button id="fc-odds-close" type="button" style="border:none;background:#fff;border:2px solid #C8DFC2;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;color:#2E402E;">關閉 ✕</button>
         </div>
         <div class="fc-modal-body">
           <div style="font-size:13px;font-weight:700;color:#4B614B;background:#F3FAF0;border:2px solid #CFE3CA;border-radius:14px;padding:10px 12px;line-height:1.5;">
-            🎯 目前分數 <b>${score} 分</b>（${b.label}）：每張職業卡都會依下方真實機率抽出，分數越高，不只能選的卡片越多，抽到 <b>SSR / UR 好職業</b> 的機率也越高！
+            🎯 目前分數 <b>${score} 分</b>（${b.label}）：分數越高，<b>能選的格數越多</b>，且越容易抽到靠個人實力的 <b>SSR / UR 高階職業</b>！
           </div>
 
           <div style="display:flex;flex-direction:column;gap:8px;">
@@ -1330,44 +1448,29 @@ export function mount(container, ctx) {
           </div>
 
           <div>
-            <div style="font-family:var(--font-display);font-size:15px;font-weight:800;color:#2E402E;margin-bottom:6px;">📈 各分數段機率對照表</div>
+            <div style="font-family:var(--font-display);font-size:15px;font-weight:800;color:#2E402E;margin-bottom:6px;">🗂️ 詳細 10 分段職業分類總表（0～100 分）</div>
             <div style="overflow-x:auto;border:2px solid #D8E7D4;border-radius:14px;background:#fff;">
-              <table class="fc-table">
+              <table class="fc-table" style="text-align:left;">
                 <thead>
                   <tr>
-                    <th>分數區間</th>
-                    <th>可選</th>
-                    <th>⚪ N</th>
-                    <th>🟢 R</th>
-                    <th>🔵 SR</th>
-                    <th>🟣 SSR</th>
-                    <th>🟡 UR</th>
+                    <th style="text-align:center;white-space:nowrap;">分數</th>
+                    <th style="text-align:center;white-space:nowrap;">可選</th>
+                    <th>專屬區間職業（共 57 種・全靠實力）</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${BRACKETS.map((row) => {
-                    const isCur = row.id === b.id && score !== 100;
+                    const isCur = row.band === b.band;
+                    const jobs = CAREERS.filter((c) => c.band === row.band);
+                    const jobNames = jobs.map((j) => `${j.emoji}${j.realTitle}`).join('、');
                     return `
                       <tr class="${isCur ? 'cur' : ''}">
-                        <td>${row.min}～${row.max}分</td>
-                        <td>${row.slots === 0 ? '強制抽' : `${row.slots}格`}</td>
-                        <td>${row.weights[1]}%</td>
-                        <td>${row.weights[2]}%</td>
-                        <td>${row.weights[3]}%</td>
-                        <td>${row.weights[4]}%</td>
-                        <td>${row.weights[5]}%</td>
+                        <td style="text-align:center;white-space:nowrap;font-weight:800;">${row.min}～${row.max}</td>
+                        <td style="text-align:center;white-space:nowrap;">${row.slots === 0 ? '強制抽' : `${row.slots}格`}</td>
+                        <td style="font-size:11.5px;line-height:1.45;">${jobNames}</td>
                       </tr>
                     `;
                   }).join('')}
-                  <tr class="${score === 100 ? 'cur' : ''}">
-                    <td>100滿分</td>
-                    <td>6格</td>
-                    <td>3%</td>
-                    <td>4%</td>
-                    <td>8%</td>
-                    <td>25%</td>
-                    <td>60%</td>
-                  </tr>
                 </tbody>
               </table>
             </div>
@@ -1507,7 +1610,7 @@ export function mount(container, ctx) {
   }
 
   function runUnderTenLottery() {
-    const pool = CAREERS.filter((c) => c.tier === 1);
+    const pool = CAREERS.filter((c) => c.band === 0);
     const winnerIdx = Math.floor(Math.random() * pool.length);
     const winner = pool[winnerIdx];
     currentRoll = { bracket: getBracket(score), odds: getOddsForScore(score), cards: pool };
@@ -1517,7 +1620,7 @@ export function mount(container, ctx) {
 
     stageEl.innerHTML = `
       <div class="fc-lotto-banner">
-        <span>⚠️ ${score} 分低於 10 分！全部 ${pool.length} 種打工強制抽籤（下方每格都可以點開看！）</span>
+        <span>⚠️ ${score} 分（0～9 分區間）！沒得選，只有這 ${pool.length} 種基礎打工可抽（下方每格都能點開看！）</span>
         <button id="fc-lotto-reroll" type="button" style="border:none;background:#FF6B4A;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #C44226;">🎲 再抽一次</button>
       </div>
       <div class="fc-lotto-grid">
