@@ -1256,6 +1256,8 @@ body.playing-mode {
   position: fixed;
   left: 50%;
   top: 42%;
+  width: min(92vw, 900px);
+  max-width: 92vw;
   z-index: 98;
   pointer-events: none;
   text-align: center;
@@ -1264,15 +1266,16 @@ body.playing-mode {
 }
 .yg-score-main {
   font-family: var(--font-display);
-  font-size: clamp(46px, 12vw, 84px);
+  font-size: clamp(32px, 8vw, 72px);
   font-weight: 900;
-  line-height: 1;
+  line-height: 1.18;
   letter-spacing: 0.02em;
   color: #FF7A59;
   -webkit-text-stroke: 4px #FFFFFF;
   paint-order: stroke fill;
   filter: drop-shadow(0 8px 16px rgba(46, 64, 46, 0.28));
-  white-space: nowrap;
+  white-space: pre-line;
+  word-break: break-word;
 }
 .yg-score-sub {
   display: inline-block;
@@ -1285,7 +1288,8 @@ body.playing-mode {
   font-weight: 800;
   color: #422F21;
   box-shadow: 0 6px 14px rgba(46, 64, 46, 0.18);
-  white-space: nowrap;
+  max-width: 90vw;
+  white-space: normal;
 }
 .yg-score-pop.is-gold .yg-score-main { color: #F59E0B; }
 .yg-score-pop.is-mint .yg-score-main { color: #219E7D; }

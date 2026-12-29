@@ -2203,7 +2203,7 @@ export function mount(container, ctx) {
       ctx.scorePop?.(`SR ${job.realTitle}！`, { sub: `${job.emoji} 專業技術職！`, theme: 'mint', duration: 1100 });
     } else {
       ctx.sound.pop();
-      ctx.scorePop?.(`其實是…${job.realTitle}！`, { sub: `${job.emoji} ${r.code} ${r.name}`, theme: 'coral', duration: 1200 });
+      ctx.scorePop?.(`其實是…\n${job.realTitle}！`, { sub: `${job.emoji} ${r.code} ${r.name}`, theme: 'coral', duration: 1200 });
     }
 
     renderReveal(isNew);
@@ -2435,7 +2435,7 @@ export function mount(container, ctx) {
           if (dex.size > (ctx.getBest(0) || 0)) ctx.setBest(dex.size);
         }
         ctx.sound.bigEat();
-        ctx.scorePop?.(`其實是…${job.realTitle}！`, {
+        ctx.scorePop?.(`其實是…\n${job.realTitle}！`, {
           sub: `${job.emoji} ${r.code} ${r.name}`,
           theme: 'coral',
           duration: 1200
