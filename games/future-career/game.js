@@ -2315,9 +2315,73 @@ function getBaseSalary(band) {
   return 380000;
 }
 
+const COMPANIES_BY_JOB = {
+  'sound-mixer': [
+    { name: '星光演唱會製作公司', vibe: '🔥 現場零失誤', fireMod: 4, dockAmt: 2000 },
+    { name: '花好月圓婚宴會館', vibe: '😡 新人超緊張', fireMod: 6, dockAmt: 1800 },
+    { name: '轟隆隆燈光音響工程行', vibe: '🙄 愛甩鍋給音控', fireMod: 8, dockAmt: 1500 },
+    { name: '巨蛋舞台技術團隊', vibe: '📊 流程超嚴謹', fireMod: -4, dockAmt: 2200 },
+    { name: '幸福企劃活動工作室', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 800 }
+  ],
+  'pet-groomer': [
+    { name: '毛孩汪喵美容沙龍', vibe: '🔥 尖峰爆忙', fireMod: 4, dockAmt: 1200 },
+    { name: '幸福毛球旅館', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '好朋友寵物生活館', vibe: '😡 飼主超挑剔', fireMod: 6, dockAmt: 1500 },
+    { name: '快樂尾巴照護坊', vibe: '💸 愛扣材料費', fireMod: -2, dockAmt: 1600 }
+  ],
+  'pet-sitter': [
+    { name: '幸福毛球旅館', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '好朋友寵物生活館', vibe: '😡 飼主超挑剔', fireMod: 6, dockAmt: 1500 },
+    { name: '快樂尾巴照護坊', vibe: '📊 規矩超多', fireMod: 0, dockAmt: 1000 },
+    { name: '毛孩安親托育中心', vibe: '🔥 汪喵失控', fireMod: 4, dockAmt: 1200 }
+  ],
+  'barber': [
+    { name: '潮流剪髮沙龍', vibe: '📊 業績壓力大', fireMod: 4, dockAmt: 1500 },
+    { name: '街角王師傅理髮廳', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '微風質感造型館', vibe: '😡 客人超挑剔', fireMod: 6, dockAmt: 1800 },
+    { name: '閃電快剪連鎖店', vibe: '🔥 10 分鐘一顆頭', fireMod: 2, dockAmt: 1200 }
+  ],
+  'nail-artist': [
+    { name: '閃亮亮美甲沙龍', vibe: '😡 奧客愛挑毛病', fireMod: 6, dockAmt: 1500 },
+    { name: '奶油糖指尖美學館', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '網美預約制美甲室', vibe: '📊 細節零容錯', fireMod: 2, dockAmt: 1800 },
+    { name: '微光造型美甲店', vibe: '💸 愛扣材料費', fireMod: -2, dockAmt: 1600 }
+  ],
+  'florist': [
+    { name: '晴天花藝工作室', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '森林系花坊', vibe: '🔥 節日爆單', fireMod: 4, dockAmt: 1200 },
+    { name: '浪漫花語禮品店', vibe: '😡 臨時改花束', fireMod: 6, dockAmt: 1500 },
+    { name: '晨露植栽花藝館', vibe: '📊 擺盤超嚴格', fireMod: 0, dockAmt: 1000 }
+  ],
+  'delivery': [
+    { name: '閃電外送平台', vibe: '🔥 遲到就扣錢', fireMod: 6, dockAmt: 1800 },
+    { name: '熊快跑美食外送', vibe: '😡 客人狂催單', fireMod: 8, dockAmt: 1500 },
+    { name: '全城急送快遞隊', vibe: '📊 系統狂派單', fireMod: 2, dockAmt: 1200 },
+    { name: '風火輪外送站點', vibe: '🙂 偶爾補貼雨費', fireMod: -10, dockAmt: 800 }
+  ],
+  'laundry-pro': [
+    { name: '潔白洗衣坊', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '24H 陽光自助洗', vibe: '🔥 客人塞爆機台', fireMod: 4, dockAmt: 1200 },
+    { name: '阿珍乾洗總店', vibe: '💸 縮水要你賠', fireMod: 6, dockAmt: 1800 },
+    { name: '香噴噴專業洗衣店', vibe: '📊 燙線超嚴格', fireMod: 0, dockAmt: 1000 }
+  ],
+  'fish-seller': [
+    { name: '港邊鮮魚攤', vibe: '🔥 凌晨超硬派', fireMod: 4, dockAmt: 1200 },
+    { name: '阿強海產批發', vibe: '😡 暴躁易怒', fireMod: 8, dockAmt: 1500 },
+    { name: '清晨漁市海鮮舖', vibe: '🙂 偶爾請喝湯', fireMod: -12, dockAmt: 600 },
+    { name: '現撈海鮮專賣店', vibe: '💸 缺斤少兩扣薪', fireMod: 2, dockAmt: 1400 }
+  ],
+  'night-market': [
+    { name: '星光夜市人氣攤', vibe: '🔥 排隊排爆了', fireMod: 4, dockAmt: 1200 },
+    { name: '廟口熱鬧美食街', vibe: '😡 隔壁攤搶客人', fireMod: 6, dockAmt: 1500 },
+    { name: '週末文創市集攤', vibe: '🙂 偶爾佛心', fireMod: -12, dockAmt: 600 },
+    { name: '老街排隊小吃攤', vibe: '💸 租金超貴', fireMod: 2, dockAmt: 1400 }
+  ]
+};
+
 function pickCompany(job, excludeName = '') {
   const cat = getWorkCategory(job);
-  const pool = COMPANIES_BY_CAT[cat] || (job.band >= 8 ? COMPANIES_HIGH : job.band >= 6 ? COMPANIES_MID : COMPANIES_LOW);
+  const pool = COMPANIES_BY_JOB[job.id] || COMPANIES_BY_CAT[cat] || (job.band >= 8 ? COMPANIES_HIGH : job.band >= 6 ? COMPANIES_MID : COMPANIES_LOW);
   // For medical Band 8-9 (neurosurgeon/dentist), pick the prestigious center!
   const filtered = pool.filter((c) => c.name !== excludeName && (job.band >= 8 ? (c.fireMod === 0) : true));
   const finalPool = filtered.length > 0 ? filtered : pool.filter((c) => c.name !== excludeName);
