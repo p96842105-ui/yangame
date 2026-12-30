@@ -3,7 +3,7 @@
 // Hold mouse/screen to inflate the cute balloon -> higher score, higher risk!
 // Release in time to bank your points — if it POPS, 0 points for the round!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=66';
+import { createPartyController } from '../../core/party.js?v=67';
 
 export function mount(container, ctx) {
   container.innerHTML = `
@@ -56,7 +56,7 @@ export function mount(container, ctx) {
     title: '膽小鬼氣球充氣機',
     emoji: '🎈',
     description: '純「按住／放開」心理戰！按住幫氣球充氣越脹越大越拿高分，但充爆就直接 0 分！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: 5,
     roundOptions: [3, 5],
     onStartTurn(player) {

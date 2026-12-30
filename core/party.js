@@ -73,14 +73,13 @@ export function createPartyController(hostEl, ctx, opts) {
     title,
     emoji = '🎉',
     description = '',
-    defaultPlayers = 4,
+    defaultPlayers = 1,
     defaultRounds = 3,
     onStartMatch,
     onStartTurn
   } = opts;
 
-  const savedPlayers = loadJSON('yangame_party_players', null);
-  let playerCount = [1, 2, 3, 4].includes(savedPlayers) ? savedPlayers : defaultPlayers;
+  let playerCount = [1, 2, 3, 4].includes(defaultPlayers) ? defaultPlayers : 1;
   let totalRounds = defaultRounds;
   let players = [];
   let round = 1;
@@ -101,38 +100,36 @@ export function createPartyController(hostEl, ctx, opts) {
   function showSetup() {
     clearTimeout(partyFinishTimer);
     overlay.style.display = 'flex';
+    const roundNote = totalRounds >= 2 ? `共 ${totalRounds} 回合 · 末回合 ×2` : '單局挑戰';
     overlay.innerHTML = `
-      <div style="width:100%;max-width:440px;background:#FFFFFF;border:3px solid var(--border);border-radius:28px;padding:22px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.14);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
-        <div style="font-size:48px;line-height:1;">${emoji}</div>
+      <div style="width:100%;max-width:400px;background:#FFFFFF;border:3px solid var(--border);border-radius:28px;padding:24px 20px 20px;box-shadow:0 14px 34px rgba(122,82,48,0.14);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
+        <div style="font-size:52px;line-height:1;">${emoji}</div>
         <div>
-          <h3 style="margin:0;font-family:var(--font-display);font-size:24px;color:var(--ink);">${title}</h3>
-          <p style="margin:6px 0 0;font-size:13px;color:var(--ink-muted);">${description}</p>
+          <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">${title}</h3>
+          ${description ? `<p style="margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink-muted);font-weight:500;">${description}</p>` : ''}
         </div>
 
-        <div style="width:100%;text-align:left;">
-          <div style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-bottom:6px;text-align:center;">選擇遊玩人數（輪流上場）</div>
-          <div id="pt-player-btns" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+        <button id="pt-go" type="button" class="btn btn-coral btn-lg" style="width:100%;padding:16px 18px;font-size:20px;font-weight:900;letter-spacing:0.5px;">
+          ▶ 開始遊戲！
+        </button>
+
+        <div style="width:100%;padding-top:10px;border-top:2px dashed rgba(122,82,48,0.14);display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink-muted);">
+            <span>👥 人數（預設 1 人）</span>
+            <span>${roundNote}</span>
+          </div>
+          <div id="pt-player-btns" style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
             ${[1, 2, 3, 4].map((n) => `
-              <button type="button" data-p="${n}" class="btn ${n === playerCount ? 'btn-coral' : 'btn-cream'}" style="padding:11px 4px;font-size:14px;">
+              <button type="button" data-p="${n}" class="btn ${n === playerCount ? 'btn-sunny' : 'btn-cream'}" style="padding:9px 4px;font-size:14px;font-weight:800;">
                 ${n} 人
               </button>
             `).join('')}
           </div>
-        </div>
-
-        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
-          ${PLAYERS_PRESET.slice(0, playerCount).map((p) => `
-            <span style="padding:5px 10px;border-radius:999px;background:${p.bg};border:2px solid ${p.color};font-size:12px;font-weight:700;color:var(--ink);">${p.emoji} ${p.name}</span>
-          `).join('')}
-        </div>
-
-        <div style="padding:7px 16px;border-radius:999px;background:var(--surface-soft);border:2px solid var(--border);font-size:13px;font-weight:700;color:var(--ink);">
-          🏁 固定共 <span style="color:var(--coral-shadow);">${totalRounds}</span> 回合（最終回合 ×2 雙倍！）
-        </div>
-
-        <div style="display:flex;gap:10px;width:100%;margin-top:4px;">
-          <button id="pt-back" type="button" class="btn btn-cream" style="flex:1;padding:12px;">← 回大廳</button>
-          <button id="pt-go" type="button" class="btn btn-coral btn-lg" style="flex:2;">開始派對！▶</button>
+          ${playerCount > 1 ? `
+            <div style="font-size:12px;font-weight:700;color:var(--ink-muted);">
+              ${PLAYERS_PRESET.slice(0, playerCount).map((p) => `${p.emoji}${p.short}`).join(' · ')} 輪流玩
+            </div>
+          ` : ''}
         </div>
       </div>
     `;
@@ -144,12 +141,9 @@ export function createPartyController(hostEl, ctx, opts) {
         showSetup();
       });
     });
-    overlay.querySelector('#pt-back').addEventListener('click', () => {
-      ctx.sound.click();
-      ctx.exitToLobby();
-    });
     overlay.querySelector('#pt-go').addEventListener('click', () => {
       ctx.sound.click();
+      ctx.clearExitHint?.();
       startMatch();
     });
   }

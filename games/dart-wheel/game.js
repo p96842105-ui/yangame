@@ -2,7 +2,7 @@
 // 轉盤神射手 (Dart Wheel) — 1–4 Player Pure 1-Click Timing Judgment!
 // Crosshair sweeps across the cute target — click 3 times per turn to hit bullseye!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=66';
+import { createPartyController } from '../../core/party.js?v=67';
 
 export function mount(container, ctx) {
   container.innerHTML = `
@@ -54,7 +54,7 @@ export function mount(container, ctx) {
     title: '轉盤神射手',
     emoji: '🎯',
     description: '純「單點一下」時機判斷！準心在靶面上來回畫 8 字擺動，每回合射 3 鏢，射中紅心直接 +100 分！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: 3,
     roundOptions: [2, 3, 5],
     onStartTurn(player, pState) {

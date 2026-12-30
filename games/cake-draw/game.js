@@ -2,7 +2,7 @@
 // 比大小抽蛋糕 (Cake Draw) — 1–4 Player Pure Luck & Laughter Party Game!
 // Tap one of 4 mystery cake domes! Golden strawberry +100, Wasabi cake 0!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=66';
+import { createPartyController } from '../../core/party.js?v=67';
 
 const CAKES = [
   { emoji: '🍓', label: '黃金草莓！', pts: 100, bg: '#FFF4B8', border: '#F2B705' },
@@ -82,7 +82,7 @@ export function mount(container, ctx) {
     title: '比大小抽蛋糕',
     emoji: '🍰',
     description: '純運氣超嗨！4 選 1 掀開蛋糕蓋：🍓+100、🎂+65、🧁+40，抽到 🤢芥末蛋糕直接 0 分！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: 5,
     onStartTurn(player) {
       shuffleDeck();

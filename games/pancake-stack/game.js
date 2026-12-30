@@ -3,7 +3,7 @@
 // Each player stacks continuously until they miss or the pancake gets too thin!
 // Pure mouse / touch 1-click timing judgment.
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=66';
+import { createPartyController } from '../../core/party.js?v=67';
 
 export function mount(container, ctx) {
   container.innerHTML = `
@@ -107,7 +107,7 @@ export function mount(container, ctx) {
     title: '搖搖鬆餅疊疊樂',
     emoji: '🥞',
     description: '一人一口氣無限往上疊！偏掉一點就會越切越細，只剩一點點或掉下去就換下一位！看誰疊最高！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: 1,
     onStartMatch() {
       initRunStack();

@@ -2,7 +2,7 @@
 // 花式跳水大挑戰 (Cute Diving) — Upgraded to 1–4 Player Turn-Based Competition!
 // Pure mouse/touch: Click to jump -> Hold to tuck & spin -> Release to dive!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=66';
+import { createPartyController } from '../../core/party.js?v=67';
 
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
@@ -78,7 +78,7 @@ export function mount(container, ctx) {
     title: '花式跳水大挑戰',
     emoji: '🤿',
     description: '1～4 人輪流上跳台！空中按住加速翻滾、入水前放開筆直壓水花，拼最高跳水總分！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: 3,
     roundOptions: [2, 3, 5],
     onStartTurn(player) {

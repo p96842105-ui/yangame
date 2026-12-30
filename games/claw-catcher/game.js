@@ -2,7 +2,7 @@
 // 棉花糖抓娃娃機 (Claw Catcher) — 1–4 Player 1-Click Swing & Drop Game!
 // Tap once to stop the claw, watch it drop & scoop candy plushies!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=66';
+import { createPartyController } from '../../core/party.js?v=67';
 
 const ITEMS_POOL = [
   { emoji: '🧸', pts: 100, r: 22, weight: 1 },
@@ -90,7 +90,7 @@ export function mount(container, ctx) {
     title: '棉花糖抓娃娃機',
     emoji: '🎣',
     description: '1～4 人輪流抓娃娃！點一下螢幕放夾，小熊 +100 分、甜點 +35～65 分、小心炸彈 -20 分！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: 3,
     roundOptions: [2, 3, 5],
     onStartTurn(player, pState) {

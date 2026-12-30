@@ -2,7 +2,7 @@
 // 搶拍大按鈕 (Corner Tap) — 1–4 Player SIMULTANEOUS Corner Buzzer Battle!
 // Everyone keeps a finger near their corner — smash FIRST when it turns green!
 // ============================================================================
-import { createPartyController, PLAYERS_PRESET } from '../../core/party.js?v=66';
+import { createPartyController, PLAYERS_PRESET } from '../../core/party.js?v=67';
 
 export function mount(container, ctx) {
   container.innerHTML = `
@@ -36,7 +36,7 @@ export function mount(container, ctx) {
     title: '搶拍大按鈕',
     emoji: '⚡',
     description: '大家把手放在自己角落的大按鈕！整個按鈕一變綠「誰先按到誰得分」，偷跑扣 20 分！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: TOTAL_ROUNDS,
     onStartMatch(pState) {
       playerCount = pState.playerCount;

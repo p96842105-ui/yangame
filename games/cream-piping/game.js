@@ -2,7 +2,7 @@
 // 擠奶油大作戰 (Cream Piping) — 1–4 Player Hold & Release Precision Game!
 // Hold to pipe fluffy cream up to the mint target line; release to score!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=66';
+import { createPartyController } from '../../core/party.js?v=67';
 
 export function mount(container, ctx) {
   container.innerHTML = `
@@ -55,7 +55,7 @@ export function mount(container, ctx) {
     title: '擠奶油大作戰',
     emoji: '🧁',
     description: '純「按住／放開」！按住幫杯子蛋糕擠上滿滿鮮奶油，停在薄荷目標線拿 100 分，擠過頭塌掉就 0 分！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: 5,
     roundOptions: [3, 5],
     onStartTurn(player, pState) {

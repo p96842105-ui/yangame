@@ -2,7 +2,7 @@
 // 糖果保齡球 (Candy Bowling) — 1–4 Player Turn-Based Elastic Pin Bowling!
 // Pure mouse / touch drag-back to roll the candy ball down the lane!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=66';
+import { createPartyController } from '../../core/party.js?v=67';
 
 export function mount(container, ctx) {
   container.innerHTML = `
@@ -103,7 +103,7 @@ export function mount(container, ctx) {
     title: '糖果保齡球',
     emoji: '🍬',
     description: '1～4 人輪流擲糖果球！每回合 2 球，全倒（Strike）加碼 +50 分，補中（Spare）加碼 +25 分！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: 3,
     roundOptions: [2, 3, 5],
     onStartTurn(player) {

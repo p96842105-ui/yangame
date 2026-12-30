@@ -2,7 +2,7 @@
 // 布丁彈力相撲 (Pudding Sumo) — 1–4 Player Turn-Based Elastic Plate Knockoff!
 // Drag back to flick your bouncy pudding and bump rivals off the cream plate!
 // ============================================================================
-import { createPartyController, PLAYERS_PRESET } from '../../core/party.js?v=66';
+import { createPartyController, PLAYERS_PRESET } from '../../core/party.js?v=67';
 
 export function mount(container, ctx) {
   container.innerHTML = `
@@ -100,7 +100,7 @@ export function mount(container, ctx) {
     title: '布丁彈力相撲',
     emoji: '🍮',
     description: '1～4 人在圓形奶油盤上彈射對撞！撞飛一個對手 +60 分，單人模式也能挑戰 3 顆對手布丁！',
-    defaultPlayers: 4,
+    defaultPlayers: 1,
     defaultRounds: 3,
     roundOptions: [2, 3, 5],
     onStartMatch(pState) {
