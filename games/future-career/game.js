@@ -2795,6 +2795,15 @@ export function mount(container, ctx) {
           .fc-modal-head button { font-size: 14.5px !important; padding: 6px 15px !important; }
           .fc-modal-body { padding: 14px 20px 16px; gap: 11px; }
 
+          #fc-sim-modal .fc-modal-card { max-width: 860px !important; min-height: 440px; }
+          #fc-sim-modal .fc-modal-head { padding: 18px 26px; }
+          #fc-sim-modal .fc-modal-head > div { font-size: 22px !important; }
+          #fc-sim-modal .fc-modal-body { padding: 24px 28px 28px; gap: 18px; flex: 1; justify-content: space-between; }
+          #fc-sim-modal .fc-sim-q { padding: 22px 24px; font-size: 21px; line-height: 1.6; }
+          #fc-sim-modal .fc-sim-opt { padding: 20px 20px; font-size: 18.5px; }
+          #fc-sim-modal .fc-sim-res { padding: 22px 24px; font-size: 19px; line-height: 1.6; }
+          #fc-sim-modal .fc-btn { padding: 15px 18px; font-size: 18px; }
+
           .fc-odds-top { font-size: 17px; }
           .fc-odds-top > span:last-child { font-size: 20px !important; }
           .fc-table { font-size: 14.5px; }
