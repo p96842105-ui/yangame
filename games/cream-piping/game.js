@@ -2,7 +2,7 @@
 // 擠奶油大作戰 (Cream Piping) — 1–4 Player Hold & Release Precision Game!
 // Hold to pipe fluffy cream up to the mint target line; release to score!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=44';
+import { createPartyController } from '../../core/party.js?v=66';
 
 export function mount(container, ctx) {
   container.innerHTML = `

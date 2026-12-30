@@ -2,7 +2,7 @@
 // 荷葉跳跳樂 (Frog Jump) — 1–4 Player Classic Hold-to-Charge Jump!
 // Hold mouse/screen to squish & charge, release to leap onto the next lily pad!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=44';
+import { createPartyController } from '../../core/party.js?v=66';
 
 function rand(min, max) { return min + Math.random() * (max - min); }
 

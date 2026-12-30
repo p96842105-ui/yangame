@@ -38,7 +38,10 @@ export function mount(container, ctx) {
         <div style="font-size:52px;line-height:1;">🍉</div>
         <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">水果罐滿出來啦！</h3>
         <p id="fm-ov-desc" style="margin:0;max-width:300px;font-size:14px;color:var(--ink-muted);"></p>
-        <button id="fm-again" type="button" class="btn btn-coral btn-lg">再玩一次！</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button id="fm-again" type="button" class="btn btn-coral btn-lg">再玩一次！</button>
+          <button id="fm-exit" type="button" class="btn btn-lg" style="background:#FFFFFF;border:2.5px solid #FF8A6B;color:#C94A2F;box-shadow:0 4px 0 rgba(232,93,63,0.22);font-weight:900;">🏠 回大廳選別款</button>
+        </div>
       </div>
     </div>
   `;
@@ -366,7 +369,8 @@ export function mount(container, ctx) {
   canvas.addEventListener('pointerdown', (e) => { setAimFromEvent(e); });
   canvas.addEventListener('pointerup', (e) => { setAimFromEvent(e); dropFruit(); });
   window.addEventListener('resize', resize);
-  againBtn.addEventListener('click', () => { ctx.sound.click(); reset(); });
+  againBtn.addEventListener('click', () => { ctx.sound.click(); ctx.clearExitHint?.(); reset(); });
+  container.querySelector('#fm-exit')?.addEventListener('click', () => { ctx.sound.click(); ctx.exitToLobby?.(); });
 
   reset();
   lastTime = performance.now();

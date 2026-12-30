@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./core/styles.css?v=55" />
+  <link rel="stylesheet" href="./core/styles.css?v=66" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -122,9 +122,14 @@
     <!-- FULLSCREEN IMMERSIVE GAME STAGE -->
     <section id="stage-view" class="stage-fullscreen hidden">
       <div class="floating-controls" aria-label="遊戲選單控制">
-        <button id="btn-direct-lobby" type="button" class="float-lobby-btn" aria-label="返回大廳" title="返回大廳">
-          ← 大廳
-        </button>
+        <div class="float-lobby-wrap">
+          <button id="btn-direct-lobby" type="button" class="float-lobby-btn" aria-label="返回大廳" title="返回大廳">
+            🏠 回大廳
+          </button>
+          <div id="exit-hint-bubble" class="exit-hint-bubble hidden" aria-live="polite">
+            ▲ 結束了？點這裡回大廳！
+          </div>
+        </div>
         <div class="float-right-group">
           <button id="btn-stage-top3" type="button" class="float-circle-btn" aria-label="前三名排行榜" title="本機前三名">
             🏆
@@ -176,6 +181,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script type="module" src="./core/lobby.js?v=65"></script>
+  <script type="module" src="./core/lobby.js?v=66"></script>
 </body>
 </html>

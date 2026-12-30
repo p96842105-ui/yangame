@@ -61,7 +61,10 @@ export function mount(container, ctx) {
         <p style="margin:0;font-size:12px;color:var(--ink-muted);">
           🖱️ 滑鼠移動 / 觸控拖曳即可暢玩
         </p>
-        <button id="be-start-btn" type="button" class="btn btn-coral btn-lg">開始吞噬！</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button id="be-start-btn" type="button" class="btn btn-coral btn-lg">開始吞噬！</button>
+          <button id="be-exit-btn" type="button" class="btn btn-lg" style="background:#FFFFFF;border:2.5px solid #FF8A6B;color:#C94A2F;box-shadow:0 4px 0 rgba(232,93,63,0.22);font-weight:900;">🏠 回大廳選別款</button>
+        </div>
       </div>
     </div>
   `;
@@ -252,11 +255,13 @@ export function mount(container, ctx) {
 
   function startGame() {
     ctx.sound.click();
+    ctx.clearExitHint?.();
     resetGame();
     running = true;
     overlayEl.style.display = 'none';
     lastTime = performance.now();
   }
+  container.querySelector('#be-exit-btn')?.addEventListener('click', () => { ctx.sound.click(); ctx.exitToLobby?.(); });
 
   function endGame(eaterRadius) {
     running = false;

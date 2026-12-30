@@ -677,26 +677,76 @@ body.playing-mode {
   pointer-events: none;
 }
 
+.float-lobby-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
 .float-lobby-btn {
   pointer-events: auto;
-  height: 42px;
-  padding: 0 15px;
+  height: 44px;
+  padding: 0 16px;
   border-radius: 999px;
-  border: 2.5px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.94);
+  border: 2.5px solid #FF8A6B;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
-  color: var(--ink);
+  color: #C94A2F;
   font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 900;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  box-shadow: 0 4px 12px rgba(74, 55, 40, 0.16);
-  transition: transform 0.12s ease;
+  gap: 5px;
+  box-shadow: 0 4px 0 rgba(232, 93, 63, 0.22), 0 6px 14px rgba(74, 55, 40, 0.16);
+  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 .float-lobby-btn:active { transform: scale(0.94); }
+
+.float-lobby-btn.is-exit-highlight {
+  background: linear-gradient(180deg, #FF8368 0%, #EE533A 100%);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 #B83A24, 0 0 0 5px rgba(255, 114, 86, 0.35), 0 10px 22px rgba(232, 93, 63, 0.38);
+  animation: ygExitPulse 1.15s ease-in-out infinite;
+}
+
+@keyframes ygExitPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 0 #B83A24, 0 0 0 4px rgba(255, 114, 86, 0.38), 0 10px 22px rgba(232, 93, 63, 0.35);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 4px 0 #B83A24, 0 0 0 11px rgba(255, 114, 86, 0.16), 0 12px 26px rgba(232, 93, 63, 0.48);
+  }
+}
+
+.exit-hint-bubble {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #FFF6D6;
+  border: 2.5px solid #F2A900;
+  color: #7A4B00;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(122, 82, 48, 0.22);
+  pointer-events: none;
+  animation: ygExitBob 1.15s ease-in-out infinite;
+}
+.exit-hint-bubble.hidden {
+  display: none;
+}
+
+@keyframes ygExitBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
 
 .float-right-group {
   display: flex;

@@ -2,7 +2,7 @@
 // 打地鼠搶兔兔 (Mole Pop) — 1–4 Player Instant-Fun Tap-Fast Party Game!
 // 10-second rapid-fire bunny bopping per turn! Golden bunny = +30, Bomb = -15!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=44';
+import { createPartyController } from '../../core/party.js?v=66';
 
 export function mount(container, ctx) {
   container.innerHTML = `

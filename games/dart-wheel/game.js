@@ -2,7 +2,7 @@
 // 轉盤神射手 (Dart Wheel) — 1–4 Player Pure 1-Click Timing Judgment!
 // Crosshair sweeps across the cute target — click 3 times per turn to hit bullseye!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=44';
+import { createPartyController } from '../../core/party.js?v=66';
 
 export function mount(container, ctx) {
   container.innerHTML = `

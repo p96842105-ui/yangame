@@ -3,7 +3,7 @@
 // Each player stacks continuously until they miss or the pancake gets too thin!
 // Pure mouse / touch 1-click timing judgment.
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=44';
+import { createPartyController } from '../../core/party.js?v=66';
 
 export function mount(container, ctx) {
   container.innerHTML = `

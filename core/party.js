@@ -334,7 +334,7 @@ export function createPartyController(hostEl, ctx, opts) {
             <button id="pt-reconfig" type="button" class="btn btn-sunny btn-lg">改人數設定</button>
           </div>
         `}
-        <button id="pt-podium-lobby" type="button" class="btn btn-cream" style="width:100%;">← 返回大廳</button>
+        <button id="pt-podium-lobby" type="button" class="btn btn-lg" style="width:100%;background:#FFFFFF;border:2.5px solid #FF8A6B;color:#C94A2F;box-shadow:0 4px 0 rgba(232,93,63,0.22);font-weight:900;">🏠 回大廳選別款</button>
       </div>
     `;
 
@@ -371,10 +371,11 @@ export function createPartyController(hostEl, ctx, opts) {
     if (brawlBtn && ctx.onBrawlFinish) {
       brawlBtn.addEventListener('click', () => { ctx.sound.click(); ctx.onBrawlFinish(ranked); });
     }
+    if (ctx.showExitHint && !ctx.brawl) ctx.showExitHint('▲ 結束了？點這裡回大廳！');
     const rematchBtn = overlay.querySelector('#pt-rematch');
-    if (rematchBtn) rematchBtn.addEventListener('click', () => { ctx.sound.click(); startMatch(); });
+    if (rematchBtn) rematchBtn.addEventListener('click', () => { ctx.sound.click(); ctx.clearExitHint?.(); startMatch(); });
     const reconfigBtn = overlay.querySelector('#pt-reconfig');
-    if (reconfigBtn) reconfigBtn.addEventListener('click', () => { ctx.sound.click(); showSetup(); });
+    if (reconfigBtn) reconfigBtn.addEventListener('click', () => { ctx.sound.click(); ctx.clearExitHint?.(); showSetup(); });
     overlay.querySelector('#pt-podium-lobby').addEventListener('click', () => { ctx.sound.click(); ctx.exitToLobby(); });
   }
 

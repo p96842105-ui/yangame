@@ -1,5 +1,5 @@
 // Yangame Lobby Controller — Candy Amusement Park + Fullscreen Stage
-import { CATEGORIES, GAMES } from '../games/registry.js?v=65';
+import { CATEGORIES, GAMES } from '../games/registry.js?v=66';
 import { sound } from './sound.js';
 import { loadJSON, saveJSON, getBestScore, setBestScore, qualifiesTop3, isBetterScore } from './storage.js';
 import { triggerWinFX, triggerLoseFX, triggerFireworksFX, showScorePop } from './effects.js?v=55';
@@ -241,7 +241,32 @@ function closeDrawer() {
   document.getElementById('stage-drawer-backdrop').classList.add('hidden');
 }
 
+let exitHintTimer = null;
+
+function showExitHint(msg = '▲ 結束了？點這裡回大廳！') {
+  const btn = document.getElementById('btn-direct-lobby');
+  const bubble = document.getElementById('exit-hint-bubble');
+  if (!btn || !bubble) return;
+  btn.classList.add('is-exit-highlight');
+  bubble.textContent = msg;
+  bubble.classList.remove('hidden');
+  clearTimeout(exitHintTimer);
+  // Keep button highlighted, auto-hide bubble after 8s so it never blocks subsequent play
+  exitHintTimer = setTimeout(() => {
+    bubble.classList.add('hidden');
+  }, 8000);
+}
+
+function clearExitHint() {
+  clearTimeout(exitHintTimer);
+  const btn = document.getElementById('btn-direct-lobby');
+  const bubble = document.getElementById('exit-hint-bubble');
+  if (btn) btn.classList.remove('is-exit-highlight');
+  if (bubble) bubble.classList.add('hidden');
+}
+
 function finishExitToLobby() {
+  clearExitHint();
   closeDrawer();
   if (state.destroyActiveGame) {
     state.destroyActiveGame();
@@ -350,6 +375,7 @@ function launchGame(gameId, keepBrawl = false) {
     if (bp) bp.remove();
   }
 
+  clearExitHint();
   closeDrawer();
   if (state.destroyActiveGame) {
     state.destroyActiveGame();
@@ -394,7 +420,7 @@ function launchGame(gameId, keepBrawl = false) {
       bigEat: () => sound.bigEat(),
       win: () => { sound.win(); triggerWinFX(); },
       firework: () => { sound.firework(); triggerFireworksFX(); },
-      gameOver: () => { sound.gameOver(); triggerLoseFX(); },
+      gameOver: () => { sound.gameOver(); triggerLoseFX(); showExitHint(); },
       toggleMute: () => sound.toggleMute(),
       isMuted: () => sound.isMuted()
     };
@@ -404,6 +430,8 @@ function launchGame(gameId, keepBrawl = false) {
       sound: wrappedSound,
       showToast,
       scorePop: (text, opts) => showScorePop(text, opts),
+      showExitHint,
+      clearExitHint,
       brawl: state.brawl ? { step: state.brawl.step, total: state.brawl.total } : null,
       onBrawlFinish: (rankedPlayers) => {
         if (!state.brawl) return;
