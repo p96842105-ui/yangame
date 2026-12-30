@@ -1915,7 +1915,7 @@ const JOB_REALITY = {
   },
   'netcafe-noodle': {
     boss: '「12 號機客人喊泡麵等太久了！順便去把 7 號機的奶茶杯跟菸灰缸收掉！」',
-    pain: '半夜三點被輸掉排位的客人迁怒拍桌，還得微笑問他「要不要加顆半熟蛋？」',
+    pain: '半夜三點被輸掉排位的客人遷怒拍桌，還得微笑問他「要不要加顆半熟蛋？」',
     perk: '深夜安靜沒人點餐時，可以偷偷開一台空機看免費動畫！'
   },
   'receipt-stamp': {
@@ -2904,7 +2904,7 @@ export function mount(container, ctx) {
     if (!currentRoll) {
       stageEl.innerHTML = `
         <div style="text-align:center;padding:24px 16px;color:#6A806A;font-size:14px;font-weight:700;">
-          👆 拖動滑桿或點選分數，再按「揭曉我的未來職業」！分數越高可選越多、稀有好職業機率越高喔！
+          👆 拖動滑桿或點選分數，再按「開始抽籤！」分數越高獎池越好、抽到靠實力高薪職業的機率越高喔！
         </div>
       `;
       return;
@@ -3065,7 +3065,7 @@ export function mount(container, ctx) {
     if (fireBtn) {
       fireBtn.addEventListener('click', () => {
         ctx.sound.firework();
-        ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 1300 });
+        syncSimPills(); ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 1300 });
       });
     }
 
@@ -3173,12 +3173,12 @@ export function mount(container, ctx) {
         </div>
         <div class="fc-modal-body">
           ${switchCompany ? `<div style="padding:7px 14px;border-radius:14px;background:#EAF5FF;border:2px solid #9CCBF0;font-size:13.5px;font-weight:800;color:#1E5288;">🆕 成功跳槽至第 ${simStats.companyNum} 家公司：【${comp.name}】（${comp.vibe}）！天數與薪水已重新計算！</div>` : ''}
-          <div class="fc-sim-statrow">
+          <div id="fc-sim-pills" class="fc-sim-statrow">
             <span class="fc-sim-pill" style="background:#FFF8E8;color:#7A4B00;border-color:#F0C86B;">第 ${simStats.companyNum} 家 · ${comp.vibe}</span>
             <span class="fc-sim-pill" style="background:${riskBg};color:${riskCol};border-color:${riskBd};">${riskLabel}</span>
-            <span class="fc-sim-pill" style="background:#EEF6FF;color:${simStats.salary < 0 ? '#C93A3A' : '#1E5288'};border-color:#9CCBF0;">💰 本月薪水 ${formatMoney(simStats.salary)}${simStats.salary < 0 ? '（倒貼！）' : ''}</span>
-            <span class="fc-sim-pill" style="background:#EFF7EC;color:#2F7A48;border-color:#C4DDC0;">📅 撐過 ${simStats.days} 天</span>
-            ${curRisk > 0 ? `<span class="fc-sim-pill" style="background:#F7F2F2;color:#7A4444;border-color:#DFC4C4;">💥 被開除 ${simStats.fired} 次</span>` : ''}
+            <span id="fc-sim-sal" class="fc-sim-pill" style="background:#EEF6FF;color:${simStats.salary < 0 ? '#C93A3A' : '#1E5288'};border-color:#9CCBF0;">💰 本月薪水 ${formatMoney(simStats.salary)}${simStats.salary < 0 ? '（倒貼！）' : ''}</span>
+            <span id="fc-sim-days" class="fc-sim-pill" style="background:#EFF7EC;color:#2F7A48;border-color:#C4DDC0;">📅 撐過 ${simStats.days} 天</span>
+            ${curRisk > 0 ? `<span id="fc-sim-fired" class="fc-sim-pill" style="background:#F7F2F2;color:#7A4444;border-color:#DFC4C4;">💥 被開除 ${simStats.fired} 次</span>` : ''}
           </div>
           <div class="fc-sim-q">${qText}</div>
           <div id="fc-sim-area">
@@ -3198,6 +3198,19 @@ export function mount(container, ctx) {
       btn.addEventListener('click', () => {
         const opt = choices[Number(btn.dataset.cidx)];
         const area = simModalEl.querySelector('#fc-sim-area');
+        const syncSimPills = () => {
+          const salEl = simModalEl.querySelector('#fc-sim-sal');
+          const dayEl = simModalEl.querySelector('#fc-sim-days');
+          const firEl = simModalEl.querySelector('#fc-sim-fired');
+          if (salEl) {
+            salEl.style.color = simStats.salary < 0 ? '#C93A3A' : '#1E5288';
+            salEl.textContent = `💰 本月薪水 ${formatMoney(simStats.salary)}${simStats.salary < 0 ? '（倒貼！）' : ''}`;
+          }
+          if (dayEl) dayEl.textContent = `📅 撐過 ${simStats.days} 天`;
+          if (firEl) firEl.textContent = `💥 被開除 ${simStats.fired} 次`;
+        };
+
+
 
         if (job.band >= 8) {
           // 80–100 分：絕對不會被開除也不扣薪！
@@ -3207,7 +3220,7 @@ export function mount(container, ctx) {
             ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 2400 });
           } else {
             ctx.sound.win();
-            ctx.scorePop?.('全場敬畏！👑', { sub: '實力說話就是爽！', theme: 'gold', duration: 2200 });
+            syncSimPills(); ctx.scorePop?.('全場敬畏！👑', { sub: '實力說話就是爽！', theme: 'gold', duration: 2200 });
           }
           area.innerHTML = `
             <div class="fc-sim-res boss">
@@ -3235,7 +3248,7 @@ export function mount(container, ctx) {
           simStats.fired += 1;
           const msg = Math.random() < 0.45 ? FIRED_EXCUSES[Math.floor(Math.random() * FIRED_EXCUSES.length)] : opt.fired;
           ctx.sound.gameOver();
-          ctx.scorePop?.('明天不用來了！💥', { sub: `【${comp.name}】開除率 ${fireChance}%`, theme: 'zero', duration: 2400 });
+          syncSimPills(); ctx.scorePop?.('明天不用來了！💥', { sub: `【${comp.name}】開除率 ${fireChance}%`, theme: 'zero', duration: 2400 });
           area.innerHTML = `
             <div class="fc-sim-res fired">
               <div style="font-size:18px;margin-bottom:4px;">💥 被【${comp.name}】原地開除！（當下開除率 ${fireChance}%）</div>
@@ -3263,7 +3276,7 @@ export function mount(container, ctx) {
           simStats.dockedTotal += amt;
           const dockMsg = DOCK_LINES[Math.floor(Math.random() * DOCK_LINES.length)];
           ctx.sound.gameOver();
-          ctx.scorePop?.(`扣薪 -${formatMoney(amt)}！💸`, { sub: `剩餘薪水 ${formatMoney(simStats.salary)}`, theme: 'coral', duration: 2300 });
+          syncSimPills(); ctx.scorePop?.(`扣薪 -${formatMoney(amt)}！💸`, { sub: `剩餘薪水 ${formatMoney(simStats.salary)}`, theme: 'coral', duration: 2300 });
           area.innerHTML = `
             <div class="fc-sim-res" style="background:#FFF6E6;border-color:#F0A500;color:#7A4B00;">
               <div style="font-size:18px;margin-bottom:4px;">💸 慘遭扣薪 ${formatMoney(amt)}！（本月剩餘 ${formatMoney(simStats.salary)}${simStats.salary < 0 ? '，你開始倒貼上班啦！' : ''}）</div>
@@ -3281,7 +3294,7 @@ export function mount(container, ctx) {
           simStats.days += 1;
           const scoldMsg = SCOLD_LINES[Math.floor(Math.random() * SCOLD_LINES.length)];
           ctx.sound.pop();
-          ctx.scorePop?.('被罵一頓！🤬', { sub: '至少沒被開除也沒扣錢…', theme: 'coral', duration: 2200 });
+          syncSimPills(); ctx.scorePop?.('被罵一頓！🤬', { sub: '至少沒被開除也沒扣錢…', theme: 'coral', duration: 2200 });
           area.innerHTML = `
             <div class="fc-sim-res" style="background:#FFECF2;border-color:#E87DA0;color:#7A1F3D;">
               <div style="font-size:18px;margin-bottom:4px;">🤬 被老闆狂飆一頓！（好險薪水跟工作都還在）</div>
@@ -3298,7 +3311,7 @@ export function mount(container, ctx) {
           // 4. 安全過關！
           simStats.days += 1;
           ctx.sound.win();
-          ctx.scorePop?.('安全過關！✨', { sub: `在【${comp.name}】撐過第 ${simStats.days} 天！`, theme: 'mint', duration: 2100 });
+          syncSimPills(); ctx.scorePop?.('安全過關！✨', { sub: `在【${comp.name}】撐過第 ${simStats.days} 天！`, theme: 'mint', duration: 2100 });
           area.innerHTML = `
             <div class="fc-sim-res safe">
               <div style="font-size:18px;margin-bottom:4px;">✨ 驚險存活！成功在【${comp.name}】撐過第 ${simStats.days} 天！</div>
