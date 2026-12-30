@@ -2209,9 +2209,9 @@ function getFireRisk(band) {
 
 function getWorkCategory(job) {
   const id = job.id;
-  if (['dishwasher','fry-cook-junior','peel-garlic','garlic-crusher','trash-stomper','chopstick-pack','cup-carrier','menu-wiper','egg-peeler','shrimp-devein','ice-scoop','sauce-portion','fried-chicken','boba-tea','foodcourt-bussing','baker','breakfast','barista','netcafe-noodle','sweet-potato'].includes(id)) return 'kitchen';
+  if (['dishwasher','fry-cook-junior','peel-garlic','garlic-crusher','trash-stomper','chopstick-pack','cup-carrier','menu-wiper','egg-peeler','shrimp-devein','sauce-portion','fried-chicken','foodcourt-bussing','breakfast','netcafe-noodle','sweet-potato'].includes(id)) return 'kitchen';
   if (['sweeper','toilet-cleaner','weeder','pool-leaves','freezer-ice','lights-off','bench-tester','brick-mover','bubble-wrap-pack','hotel-sheet','gum-scraper','label-peeler','litter-scoop','tape-roller','cart-herder','traffic-cone','bike-pump','wd40-sprayer','chalk-eraser','chair-stacker','window-cleaner','recycler','ironing','box-breaker','feather-duster','plant-waterer','parking-guide','night-flagger','car-wash','ac-tech'].includes(id)) return 'clean';
-  if (['receipt-stamp','umbrella-bag','flyer','mascot-suit','plastic-bag','queue-sign','ticket-tear','megaphone','coin-counter','guard','elevator-btn','self-checkout','fish-seller','laundry-pro','lint-shaver','queue-caller','box-tapper','delivery','convenience-store','claw-restocker','crowd-buffer','sample-giver','night-market','pet-groomer','pet-sitter','barber','nail-artist','florist','sound-mixer'].includes(id)) return 'retail';
+  if (['receipt-stamp','umbrella-bag','flyer','mascot-suit','plastic-bag','queue-sign','ticket-tear','megaphone','coin-counter','guard','elevator-btn','self-checkout','fish-seller','laundry-pro','lint-shaver','queue-caller','box-tapper','delivery','convenience-store','claw-restocker','crowd-buffer','sample-giver','night-market','pet-groomer','pet-sitter','barber','nail-artist','florist','sound-mixer','barista','baker','boba-tea','ice-scoop'].includes(id)) return 'retail';
   if (['fan-adjuster','toner-refill','meeting-cleanup','mic-reminder','designer','customer-service','video-editor','animator','engineer','architect','interpreter','chip-engineer','cyber-sec','ai-scientist'].includes(id)) return 'office';
   if (['physio','pharmacist','vet','dentist','neurosurgeon'].includes(id)) return 'medical';
   if (['pilot','astronaut','rocket-eng'].includes(id)) return 'aero';
@@ -2376,6 +2376,168 @@ const COMPANIES_BY_JOB = {
     { name: '廟口熱鬧美食街', vibe: '😡 隔壁攤搶客人', fireMod: 6, dockAmt: 1500 },
     { name: '週末文創市集攤', vibe: '🙂 偶爾佛心', fireMod: -12, dockAmt: 600 },
     { name: '老街排隊小吃攤', vibe: '💸 租金超貴', fireMod: 2, dockAmt: 1400 }
+  ],
+  'barista': [
+    { name: '微光精品咖啡館', vibe: '📊 拉花零容錯', fireMod: 0, dockAmt: 1500 },
+    { name: '森林系手沖咖啡廳', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 800 },
+    { name: '連鎖星夜咖啡門市', vibe: '🔥 早八爆單', fireMod: 4, dockAmt: 1200 },
+    { name: '巷角獨立烘焙咖啡', vibe: '😡 豆子很挑剔', fireMod: 4, dockAmt: 1400 }
+  ],
+  'baker': [
+    { name: '麥香手工麵包坊', vibe: '🔥 凌晨揉麵團', fireMod: 4, dockAmt: 1200 },
+    { name: '法式奶油甜點屋', vibe: '📊 溫度零容錯', fireMod: 0, dockAmt: 1600 },
+    { name: '幸福轉角烘焙房', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 800 },
+    { name: '星光蛋糕旗艦店', vibe: '😡 節日狂加班', fireMod: 6, dockAmt: 1500 }
+  ],
+  'boba-tea': [
+    { name: '茶香滿分飲料店', vibe: '🔥 尖峰搖到手斷', fireMod: 4, dockAmt: 1200 },
+    { name: '黑糖珍珠專賣舖', vibe: '😡 奧客改糖冰', fireMod: 6, dockAmt: 1400 },
+    { name: '晴天鮮果茶飲行', vibe: '🙂 偶爾請喝茶', fireMod: -12, dockAmt: 600 },
+    { name: '巷口手搖茶總店', vibe: '💸 做錯要扣薪', fireMod: 2, dockAmt: 1500 }
+  ],
+  'ice-scoop': [
+    { name: '茶香滿分飲料店', vibe: '🔥 尖峰補冰補爆', fireMod: 4, dockAmt: 1200 },
+    { name: '黑糖珍珠專賣舖', vibe: '😡 催冰塊超兇', fireMod: 6, dockAmt: 1400 },
+    { name: '夏日冰品連鎖店', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '極凍冷飲快吧', vibe: '💸 愛扣薪水', fireMod: 0, dockAmt: 1500 }
+  ],
+  'breakfast': [
+    { name: '晨光美而香早餐店', vibe: '🔥 早晨戰場', fireMod: 2, dockAmt: 1000 },
+    { name: '巷口蛋餅豆漿攤', vibe: '🙂 鄰居超熱情', fireMod: -12, dockAmt: 600 },
+    { name: '活力鐵板早餐屋', vibe: '😡 趕上班狂催', fireMod: 6, dockAmt: 1200 },
+    { name: '微笑早午餐坊', vibe: '📊 規矩超多', fireMod: 0, dockAmt: 1000 }
+  ],
+  'fried-chicken': [
+    { name: '阿強無骨鹽酥雞', vibe: '🔥 宵夜排爆單', fireMod: 4, dockAmt: 1200 },
+    { name: '香酥雞排總店', vibe: '😡 油溫不能錯', fireMod: 6, dockAmt: 1500 },
+    { name: '夜市炸物人氣攤', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '脆皮宵夜王', vibe: '💸 炸焦扣錢', fireMod: 2, dockAmt: 1400 }
+  ],
+  'sweet-potato': [
+    { name: '暖呼呼烤地瓜攤', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '超商門口地瓜爐', vibe: '🔥 寒流搶購中', fireMod: 4, dockAmt: 1000 },
+    { name: '黃金炭烤地瓜車', vibe: '😡 嫌烤太焦', fireMod: 6, dockAmt: 1200 },
+    { name: '夜市香甜番薯舖', vibe: '💸 秤重嚴格', fireMod: 0, dockAmt: 1000 }
+  ],
+  'netcafe-noodle': [
+    { name: '極速電競網咖', vibe: '🔥 半夜泡麵海', fireMod: 4, dockAmt: 1000 },
+    { name: '24H 戰神網路館', vibe: '😡 玩家超急躁', fireMod: 8, dockAmt: 1200 },
+    { name: '星夜娛樂休閒網咖', vibe: '🙂 偶爾請飲料', fireMod: -12, dockAmt: 600 },
+    { name: '王者開黑網咖屋', vibe: '💸 遲到就扣錢', fireMod: 2, dockAmt: 1400 }
+  ],
+  'freezer-ice': [
+    { name: '24H 全家都方便超商', vibe: '🔥 補貨兼鏟冰', fireMod: 4, dockAmt: 1200 },
+    { name: '微笑便利門市', vibe: '📊 規矩超多', fireMod: 2, dockAmt: 1500 },
+    { name: '巷口佛心超商', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '大夜班超商據點', vibe: '😡 主管狂盯場', fireMod: 6, dockAmt: 1400 }
+  ],
+  'convenience-store': [
+    { name: '24H 全家都方便超商', vibe: '🔥 十項全能', fireMod: 4, dockAmt: 1200 },
+    { name: '微笑便利門市', vibe: '📊 規矩超多', fireMod: 2, dockAmt: 1500 },
+    { name: '巷口佛心超商', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '大夜班超商據點', vibe: '😡 主管狂盯場', fireMod: 6, dockAmt: 1400 }
+  ],
+  'ironing': [
+    { name: '潔白洗衣坊', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '阿珍乾洗總店', vibe: '💸 燙壞要賠錢', fireMod: 6, dockAmt: 1800 },
+    { name: '香噴噴專業洗衣店', vibe: '📊 燙線超嚴格', fireMod: 0, dockAmt: 1000 },
+    { name: '皇室西裝整燙館', vibe: '😡 細節超挑剔', fireMod: 4, dockAmt: 1500 }
+  ],
+  'litter-scoop': [
+    { name: '毛孩汪喵美容沙龍', vibe: '🔥 尖峰爆忙', fireMod: 4, dockAmt: 1200 },
+    { name: '幸福毛球旅館', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '好朋友寵物生活館', vibe: '😡 味道超重', fireMod: 6, dockAmt: 1500 },
+    { name: '快樂貓砂屋', vibe: '💸 愛扣材料費', fireMod: 0, dockAmt: 1200 }
+  ],
+  'hotel-sheet': [
+    { name: '星光商務飯店', vibe: '📊 查房超嚴格', fireMod: 4, dockAmt: 1400 },
+    { name: '晴天海景民宿', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '皇家渡假大酒店', vibe: '😡 退房趕翻掉', fireMod: 6, dockAmt: 1600 },
+    { name: '微笑精品旅店', vibe: '💸 摺痕扣薪', fireMod: 0, dockAmt: 1200 }
+  ],
+  'car-wash': [
+    { name: '閃亮汽車美容館', vibe: '🔥 連假排爆車', fireMod: 4, dockAmt: 1400 },
+    { name: '王哥手工洗車行', vibe: '😡 水痕就開罵', fireMod: 8, dockAmt: 1500 },
+    { name: '泡沫奇蹟自助洗車', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '極光鍍膜汽車中心', vibe: '📊 細節零容錯', fireMod: 2, dockAmt: 1600 }
+  ],
+  'bike-pump': [
+    { name: '轉角腳踏車行', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '追風單車專賣店', vibe: '📊 胎壓要精準', fireMod: 0, dockAmt: 1000 },
+    { name: '老王修車鋪', vibe: '😡 脾氣超急躁', fireMod: 6, dockAmt: 1200 },
+    { name: '城市共享單車維修站', vibe: '🔥 每天百台車', fireMod: 4, dockAmt: 1400 }
+  ],
+  'pool-leaves': [
+    { name: '晴天市立游泳池', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '藍海休閒運動中心', vibe: '📊 水質超嚴格', fireMod: 2, dockAmt: 1200 },
+    { name: '陽光社區泳池會館', vibe: '😡 督導愛盯人', fireMod: 6, dockAmt: 1400 },
+    { name: '渡假村露天泳池部', vibe: '🔥 落葉撈不完', fireMod: 4, dockAmt: 1200 }
+  ],
+  'chalk-eraser': [
+    { name: '陽光國民小學', vibe: '🙂 老師偶爾誇獎', fireMod: -12, dockAmt: 400 },
+    { name: '飛躍升學補習班', vibe: '🔥 下課超趕場', fireMod: 4, dockAmt: 800 },
+    { name: '學霸文理教室', vibe: '😡 粉筆灰被唸', fireMod: 6, dockAmt: 1000 },
+    { name: '晨曦才藝學苑', vibe: '📊 整潔要求高', fireMod: 0, dockAmt: 600 }
+  ],
+  'parking-guide': [
+    { name: '星光百貨地下停車場', vibe: '🔥 假日塞爆位', fireMod: 4, dockAmt: 1200 },
+    { name: '順暢停車管理公司', vibe: '😡 司機狂按喇叭', fireMod: 8, dockAmt: 1400 },
+    { name: '陽光公園停車場', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '都會智慧停車塔', vibe: '📊 系統常卡住', fireMod: 2, dockAmt: 1200 }
+  ],
+  'ac-tech': [
+    { name: '涼快冷氣工程行', vibe: '🔥 盛夏爆單中', fireMod: 4, dockAmt: 1800 },
+    { name: '王哥專業家電維修', vibe: '😡 催件超急躁', fireMod: 6, dockAmt: 1600 },
+    { name: '極凍空調技術公司', vibe: '📊 安全要求嚴', fireMod: 0, dockAmt: 1500 },
+    { name: '好鄰居冷氣保養社', vibe: '🙂 偶爾請喝水', fireMod: -12, dockAmt: 800 }
+  ],
+  'ticket-tear': [
+    { name: '星光大戲院', vibe: '🔥 假日滿場炸裂', fireMod: 4, dockAmt: 1200 },
+    { name: '威風連鎖影城', vibe: '📊 驗票零容錯', fireMod: 2, dockAmt: 1400 },
+    { name: '爆米花電影樂園', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '皇家巨幕影城', vibe: '😡 奧客愛插隊', fireMod: 6, dockAmt: 1500 }
+  ],
+  'crowd-buffer': [
+    { name: '星光演唱會製作公司', vibe: '🔥 萬人暴動邊緣', fireMod: 6, dockAmt: 1500 },
+    { name: '巨蛋活動安全團隊', vibe: '📊 動線零容錯', fireMod: 0, dockAmt: 1400 },
+    { name: '熱血音樂祭主辦方', vibe: '😡 喊到沒聲音', fireMod: 6, dockAmt: 1200 },
+    { name: '快樂展演活動社', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 800 }
+  ],
+  'box-tapper': [
+    { name: '四季鮮果行', vibe: '🔥 產季搬爆箱', fireMod: 4, dockAmt: 1000 },
+    { name: '阿伯水果攤', vibe: '🙂 偶爾送西瓜', fireMod: -12, dockAmt: 600 },
+    { name: '甜滋滋果品批發', vibe: '😡 挑錯就被罵', fireMod: 8, dockAmt: 1400 },
+    { name: '微笑鮮果專賣店', vibe: '💸 壓壞扣薪', fireMod: 2, dockAmt: 1200 }
+  ],
+  'claw-restocker': [
+    { name: '幸福娃娃機樂園', vibe: '🔥 補貨補到手酸', fireMod: 2, dockAmt: 1200 },
+    { name: '夾不停選物販賣部', vibe: '😡 台主愛碎念', fireMod: 6, dockAmt: 1400 },
+    { name: '星光遊樂城', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '夜貓 24H 夾物館', vibe: '💸 盤點少一隻扣', fireMod: 4, dockAmt: 1500 }
+  ],
+  'toner-refill': [
+    { name: '快印影印中心', vibe: '🔥 期中考爆單', fireMod: 4, dockAmt: 1200 },
+    { name: '全能輸出裝訂店', vibe: '😡 卡紙就被唸', fireMod: 6, dockAmt: 1400 },
+    { name: '校園影印好幫手', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '極速彩色輸出行', vibe: '💸 印壞扣紙費', fireMod: 2, dockAmt: 1500 }
+  ],
+  'architect': [
+    { name: '天際線建築事務所', vibe: '📊 細節零容錯', fireMod: -4, dockAmt: 2200 },
+    { name: '晨光空間設計顧問', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 1000 },
+    { name: '遠見都市建設集團', vibe: '🌙 趕圖爆肝', fireMod: 4, dockAmt: 2500 },
+    { name: '極簡建築創作社', vibe: '😡 業主狂改圖', fireMod: 2, dockAmt: 2000 }
+  ],
+  'interpreter': [
+    { name: '國際會議口譯協會', vibe: '📊 零容錯壓力大', fireMod: -4, dockAmt: 2500 },
+    { name: '寰宇同步翻譯顧問', vibe: '🔥 跨國連線爆忙', fireMod: 2, dockAmt: 2200 },
+    { name: '晨星外語交流中心', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 1000 },
+    { name: '全球論壇口譯團隊', vibe: '👑 專家級待遇', fireMod: -6, dockAmt: 1500 }
+  ],
+  'animator': [
+    { name: '夢幻動畫製作社', vibe: '🌙 算圖到天亮', fireMod: 2, dockAmt: 2000 },
+    { name: '星光視覺特效廠', vibe: '🔥 檔期超緊繃', fireMod: 4, dockAmt: 2200 },
+    { name: '皮克風遊戲工作室', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 1000 },
+    { name: '次世代 3D 動畫館', vibe: '📊 畫格要求嚴', fireMod: 0, dockAmt: 1800 }
   ]
 };
 
@@ -2897,7 +3059,7 @@ export function mount(container, ctx) {
             <div>${job.realDesc}</div>
           </div>
           <div class="fc-real-item fc-r-boss">
-            <div class="fc-real-lbl">😤 ${job.band <= 5 ? '老闆／客人會這樣罵' : job.band >= 8 ? '😎 你對老闆說（霸氣反轉）' : '客人／老闆會這樣說'}</div>
+            <div class="fc-real-lbl">${job.band <= 5 ? '😤 老闆／客人會這樣罵' : job.band >= 8 ? '😎 你對老闆說（霸氣反轉）' : '😤 客人／老闆會這樣說'}</div>
             <div>${getJobReality(job).boss}</div>
           </div>
           <div class="fc-real-item fc-r-pain">
@@ -2931,7 +3093,7 @@ export function mount(container, ctx) {
     if (fireBtn) {
       fireBtn.addEventListener('click', () => {
         ctx.sound.firework();
-        syncSimPills(); ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 1300 });
+        ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 1300 });
       });
     }
 
@@ -3107,12 +3269,13 @@ export function mount(container, ctx) {
         if (job.band >= 8) {
           // 80–100 分：絕對不會被開除也不扣薪！
           simStats.days += 1;
+          syncSimPills();
           if (opt.fireBoss) {
             ctx.sound.firework();
             ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 2400 });
           } else {
             ctx.sound.win();
-            syncSimPills(); ctx.scorePop?.('全場敬畏！👑', { sub: '實力說話就是爽！', theme: 'gold', duration: 2200 });
+            ctx.scorePop?.('全場敬畏！👑', { sub: '實力說話就是爽！', theme: 'gold', duration: 2200 });
           }
           area.innerHTML = `
             <div class="fc-sim-res boss">
@@ -3393,7 +3556,7 @@ export function mount(container, ctx) {
               <div>${job.realDesc}</div>
             </div>
             <div class="fc-real-item fc-r-boss">
-              <div class="fc-real-lbl">😤 ${job.band <= 5 ? '老闆／客人會這樣罵' : job.band >= 8 ? '😎 你對老闆說（霸氣反轉）' : '客人／老闆會這樣說'}</div>
+              <div class="fc-real-lbl">${job.band <= 5 ? '😤 老闆／客人會這樣罵' : job.band >= 8 ? '😎 你對老闆說（霸氣反轉）' : '😤 客人／老闆會這樣說'}</div>
               <div>${getJobReality(job).boss}</div>
             </div>
             <div class="fc-real-item fc-r-pain">
