@@ -1186,6 +1186,35 @@ body.playing-mode {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Unify ALL game how-to instruction pills cleanly at the TOP */
+.stage-howto-bar,
+#game-mount [id$="-tip"] {
+  position: fixed !important;
+  top: max(58px, calc(env(safe-area-inset-top) + 48px)) !important;
+  bottom: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 44 !important;
+  pointer-events: none !important;
+  max-width: min(92vw, 720px) !important;
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.35 !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 252, 240, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 2px solid #F2C55C !important;
+  box-shadow: 0 4px 12px rgba(74, 55, 40, 0.14) !important;
+  font-family: var(--font-body) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+}
+.stage-howto-bar.hidden {
+  display: none !important;
+}
+
 /* Prevent fixed top HUD pills from colliding with float controls on phones */
 @media (max-width: 680px) {
   .game-mount-full.edge-to-edge div[style*="z-index:45"][style*="top:max(12px"] {
@@ -1195,8 +1224,15 @@ body.playing-mode {
     padding: 5px 11px !important;
     gap: 6px !important;
   }
-  /* Wrap long bottom instruction pills cleanly so they never clip off-screen */
-  .game-mount-full.edge-to-edge div[style*="z-index:45"][style*="bottom:"] {
+  .stage-howto-bar,
+  #game-mount [id$="-tip"] {
+    top: calc(max(10px, env(safe-area-inset-top)) + 86px) !important;
+    max-width: calc(100vw - 20px) !important;
+    font-size: 12px !important;
+    padding: 5px 12px !important;
+  }
+  /* Wrap long bottom action pills cleanly so they never clip off-screen */
+  .game-mount-full.edge-to-edge div[style*="z-index:45"][style*="bottom:"]:not([id$="-tip"]) {
     max-width: calc(100vw - 20px) !important;
     white-space: normal !important;
     text-align: center !important;

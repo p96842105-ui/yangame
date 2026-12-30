@@ -278,6 +278,8 @@ function finishExitToLobby() {
   state.brawl = null;
   const bp = document.getElementById('brawl-pill');
   if (bp) bp.remove();
+  const howtoBar = document.getElementById('stage-howto-bar');
+  if (howtoBar) howtoBar.classList.add('hidden');
   document.body.classList.remove('playing-mode');
   document.getElementById('stage-view').classList.add('hidden');
   document.getElementById('lobby-header').classList.remove('hidden');
@@ -466,6 +468,16 @@ function launchGame(gameId, keepBrawl = false) {
     };
     const cleanup = game.module.mount(mountEl, ctx);
     state.destroyActiveGame = typeof cleanup === 'function' ? cleanup : null;
+    const howtoBar = document.getElementById('stage-howto-bar');
+    if (howtoBar) {
+      const hasOwnTip = Boolean(mountEl.querySelector('[id$="-tip"]'));
+      if (game.id !== 'future-career' && !hasOwnTip && game.description) {
+        howtoBar.textContent = `💡 玩法：${game.description}`;
+        howtoBar.classList.remove('hidden');
+      } else {
+        howtoBar.classList.add('hidden');
+      }
+    }
     if (window.location.hash !== `#${game.id}`) {
       history.pushState({ gameId: game.id }, '', `#${game.id}`);
     }
