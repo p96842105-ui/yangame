@@ -2204,6 +2204,180 @@ function getFireRisk(band) {
 }
 
 
+
+function getWorkCategory(job) {
+  const id = job.id;
+  if (['dishwasher','fry-cook-junior','peel-garlic','garlic-crusher','trash-stomper','chopstick-pack','cup-carrier','menu-wiper','egg-peeler','shrimp-devein','ice-scoop','sauce-portion','fried-chicken','boba-tea','foodcourt-bussing','baker','breakfast','barista','netcafe-noodle','sweet-potato'].includes(id)) return 'kitchen';
+  if (['sweeper','toilet-cleaner','weeder','pool-leaves','freezer-ice','lights-off','bench-tester','brick-mover','bubble-wrap-pack','hotel-sheet','gum-scraper','label-peeler','litter-scoop','tape-roller','cart-herder','traffic-cone','bike-pump','wd40-sprayer','chalk-eraser','chair-stacker','window-cleaner','recycler','ironing','box-breaker','feather-duster','plant-waterer','parking-guide','night-flagger','car-wash','ac-tech'].includes(id)) return 'clean';
+  if (['receipt-stamp','umbrella-bag','flyer','mascot-suit','plastic-bag','queue-sign','ticket-tear','megaphone','coin-counter','guard','elevator-btn','self-checkout','fish-seller','laundry-pro','lint-shaver','queue-caller','box-tapper','delivery','convenience-store','claw-restocker','crowd-buffer','sample-giver','night-market','pet-groomer','pet-sitter','barber','nail-artist','florist','sound-mixer'].includes(id)) return 'retail';
+  if (['fan-adjuster','toner-refill','meeting-cleanup','mic-reminder','designer','customer-service','video-editor','animator','engineer','architect','interpreter','chip-engineer','cyber-sec','ai-scientist'].includes(id)) return 'office';
+  if (['physio','pharmacist','vet','dentist','neurosurgeon'].includes(id)) return 'medical';
+  if (['pilot','astronaut','rocket-eng'].includes(id)) return 'aero';
+  if (['lawyer','actuary','finance'].includes(id)) return 'biz';
+  if (['michelin-chef'].includes(id)) return 'chef';
+  if (['game-director'].includes(id)) return 'game';
+  if (['quantum-eng','marine-scientist','bio-scientist'].includes(id)) return 'science';
+  if (['ceo'].includes(id)) return 'exec';
+  return job.band >= 6 ? 'office' : 'retail';
+}
+
+const COMPANIES_BY_CAT = {
+  kitchen: [
+    { name: '老王熱炒後場', vibe: '😡 暴躁易怒', fireMod: 8, dockAmt: 1500 },
+    { name: '阿珍滷味總店', vibe: '💸 超愛扣薪', fireMod: -4, dockAmt: 2000 },
+    { name: '小太陽速食店', vibe: '🔥 尖峰爆忙', fireMod: 5, dockAmt: 1200 },
+    { name: '巷口佛心小吃攤', vibe: '🙂 偶爾講理', fireMod: -14, dockAmt: 600 },
+    { name: '微笑早午餐坊', vibe: '📊 規矩超多', fireMod: 2, dockAmt: 1000 }
+  ],
+  clean: [
+    { name: '大太陽清潔派遣', vibe: '😡 暴躁督導', fireMod: 8, dockAmt: 1500 },
+    { name: '阿強搬運物流', vibe: '🔥 體力爆表', fireMod: 5, dockAmt: 1800 },
+    { name: '旺旺倉儲中心', vibe: '💸 超愛扣薪', fireMod: -4, dockAmt: 2000 },
+    { name: '王哥工程行', vibe: '🙄 很愛碎念', fireMod: 6, dockAmt: 1200 },
+    { name: '綠意社區維護社', vibe: '🙂 偶爾佛心', fireMod: -14, dockAmt: 600 }
+  ],
+  retail: [
+    { name: '微笑生活門市', vibe: '📊 制度超嚴', fireMod: 2, dockAmt: 1500 },
+    { name: '星光百貨專櫃', vibe: '😡 奧客超多', fireMod: 6, dockAmt: 1800 },
+    { name: '樂活連鎖商行', vibe: '💸 超愛扣薪', fireMod: -4, dockAmt: 2000 },
+    { name: '阿珍人氣街邊店', vibe: '🙂 偶爾講理', fireMod: -12, dockAmt: 600 },
+    { name: '旺旺社區服務館', vibe: '🙄 很愛甩鍋', fireMod: 8, dockAmt: 1000 }
+  ],
+  office: [
+    { name: '加班到天亮科技', vibe: '🌙 爆肝常態', fireMod: 5, dockAmt: 2500 },
+    { name: '晨光文創工作室', vibe: '☕ 偶爾佛心', fireMod: -10, dockAmt: 1000 },
+    { name: '遠見數位顧問', vibe: '📊 制度超嚴', fireMod: 0, dockAmt: 1800 },
+    { name: '永遠在開會企業', vibe: '📢 很會碎念', fireMod: 2, dockAmt: 1500 }
+  ],
+  medical: [
+    { name: '仁心聯合診所', vibe: '🙂 講究專業', fireMod: -8, dockAmt: 1200 },
+    { name: '晨星專科中心', vibe: '📊 零容錯率', fireMod: 0, dockAmt: 2000 },
+    { name: '國際頂尖醫學中心', vibe: '👑 把你當國寶', fireMod: 0, dockAmt: 0 }
+  ],
+  aero: [
+    { name: '國際航太總署', vibe: '👑 倒數由你喊', fireMod: 0, dockAmt: 0 },
+    { name: '寰宇航空總部', vibe: '💎 頂尖禮遇', fireMod: 0, dockAmt: 0 }
+  ],
+  biz: [
+    { name: '頂級跨國事務所', vibe: '👑 業界天花板', fireMod: 0, dockAmt: 0 },
+    { name: '全球資本顧問集團', vibe: '💎 待遇隨你開', fireMod: 0, dockAmt: 0 }
+  ],
+  chef: [
+    { name: '米其林三星旗艦廳', vibe: '👑 訂位排明年', fireMod: 0, dockAmt: 0 },
+    { name: '雲端分子料理殿堂', vibe: '💎 饕客排隊等', fireMod: 0, dockAmt: 0 }
+  ],
+  game: [
+    { name: '夢幻互動娛樂總部', vibe: '👑 百萬粉朝聖', fireMod: 0, dockAmt: 0 },
+    { name: '次世代遊戲大廠', vibe: '💎 預算無上限', fireMod: 0, dockAmt: 0 }
+  ],
+  science: [
+    { name: '全球頂尖未來實驗室', vibe: '👑 把你當國寶', fireMod: 0, dockAmt: 0 },
+    { name: '宇宙第一研究院', vibe: '🚀 董事長倒茶', fireMod: 0, dockAmt: 0 }
+  ],
+  exec: [
+    { name: '跨國創新帝國總部', vibe: '👑 你就是老闆', fireMod: 0, dockAmt: 0 },
+    { name: '全球科技旗艦集團', vibe: '💎 全場聽你的', fireMod: 0, dockAmt: 0 }
+  ]
+};
+
+const SCENARIOS_BY_CAT = {
+  kitchen: [
+    {
+      q: '打烊前 2 分鐘，突然衝進來一大群客人點了一整桌菜，老闆眼神死盯著你…',
+      a: { label: '🥲 咬牙微笑趕快弄完', safe: '你加班 40 分鐘撐過去了，至少保住今天的飯碗！', fired: '忙到一半手抖慢了一秒，老闆拍桌：「動作太慢，明天不用來了！」' },
+      b: { label: '😤 提醒「我們快要打烊了」', safe: '客人居然很客氣說下次再來！老闆碎念兩句沒開除你！', fired: '老闆臉色鐵青：「你敢趕客人？！現在馬上脫圍裙回家！」' }
+    },
+    {
+      q: '你在做「{job}」忙到翻掉，一個手滑把整盆湯汁／食材打翻在地上！',
+      a: { label: '🧹 瞬間蹲下來光速擦乾淨', safe: '老闆剛好在講電話沒看到，心跳快停了但成功存活！', fired: '老闆剛好轉頭：「浪費材料你賠得起嗎？明天不用來了！」' },
+      b: { label: '🙏 立刻大喊「不好意思我馬上處理！」', safe: '隔壁同事好心遞抹布一起救場，驚險躲過一劫！', fired: '老闆怒吼：「手這麼笨還敢做廚房？去結薪水走人！」' }
+    },
+    {
+      q: '尖峰時段訂單暴衝，老闆衝過來大吼：「怎麼這麼慢！後面客人都在瞪了！」',
+      a: { label: '🔥 開掛加速低頭狂衝', safe: '你奇蹟似地 10 分鐘清光所有單，老闆默默點了個頭！', fired: '太趕出錯漏了一樣，老闆直接宣佈：「這禮拜做完就別來了！」' },
+      b: { label: '🗣️ 誠實說「一個人真的弄不完」', safe: '老闆想想好像也有道理，立刻叫另一個工讀生來幫你！', fired: '老闆：「只會抱怨不會做？我最討厭藉口，開除！」' }
+    },
+    {
+      q: '晚上 11 點半準備睡覺，店長傳訊息：「明天早上 6 點早班缺人，能不能來代班？」',
+      a: { label: '😵 秒回「好的沒問題…」', safe: '隔天頂著超重黑眼圈撐完全場，保住了少得可憐的飯碗！', fired: '店長：「你晚了 4 分鐘才回，不夠積極，明天不用來了！」' },
+      b: { label: '📵 已讀不回直接睡覺', safe: '店長隔天自己頂班也忘了這件事，你賺到好覺！', fired: '店長氣炸：「連代班都不配合，下禮拜不用排你班了！」' }
+    }
+  ],
+  clean: [
+    {
+      q: '你剛把區域整理得亮晶晶，結果一陣怪風吹過／路人走過又弄得亂七八糟！',
+      a: { label: '🥲 嘆口氣默默重做一遍', safe: '督導看你脾氣這麼好沒再唸，成功撐過這一天！', fired: '督導一來看到髒的：「剛剛都在偷懶？現在馬上回家！」' },
+      b: { label: '😤 說「我剛才明明才做完！」', safe: '剛好旁邊阿伯作證真的風超大，督導臉紅沒再吵！', fired: '督導：「還敢頂嘴？再囉嗦直接開除！」' }
+    },
+    {
+      q: '大太陽底下連站／連搬了 4 個小時，腰快斷了，你偷偷靠牆喘了 10 秒氣…',
+      a: { label: '⚡ 聽到腳步聲 0.1 秒彈起來', safe: '主管走過去時你正擺出超認真姿勢，完美閃避！', fired: '主管盯著你：「偷懶 10 秒我全看到了，明天不用來了！」' },
+      b: { label: '😅 裝作在檢查工具／手套', safe: '主管急著接電話根本沒注意，驚險過關！', fired: '主管：「別演了，手都停下來了！去領薪水走人！」' }
+    },
+    {
+      q: '你正在執行「{job}」，工具／袋子突然壞掉破掉，搞得現場一片混亂！',
+      a: { label: '🏃 立刻拿備用品補救乾淨', safe: '兩分鐘內神救援復原，主管瞄一眼沒多說什麼！', fired: '主管怒罵：「這麼粗魯把工具都弄壞！明天別來了！」' },
+      b: { label: '🙇 主動回報「這個原本就舊了」', safe: '主管總算願意換新的給你，工作瞬間順手多了！', fired: '主管：「推卸責任？不適合我們團隊，走吧！」' }
+    },
+    {
+      q: '快下班的時候，督導突然又丟一堆額外的重活給你：「順便幫我清完再走！」',
+      a: { label: '💪 咬牙撐著多做半小時', safe: '主管罕見說了句「辛苦了」，至少保住工作！', fired: '你累到慢了一點，主管嫌太拖拉直接把你換掉！' },
+      b: { label: '🕒 禮貌說「可是時間已經到了」', safe: '主管哼了一聲自己收尾，你準時打卡逃回家！', fired: '主管：「這麼計較時間？那以後都不用來打卡了！」' }
+    }
+  ],
+  retail: [
+    {
+      q: '尖峰時段排起超長隊伍，突然有位奧客拍桌大喊：「態度怎麼這麼差！叫主管出來！」',
+      a: { label: '🙏 連說五次「非常抱歉！」', safe: '奧客罵累了自己走了，你驚險守住今天的班！', fired: '主管出來為了息事寧人：「抱歉我馬上把這店員開除！」' },
+      b: { label: '🙄 禮貌堅持「請您遵守規定」', safe: '後面排隊的客人都站出來幫你說話，奧客默默走了！', fired: '奧客留一星負評，主管直接拿你開刀：「明天別來了！」' }
+    },
+    {
+      q: '客人要求一堆超奇葩的客製化，結果弄完他又說「算了我不要了，退錢！」',
+      a: { label: '😢 忍住委屈幫他處理退貨', safe: '客人心情不錯還道謝離開，主管沒追究！', fired: '主管怒吼：「這損失算誰的？你這個月做到今天就好！」' },
+      b: { label: '✋ 照規定說「已處理無法退喔」', safe: '店長難得挺你一次，客人摸摸鼻子付錢離開！', fired: '主管覺得你「不夠圓滑得罪客人」，直接讓你離職！' }
+    },
+    {
+      q: '店裡機器／結帳系統突然當機逼逼叫，後面 10 個人全部眼神死盯著你…',
+      a: { label: '🔄 淡定重開機同時微笑安撫', safe: '15 秒後奇蹟恢復，客人還誇你反應很穩！', fired: '重開三次還是當機，主管氣炸怪你操作不當開除！' },
+      b: { label: '📢 大聲請大家稍等去叫同事', safe: '同事馬上過來搞定，順利化解大塞車！', fired: '主管罵你：「連這都要喊人？請你來幹嘛的，走人！」' }
+    },
+    {
+      q: '老闆娘的親戚小孩跑進店裡，把你剛整理好的一整排商品全部掃到地上！',
+      a: { label: '🙂 笑到臉僵掉，蹲下來重排', safe: '老闆娘賞了你一瓶快過期的飲料，驚險存活！', fired: '小孩嚇哭說你臉色好可怕，老闆娘：「不要嚇小孩，明天別來了！」' },
+      b: { label: '😬 溫柔說「弟弟不可以亂丟喔」', safe: '小孩居然乖乖聽話停手了，你鬆了一大口氣！', fired: '老闆娘大怒：「你敢兇我兒子？！現在馬上離開！」' }
+    }
+  ],
+  office: [
+    {
+      q: '客戶看完你熬夜做出來的方案，微笑說：「很棒耶！但還是改回第一版好不好？」',
+      a: { label: '☕ 深呼吸微笑回「收到馬上改」', safe: '客戶超滿意還多幫你介紹案子，成功過關！', fired: '老闆覺得你「沒抓到重點害公司浪費時間」，直接請你離職！' },
+      b: { label: '📊 拿數據建議「保留新版更好」', safe: '客戶聽完覺得超專業，當場拍板通過免改稿！', fired: '老闆覺得你「態度太硬不夠聽話」，讓你回家冷靜！' }
+    },
+    {
+      q: '星期五下午 5:59 分，主管突然衝過來：「這件超急，週末前一定要交喔！」',
+      a: { label: '🥲 取消週末約會留下來爆肝', safe: '準時交差變成部門救星，下週特准你早一小時走！', fired: '主管隔週嫌你「這件事拖太久」，直接列入裁員名單！' },
+      b: { label: '🗓️ 禮貌回「週一早上第一時間給」', safe: '主管想了想說「好吧下週三才要開會」，賺回週末！', fired: '主管說你「缺乏團隊精神」，直接辦理交接！' }
+    },
+    {
+      q: '三位主管同時拍你桌子：「不管，先處理我的！我的最急！」',
+      a: { label: '🤝 拉群組請三位主管排優先順序', safe: '三位主管互相冷靜下來，反而稱讚你聰明！', fired: '三人同時覺得你在推拖，聯手打小報告讓你飛掉！' },
+      b: { label: '🔥 咬牙開掛三件同時硬拚', safe: '你奇蹟般全部準時搞定，當場封神！', fired: '其中一件太趕出小錯，老闆叫你扛全責走人！' }
+    }
+  ],
+  medical: [
+    {
+      q: '快下班前 5 分鐘突然湧進一整批急件／病患，整個現場緊張到不行…',
+      a: { label: '💪 專業冷靜逐一仔細處理', safe: '全部妥善處理完畢，家屬一直彎腰跟你道謝！', fired: '太累核對差一點出包，主管臉色超沉重把你調離！' },
+      b: { label: '🤝 立刻協調值班同仁一起支援', safe: '團隊合作超順暢，完美守住專業零失誤！', fired: '主管覺得你「臨場應變太慢」，決定暫停合作！' }
+    },
+    {
+      q: '遇到一位超級焦慮的家屬／飼主一直追問細節，後面還有好多人在等…',
+      a: { label: '🫶 溫柔耐心花時間完整安撫', safe: '對方瞬間安心下來，還寫了一張超大感謝卡給你！', fired: '因為花太久害後面大延誤，被主管叫去唸了一頓！' },
+      b: { label: '📋 給出清楚衛教重點快速說明', safe: '對方點頭說聽得很清楚，後面也全部準時看完！', fired: '對方覺得你太簡短留了負評，主管請你檢討！' }
+    }
+  ]
+};
+
 const COMPANIES_LOW = [
   { name: '老王血汗商行', vibe: '😡 暴躁易怒', fireMod: 8, dockAmt: 1500 },
   { name: '阿珍超省錢行', vibe: '💸 超愛扣薪', fireMod: -5, dockAmt: 2200 },
@@ -2237,9 +2411,12 @@ function getBaseSalary(band) {
 }
 
 function pickCompany(job, excludeName = '') {
-  const pool = job.band >= 8 ? COMPANIES_HIGH : job.band >= 6 ? COMPANIES_MID : COMPANIES_LOW;
-  const filtered = pool.filter((c) => c.name !== excludeName);
-  return filtered[Math.floor(Math.random() * filtered.length)] || pool[0];
+  const cat = getWorkCategory(job);
+  const pool = COMPANIES_BY_CAT[cat] || (job.band >= 8 ? COMPANIES_HIGH : job.band >= 6 ? COMPANIES_MID : COMPANIES_LOW);
+  // For medical Band 8-9 (neurosurgeon/dentist), pick the prestigious center!
+  const filtered = pool.filter((c) => c.name !== excludeName && (job.band >= 8 ? (c.fireMod === 0) : true));
+  const finalPool = filtered.length > 0 ? filtered : pool.filter((c) => c.name !== excludeName);
+  return finalPool[Math.floor(Math.random() * finalPool.length)] || pool[0];
 }
 
 const SCOLD_LINES = [
@@ -2257,12 +2434,12 @@ const DOCK_LINES = [
 ];
 
 const EXTRA_CHOICES_LOW = [
-  { label: '🚽 假裝肚子痛先躲去廁所', riskMod: -6 },
-  { label: '🧋 立刻請老闆喝一杯飲料賠罪', riskMod: -12 },
-  { label: '🥱 裝作沒聽見繼續微笑點頭', riskMod: 2 },
-  { label: '🤷 偷偷說「是前輩教我這樣的」', riskMod: 8 },
-  { label: '😅 硬擠出假笑問「需要幫忙嗎？」', riskMod: -4 },
-  { label: '🏃 趁沒人注意先去補個貨閃避', riskMod: 0 }
+  { label: '🚽 先躲去廁所冷靜 5 分鐘', riskMod: -6 },
+  { label: '🧋 主動買杯飲料順便賠罪', riskMod: -12 },
+  { label: '🥱 假裝沒聽見低頭繼續忙', riskMod: 2 },
+  { label: '🤷 默默說「照上次說的做的啊」', riskMod: 8 },
+  { label: '😅 硬擠假笑問「我馬上處理！」', riskMod: -4 },
+  { label: '🏃 趁人多先忙別的事閃一下', riskMod: 0 }
 ];
 
 const EXTRA_CHOICES_HIGH = [
@@ -2955,7 +3132,10 @@ export function mount(container, ctx) {
     const comp = simStats.company;
     const baseRisk = getFireRisk(job.band);
     const curRisk = job.band >= 8 ? 0 : Math.max(8, Math.min(92, baseRisk + (comp.fireMod || 0)));
-    const pool = job.band >= 8 ? SCENARIOS_HIGH : job.band >= 6 ? SCENARIOS_MID : SCENARIOS_LOW;
+    const cat = getWorkCategory(job);
+    const pool = job.band >= 8
+      ? SCENARIOS_HIGH
+      : (SCENARIOS_BY_CAT[cat] || (job.band >= 6 ? SCENARIOS_MID : SCENARIOS_LOW));
     const sc = pool[Math.floor(Math.random() * pool.length)];
     const qText = sc.q.replace('{job}', job.realTitle);
 
