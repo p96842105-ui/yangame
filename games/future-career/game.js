@@ -2195,11 +2195,11 @@ function getJobReality(job) {
 // 🎭 職場模擬情境劇場 — 越低薪越容易被開除，80+ 分霸氣反轉直接開除老闆！
 // ============================================================================
 function getFireRisk(band) {
-  if (band === 0) return 85;
-  if (band <= 2) return 65;
-  if (band <= 4) return 45;
-  if (band <= 6) return 28;
-  if (band === 7) return 14;
+  if (band === 0) return 45;
+  if (band <= 2) return 35;
+  if (band <= 4) return 25;
+  if (band <= 6) return 16;
+  if (band === 7) return 8;
   return 0; // 80–100 分：老闆不敢動你！
 }
 
@@ -2434,12 +2434,12 @@ const DOCK_LINES = [
 ];
 
 const EXTRA_CHOICES_LOW = [
-  { label: '🚽 先躲去廁所冷靜 5 分鐘', riskMod: -6 },
-  { label: '🧋 主動買杯飲料順便賠罪', riskMod: -12 },
-  { label: '🥱 假裝沒聽見低頭繼續忙', riskMod: 2 },
-  { label: '🤷 默默說「照上次說的做的啊」', riskMod: 8 },
-  { label: '😅 硬擠假笑問「我馬上處理！」', riskMod: -4 },
-  { label: '🏃 趁人多先忙別的事閃一下', riskMod: 0 }
+  { label: '🚽 先躲去廁所冷靜 5 分鐘', riskMod: -8 },
+  { label: '🧋 主動買杯飲料順便賠罪', riskMod: -28 },
+  { label: '🥱 假裝沒聽見低頭繼續忙', riskMod: 8 },
+  { label: '🤷 默默說「照上次說的做的啊」', riskMod: 15 },
+  { label: '😅 硬擠假笑問「我馬上處理！」', riskMod: -22 },
+  { label: '🏃 趁人多先忙別的事閃一下', riskMod: -2 }
 ];
 
 const EXTRA_CHOICES_HIGH = [
@@ -3049,11 +3049,7 @@ export function mount(container, ctx) {
 
         <div class="fc-rev-actions">
           <button id="fc-sim-btn" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FF8E72,#E85D3F);color:#fff;box-shadow:0 4px 0 #B83D22;">🎭 模擬職場情境</button>
-          ${job.band >= 8 ? `<button id="fc-fire-boss" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FFD166,#F0A500);color:#5A3500;box-shadow:0 4px 0 #C47E00;">😎 開除老闆！</button>` : ''}
-          <button id="fc-odds-btn" class="fc-btn fc-btn-purple" type="button">📊 查看機率表</button>
-          ${!showThreeYears ? `<button id="fc-3yr" class="fc-btn fc-btn-blue" type="button">🎰 3 年後發展</button>` : ''}
-          <button id="fc-back-cards" class="fc-btn fc-btn-cream" type="button">↩️ 看其他選項</button>
-          <button id="fc-reroll" class="fc-btn fc-btn-mint" type="button">🔄 換分數重測</button>
+          <button id="fc-reroll" class="fc-btn fc-btn-mint" type="button">🎲 不服再抽一次！</button>
         </div>
       </div>
     `;
@@ -3069,7 +3065,7 @@ export function mount(container, ctx) {
       });
     }
 
-    stageEl.querySelector('#fc-odds-btn').addEventListener('click', () => {
+    stageEl.querySelector('#fc-odds-btn')?.addEventListener('click', () => {
       ctx.sound.click();
       showOddsModal = true;
       renderOddsModal();
@@ -3085,7 +3081,7 @@ export function mount(container, ctx) {
       });
     }
 
-    stageEl.querySelector('#fc-back-cards').addEventListener('click', () => {
+    stageEl.querySelector('#fc-back-cards')?.addEventListener('click', () => {
       ctx.sound.click();
       selectedJob = null;
       renderCards(false);
@@ -3152,8 +3148,8 @@ export function mount(container, ctx) {
     } else {
       const extras = [...EXTRA_CHOICES_LOW].sort(() => Math.random() - 0.5).slice(0, 2);
       choices = [
-        { label: sc.a.label, riskMod: -6, safe: sc.a.safe, fired: sc.a.fired },
-        { label: sc.b.label, riskMod: 8, safe: sc.b.safe, fired: sc.b.fired },
+        { label: sc.a.label, riskMod: -25, safe: sc.a.safe, fired: sc.a.fired },
+        { label: sc.b.label, riskMod: 18, safe: sc.b.safe, fired: sc.b.fired },
         { label: extras[0].label, riskMod: extras[0].riskMod, safe: '這招竟然意外有用，成功矇混過關！', fired: '老闆覺得你在混水摸魚，氣到直接叫你收拾東西！' },
         { label: extras[1].label, riskMod: extras[1].riskMod, safe: '運氣不錯，主管剛好分心去處理別的事了！', fired: '這招被老闆抓個正著，當場拍桌：「明天不用來了！」' }
       ];
@@ -3238,7 +3234,7 @@ export function mount(container, ctx) {
         }
 
         // 0–79 分：四種結果（原地開除 / 扣薪水 / 被罵一頓 / 安全過關！）
-        const fireChance = Math.max(5, Math.min(92, curRisk + (opt.riskMod || 0)));
+        const fireChance = Math.max(3, Math.min(88, curRisk + (opt.riskMod || 0)));
         const roll = Math.random() * 100;
         const dockCut = fireChance + (100 - fireChance) * 0.36;
         const scoldCut = fireChance + (100 - fireChance) * 0.68;
@@ -3523,9 +3519,6 @@ export function mount(container, ctx) {
 
           <div class="fc-rev-actions">
             <button id="fc-pop-sim-btn" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FF8E72,#E85D3F);color:#fff;box-shadow:0 4px 0 #B83D22;">🎭 模擬職場情境</button>
-            ${job.band >= 8 ? `<button id="fc-pop-fire-boss" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FFD166,#F0A500);color:#5A3500;box-shadow:0 4px 0 #C47E00;">😎 開除老闆！</button>` : ''}
-            <button id="fc-pop-odds" class="fc-btn fc-btn-purple" type="button">📊 查看機率表</button>
-            ${!showThreeYears ? `<button id="fc-pop-3yr" class="fc-btn fc-btn-blue" type="button">🎰 3 年後發展</button>` : ''}
             <button id="fc-pop-again" class="fc-btn fc-btn-mint" type="button">🎲 不服再抽一次！</button>
           </div>
         </div>
@@ -3545,7 +3538,7 @@ export function mount(container, ctx) {
         ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 1300 });
       });
     }
-    popupModalEl.querySelector('#fc-pop-odds').addEventListener('click', () => {
+    popupModalEl.querySelector('#fc-pop-odds')?.addEventListener('click', () => {
       ctx.sound.click();
       showOddsModal = true;
       renderOddsModal();
