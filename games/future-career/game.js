@@ -2526,26 +2526,28 @@ export function mount(container, ctx) {
           .fc-lotto-item { font-size: 17.5px; padding: 16px 16px; gap: 12px; border-radius: 20px; line-height: 1.3; }
           .fc-lotto-item > span:first-child { font-size: 32px !important; }
 
-          .fc-reveal { padding: 30px 30px; gap: 20px; border-radius: 30px; }
-          .fc-rev-ico { width: 92px; height: 92px; font-size: 52px; border-radius: 28px; }
-          .fc-rev-fancy { font-size: 17px; }
-          .fc-rarity-pill { font-size: 14.5px; padding: 4px 13px; }
-          .fc-rev-real-lbl { font-size: 16px; padding: 4px 12px; }
-          .fc-rev-real { font-size: 38px; }
-          .fc-rev-new { font-size: 14px; padding: 4px 12px; }
-          .fc-cmp-box { font-size: 17px; padding: 16px 18px; border-radius: 20px; line-height: 1.6; }
-          .fc-cmp-lbl { font-size: 15px; margin-bottom: 6px; }
-          .fc-real-item { font-size: 16.5px; padding: 16px 18px; border-radius: 20px; line-height: 1.55; gap: 6px; }
-          .fc-real-lbl { font-size: 14.5px; }
-          .fc-meta-box { font-size: 17px; padding: 16px 20px; border-radius: 20px; gap: 8px; }
-          .fc-future-box { font-size: 18px; padding: 18px 20px; border-radius: 20px; }
-          .fc-btn { font-size: 18.5px; padding: 15px 18px; border-radius: 18px; }
+          .fc-reveal { padding: 20px 24px; gap: 12px; border-radius: 26px; }
+          .fc-rev-ico { width: 72px; height: 72px; font-size: 40px; border-radius: 20px; }
+          .fc-rev-fancy { font-size: 15px; }
+          .fc-rarity-pill { font-size: 13px; padding: 3px 11px; }
+          .fc-rev-real-lbl { font-size: 14px; padding: 3px 10px; }
+          .fc-rev-real { font-size: 32px; }
+          .fc-rev-new { font-size: 13px; padding: 3px 10px; }
+          .fc-cmp-box { font-size: 15.5px; padding: 10px 14px; border-radius: 14px; line-height: 1.42; }
+          .fc-cmp-lbl { font-size: 13.5px; margin-bottom: 3px; }
+          .fc-reality-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+          .fc-real-item { font-size: 14.5px; padding: 11px 12px; border-radius: 16px; line-height: 1.42; gap: 4px; }
+          .fc-real-lbl { font-size: 13.5px; }
+          .fc-meta-box { font-size: 15px; padding: 10px 16px; border-radius: 14px; gap: 4px; }
+          .fc-future-box { font-size: 15.5px; padding: 10px 16px; border-radius: 14px; }
+          .fc-rev-actions { gap: 8px; }
+          .fc-btn { font-size: 16px; padding: 11px 14px; border-radius: 14px; min-width: 120px; }
 
-          .fc-modal-card { max-width: 880px !important; border-radius: 30px; border-width: 4px; }
-          .fc-modal-head { padding: 20px 26px; }
-          .fc-modal-head > div { font-size: 23px !important; }
-          .fc-modal-head button { font-size: 16px !important; padding: 8px 18px !important; }
-          .fc-modal-body { padding: 26px 28px; gap: 18px; }
+          .fc-modal-card { max-width: min(1160px, 95vw) !important; max-height: 94vh; border-radius: 26px; border-width: 3.5px; }
+          .fc-modal-head { padding: 12px 22px; }
+          .fc-modal-head > div { font-size: 20px !important; }
+          .fc-modal-head button { font-size: 14.5px !important; padding: 6px 15px !important; }
+          .fc-modal-body { padding: 14px 20px 16px; gap: 11px; }
 
           .fc-odds-top { font-size: 17px; }
           .fc-odds-top > span:last-child { font-size: 20px !important; }
