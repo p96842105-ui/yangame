@@ -2190,6 +2190,137 @@ function getJobReality(job) {
   };
 }
 
+
+// ============================================================================
+// 🎭 職場模擬情境劇場 — 越低薪越容易被開除，80+ 分霸氣反轉直接開除老闆！
+// ============================================================================
+function getFireRisk(band) {
+  if (band === 0) return 85;
+  if (band <= 2) return 65;
+  if (band <= 4) return 45;
+  if (band <= 6) return 28;
+  if (band === 7) return 14;
+  return 0; // 80–100 分：老闆不敢動你！
+}
+
+const FIRED_EXCUSES = [
+  '老闆冷冷說：「雖然你很努力，但你剛剛嘆氣那聲太刺耳了，明天不用來了！」',
+  '老闆：「對面巷口來了個更便宜的新人，你今天收一收就結薪水吧。」',
+  '主管：「不是你的問題，是我今天股票跌停心情差，先開除你消消氣！」',
+  '老闆娘：「我們覺得你氣場跟店裡裝潢不合，明天起不用來報到了！」',
+  '老闆：「你左腳先踏進門看起來不太吉利，去會計那邊領這個禮拜的薪水吧！」',
+  '主管：「這件事需要有人背黑鍋，看了一圈覺得你最適合，掰掰囉！」'
+];
+
+const SCENARIOS_LOW = [
+  {
+    q: '距離下班只剩 2 分鐘，突然衝進來一組超難搞的大客戶，老闆眼神死盯著你…',
+    a: { label: '🥲 忍住眼淚微笑接下', safe: '你咬牙加班一小時撐過去了，客人沒說謝謝，但至少保住今天的飯碗！', fired: '忙到一半手抖慢了一秒，老闆直接拍桌：「動作太慢，明天不用來了！」' },
+    b: { label: '😤 說「不好意思要打烊了」', safe: '客人居然點點頭走了！老闆雖然臭臉但沒找到理由開除你！', fired: '老闆臉色鐵青：「你敢趕客人？！現在馬上脫制服回家！」' }
+  },
+  {
+    q: '隔壁老鳥自己摸魚搞砸了事情，主管衝過來大吼：「是誰幹的？！」老鳥默默指向你…',
+    a: { label: '🙇 低頭說「不好意思我再處理」', safe: '主管碎念了你 10 分鐘後去罵別人了，算你驚險躲過一劫！', fired: '主管：「承認是你就好辦！這種失誤公司無法接受，你走吧！」' },
+    b: { label: '🗣️ 大聲澄清「不是我！」', safe: '剛好監視器拍得一清二楚，主管臉紅默默轉頭去瞪老鳥！', fired: '主管：「還敢頂嘴推卸責任？老鳥跟我五年了我信他不信你，開除！」' }
+  },
+  {
+    q: '今天忘記打卡遲到了 3 分鐘，剛好在門口撞見臉超臭的老闆…',
+    a: { label: '🏃 立刻彎腰道歉「路上大塞車！」', safe: '老闆瞪你一眼說「下不為例，先扣半小時薪水！」好險沒直接飛掉！', fired: '老闆：「我最討厭不守時的員工！今天也不用進來了，回家睡吧！」' },
+    b: { label: '😎 裝沒事假裝在幫忙開門', safe: '老闆竟然被你的氣場唬住，還以為你早半小時就來整理了！', fired: '老闆一看打卡鐘是空的：「裝？再給我裝！直接開除！」' }
+  },
+  {
+    q: '你正在專心做「{job}」的工作，結果一個手滑，工具／東西啪啦摔在地上！',
+    a: { label: '🧹 瞬間蹲下來光速整理乾淨', safe: '老闆瞄了一眼沒發現少了東西，心跳快停了但成功存活！', fired: '老闆剛好經過：「你知道這多少錢嗎？薪水扣光明天也不用來了！」' },
+    b: { label: '🙈 默默把東西踢到角落裝不知道', safe: '奇蹟似地一整天都沒人發現，你順利打卡逃回家！', fired: '兩分鐘後老闆一腳踩到：「誰放的？！監視器一調就是你，滾！」' }
+  },
+  {
+    q: '奧客拍桌子大喊：「你們態度怎麼這麼差！叫你們老闆出來！」',
+    a: { label: '🙏 連續說五次「非常抱歉！」', safe: '奧客罵累了自己走了，老闆誇你很會忍耐（但薪水依然沒漲）。', fired: '老闆走出來只想息事寧人：「抱歉我馬上把這員工開除給您看！」' },
+    b: { label: '🙄 小聲嘀咕「明明是你自己先兇的…」', safe: '剛好店裡音樂很大聲，奧客完全沒聽到，你撿回一條命！', fired: '老闆耳尖聽到了：「敢頂撞客人？現在馬上把東西收一收！」' }
+  },
+  {
+    q: '晚上 11 點半，你剛躺上床準備睡覺，手機突然狂響：「明天早上 6 點能不能來代班？」',
+    a: { label: '😵 秒回「好的老闆沒問題…」', safe: '隔天你頂著超重黑眼圈來上班，至少保住了這個月少得可憐的薪水！', fired: '老闆說：「算了你剛剛晚了 4 分鐘才回，感覺不夠積極，明天不用來了！」' },
+    b: { label: '📵 直接已讀不回繼續睡覺', safe: '老闆隔天睡醒忘了這件事，你賺到了一個安穩的好覺！', fired: '老闆氣炸直接傳訊息：「連代班都不配合，下禮拜班表不用排你了！」' }
+  },
+  {
+    q: '老闆突然把你叫進去辦公室，臉色超沉重：「你覺得最近表現怎麼樣？」',
+    a: { label: '🥹 誠實說「我還有很多要加強…」', safe: '老闆滿意點頭：「知道就好，再給你一週觀察期！」', fired: '老闆：「既然你自己也知道不行，那我們就到此為止吧！」' },
+    b: { label: '💪 自信回「我超認真，表現超好！」', safe: '老闆被你的自信震撼到，居然默默給了你一句「繼續保持」！', fired: '老闆：「還敢自滿？我看你已經不需要這份工作了，開除！」' }
+  },
+  {
+    q: '今天上班連站了 5 個小時，腳痛到快斷掉，你趁沒人偷偷靠牆坐了 10 秒…',
+    a: { label: '⚡ 聽到腳步聲 0.1 秒彈起來', safe: '老闆進來時你正擺出超專業姿勢，完美閃避！', fired: '老闆盯著監視器畫面：「剛才坐著那 10 秒我全看到了，明天不用來了！」' },
+    b: { label: '😅 繼續坐著假裝在繫鞋帶', safe: '剛好老闆急著接電話根本沒看你，驚險過關！', fired: '老闆：「穿拖鞋／沒鞋帶你在繫什麼？太散漫了，回家吧！」' }
+  },
+  {
+    q: '店裡忙到快翻掉，老闆娘的親戚小孩突然跑來把你剛整理好的東西全部弄亂！',
+    a: { label: '🙂 笑到臉僵掉，默默重做一遍', safe: '老闆娘看你脾氣這麼好，賞了你一瓶快過期的飲料。', fired: '結果小孩哭了說你臉色好可怕，老闆娘：「不要嚇到小孩，明天別來了！」' },
+    b: { label: '😬 溫柔說「弟弟不可以這樣喔～」', safe: '小孩居然乖乖聽話停手了，你鬆了一大口氣！', fired: '老闆娘護短大怒：「你敢兇我兒子？！現在立刻走人！」' }
+  },
+  {
+    q: '客人點完要求一堆奇葩客製化，結果做完他又說「算了我不想等了，退錢！」',
+    a: { label: '😢 默默吸收，笑著幫他退錢', safe: '客人心情好留下一顆糖果就走了，老闆也沒多說什麼。', fired: '老闆怒吼：「浪費材料你賠得起嗎？這個月結束不用來了！」' },
+    b: { label: '✋ 堅持照規定說「已製作無法退喔」', safe: '經理難得挺你一次，客人摸摸鼻子付錢離開！', fired: '客人轉頭給了一星負評，老闆直接拿你開刀：「你被開除了！」' }
+  }
+];
+
+const SCENARIOS_MID = [
+  {
+    q: '客戶看完你熬夜做出來的方案，微笑說：「很棒耶！但還是幫我改回第一版好不好？」',
+    a: { label: '☕ 深呼吸喝口咖啡，微笑回覆「收到」', safe: '客戶超感動還幫你推薦了新案子，獎金默默 +3000！', fired: '老闆覺得你「溝通成本太高沒抓到需求」，突然說要換人負責！' },
+    b: { label: '📊 拿出紀錄表理性分析「建議保留新版」', safe: '客戶聽完覺得超有道理，當場拍板通過免改稿！', fired: '老闆在旁邊覺得你「態度太硬不夠圓滑」，決定讓你離職冷靜一下！' }
+  },
+  {
+    q: '星期五下午 5:59 分，主管突然衝過來：「這件超急，週末前一定要交喔！」',
+    a: { label: '🥲 取消週末約會，留下來爆肝完成', safe: '主管大讚你是公司救星，下禮拜特准你早一小時下班！', fired: '結果主管隔週說「你做這份太慢害週五大家等」，把你列入裁員名單！' },
+    b: { label: '🗓️ 禮貌回「週一早上第一時間給您」', safe: '主管想了想說「好吧其實下週三才要開會」，你賺回整個週末！', fired: '主管認為你「沒有團隊精神」，直接幫你辦理交接！' }
+  },
+  {
+    q: '三位主管同時跑來拍你的桌子：「不管，先處理我的！我的最急！」',
+    a: { label: '🤝 拉群組請三位主管自己排優先順序', safe: '三位主管互看一眼瞬間冷靜下來，反而稱讚你聰明！', fired: '結果三位主管同時覺得你在推拖，聯手向大老闆打小報告！' },
+    b: { label: '🔥 咬牙開掛，三件事同時硬拚', safe: '你居然奇蹟般全部準時搞定，當場變成部門傳奇！', fired: '其中一件太趕出了小錯，老闆直接叫你扛全責走人！' }
+  },
+  {
+    q: '簡報前 5 分鐘，重要設備突然當機完全沒反應，全會議室的人都盯著你…',
+    a: { label: '🔄 淡定重開機＋順便講個笑話拖時間', safe: '10 秒後奇蹟恢復正常，客戶還覺得你超幽默穩重！', fired: '結果越重開越久，老闆覺得超丟臉直接宣布把你換掉！' },
+    b: { label: '🗣️ 不看簡報直接純靠口才現場硬講', safe: '氣勢超強講到全場鼓掌，意外拿下今年最高績效！', fired: '關鍵數據漏講了一個，主管事後覺得你準備不足請你離開！' }
+  },
+  {
+    q: '客戶提出超離譜要求：「我要看起來像一百萬，但預算只有兩千塊喔～」',
+    a: { label: '🎨 發揮神手藝做出超值精簡版', safe: '客戶驚為天人立刻續約一整年，大家都超佩服你！', fired: '老闆嫌你接了賠錢案子，把鍋直接甩到你頭上！' },
+    b: { label: '💬 誠實報價「這個質感需要合理預算」', safe: '客戶居然爽快點頭加碼預算，尊重你的專業！', fired: '老闆氣你跑掉了一單，罵完直接叫你打包回家！' }
+  }
+];
+
+const SCENARIOS_HIGH = [
+  {
+    q: '老闆突然想來指導你做事，清了清喉嚨：「那個…我覺得你這裡應該…」',
+    a: { label: '😎 直接回「老闆，我開除你！想做不做由我！」', fireBoss: true, res: '全公司瞬間鴉雀無聲，董事會連夜開會把老闆換掉，問你要不要兼任 CEO！' },
+    b: { label: '😏 淡定微笑：「那您自己來做看看？」', fireBoss: true, res: '老闆秒變臉賠笑：「開玩笑的啦！您覺得怎麼好就怎麼做，拜託別走！」' }
+  },
+  {
+    q: '競爭對手拿著兩倍年薪合約出現在你面前：「只要您點頭，職稱跟假期隨便開！」',
+    a: { label: '📝 把合約輕輕放在老闆桌上微笑不語', fireBoss: false, res: '老闆嚇到冷汗直流，當場幫你加薪 80% 再多送 30 天帶薪特休！' },
+    b: { label: '🚀 爽快簽下去：「明天起我也開除前老闆！」', fireBoss: true, res: '新聞頭條直接爆出來，前公司股價當天重挫，全行業都在討論你！' }
+  },
+  {
+    q: '你決定週三下午不想上班，只想飛去東京吃抹茶喝咖啡，老闆發訊息問你人在哪…',
+    a: { label: '🍵 回傳一張京都抹茶照：「今天心情放假」', fireBoss: false, res: '老闆秒回：「玩得開心！旅費公司幫您全額報銷，記得買伴手禮回來（不買也沒關係）！」' },
+    b: { label: '😎 已讀不回，順便把手機開飛航模式', fireBoss: true, res: '老闆不僅不敢生氣，還緊急發文宣佈：「為了配合您，全公司這禮拜改成週休三日！」' }
+  },
+  {
+    q: '股東大會上有人提出：「要不要稍微壓一下預算跟獎金？」全場目光轉向你…',
+    a: { label: '🎤 拿起麥克風：「那先把這個提案人開除！」', fireBoss: true, res: '全場股東起立鼓掌一致通過，沒人敢在你的地盤說一個不字！' },
+    b: { label: '✨ 微笑說：「可以啊，那我明天去對家報到」', fireBoss: false, res: '提案人當場站起來鞠躬道歉，預算直接翻倍還加碼分紅！' }
+  },
+  {
+    q: '你只是順口在群組裡說了一句「最近椅子好像不太好坐…」，下一秒發生了什麼？',
+    a: { label: '🪑 十分鐘內收到頂級人體工學神椅', fireBoss: false, res: '老闆親自推來一張十萬塊的椅子，還問你需不需要附贈專業按摩師！' },
+    b: { label: '👑 直接說「這家公司氛圍不太對，我開除你！」', fireBoss: true, res: '老闆嚇到連忙把辦公室重裝潢成森林咖啡廳，只求你別離開！' }
+  }
+];
+
 export function mount(container, ctx) {
   let score = 59;
   let dex = loadDex();
@@ -2331,6 +2462,26 @@ export function mount(container, ctx) {
         .fc-lotto-item.active { background: #FFF1D6; border-color: #FF944D; transform: scale(1.04); box-shadow: 0 0 0 3px rgba(255,148,77,0.32); z-index: 2; }
         .fc-lotto-item.picked { background: #FFE6DE; border-color: #FF5D3A; color: #9B240C; transform: scale(1.04); box-shadow: 0 0 0 4px rgba(255,93,58,0.28); z-index: 3; }
 
+
+        .fc-sim-statrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .fc-sim-pill { padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; border: 2px solid; }
+        .fc-sim-q { background: #FFFDF5; border: 2.5px solid #EBD6A7; border-radius: 20px; padding: 16px 18px; font-size: 16px; font-weight: 800; color: #3A2E1A; line-height: 1.55; }
+        .fc-sim-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 560px) { .fc-sim-choices { grid-template-columns: 1fr; } }
+        .fc-sim-opt { border: 3px solid #C8DFC2; background: #fff; border-radius: 18px; padding: 14px 14px; font-family: var(--font-display); font-size: 15.5px; font-weight: 800; color: #243624; cursor: pointer; text-align: left; box-shadow: 0 4px 0 #C8DFC2; transition: transform 0.1s, border-color 0.12s; line-height: 1.35; }
+        .fc-sim-opt:hover { border-color: #FF8E72; transform: translateY(-2px); }
+        .fc-sim-opt:active { transform: translateY(2px); }
+        .fc-sim-res { border-radius: 20px; padding: 16px 18px; font-size: 15.5px; font-weight: 800; line-height: 1.55; border: 3px solid; animation: fcPopIn 0.25s ease; }
+        .fc-sim-res.fired { background: #FFF0F0; border-color: #E05A5A; color: #8A1E1E; }
+        .fc-sim-res.safe { background: #ECF9F1; border-color: #3FC198; color: #195E46; }
+        .fc-sim-res.boss { background: #FFF8DC; border-color: #F2B705; color: #6E4700; }
+        @media (min-width: 900px) {
+          .fc-sim-q { font-size: 20px; padding: 20px 22px; }
+          .fc-sim-opt { font-size: 18.5px; padding: 18px 18px; }
+          .fc-sim-res { font-size: 19px; padding: 20px 22px; }
+          .fc-sim-pill { font-size: 14.5px; padding: 6px 14px; }
+        }
+
         /* Desktop & large touchscreen PC enlargement */
         @media (min-width: 900px) {
           .fc-wrap { max-width: 1180px; gap: 22px; }
@@ -2453,6 +2604,7 @@ export function mount(container, ctx) {
       </div>
 
       <div id="fc-popup-modal" class="fc-modal" style="display:none;z-index:75;"></div>
+      <div id="fc-sim-modal" class="fc-modal" style="display:none;z-index:82;"></div>
       <div id="fc-odds-modal" class="fc-modal" style="display:none;z-index:85;"></div>
       <div id="fc-dex-modal" class="fc-modal" style="display:none;z-index:85;"></div>
     </div>
@@ -2469,6 +2621,7 @@ export function mount(container, ctx) {
   const dexBtn = container.querySelector('#fc-dex-btn');
   const dexCountEl = container.querySelector('#fc-dex-count');
   const popupModalEl = container.querySelector('#fc-popup-modal');
+  const simModalEl = container.querySelector('#fc-sim-modal');
   const oddsModalEl = container.querySelector('#fc-odds-modal');
   const dexModalEl = container.querySelector('#fc-dex-modal');
 
@@ -2647,6 +2800,7 @@ export function mount(container, ctx) {
         ${showThreeYears ? `<div class="fc-future-box">⏳ ${job.threeYears}</div>` : ''}
 
         <div class="fc-rev-actions">
+          <button id="fc-sim-btn" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FF8E72,#E85D3F);color:#fff;box-shadow:0 4px 0 #B83D22;">🎭 模擬職場情境</button>
           ${job.band >= 8 ? `<button id="fc-fire-boss" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FFD166,#F0A500);color:#5A3500;box-shadow:0 4px 0 #C47E00;">😎 開除老闆！</button>` : ''}
           <button id="fc-odds-btn" class="fc-btn fc-btn-purple" type="button">📊 查看機率表</button>
           ${!showThreeYears ? `<button id="fc-3yr" class="fc-btn fc-btn-blue" type="button">🎰 3 年後發展</button>` : ''}
@@ -2655,6 +2809,9 @@ export function mount(container, ctx) {
         </div>
       </div>
     `;
+
+    const simBtn = stageEl.querySelector('#fc-sim-btn');
+    if (simBtn) simBtn.addEventListener('click', () => { ctx.sound.click(); openScenarioModal(job); });
 
     const fireBtn = stageEl.querySelector('#fc-fire-boss');
     if (fireBtn) {
@@ -2692,6 +2849,127 @@ export function mount(container, ctx) {
       currentRoll = null;
       renderCards(false);
       container.querySelector('#fc-root').scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  let simStats = { days: 0, fired: 0, jobId: null };
+
+  function openScenarioModal(job) {
+    if (!job) return;
+    if (simStats.jobId !== job.id) {
+      simStats = { days: 0, fired: 0, jobId: job.id };
+    }
+    const risk = getFireRisk(job.band);
+    const pool = job.band >= 8 ? SCENARIOS_HIGH : job.band >= 6 ? SCENARIOS_MID : SCENARIOS_LOW;
+    const sc = pool[Math.floor(Math.random() * pool.length)];
+    const qText = sc.q.replace('{job}', job.realTitle);
+
+    const riskBg = risk === 0 ? '#FFF8DC' : risk >= 65 ? '#FFECEC' : risk >= 40 ? '#FFF4E0' : '#EBF7FF';
+    const riskCol = risk === 0 ? '#9A6700' : risk >= 65 ? '#C93A3A' : risk >= 40 ? '#B86A00' : '#2579A8';
+    const riskBd = risk === 0 ? '#F2C55C' : risk >= 65 ? '#F5A3A3' : risk >= 40 ? '#F2C57E' : '#9CCBF0';
+    const riskLabel = risk === 0 ? '👑 0%（只有你開除老闆！）' : `⚠️ 開除危險率 ${risk}%`;
+
+    simModalEl.style.display = 'flex';
+    simModalEl.innerHTML = `
+      <div class="fc-modal-card">
+        <div class="fc-modal-head" style="background:${job.band >= 8 ? '#FFF7DC' : '#FFF1EB'};border-bottom-color:${riskBd};">
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:900;color:#2E402E;">🎭 職場模擬劇場 · ${job.emoji} ${job.realTitle}</div>
+          <button id="fc-sim-close" type="button" style="border:none;background:#fff;border:2px solid #C8DFC2;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;color:#2E402E;">關閉 ✕</button>
+        </div>
+        <div class="fc-modal-body">
+          <div class="fc-sim-statrow">
+            <span class="fc-sim-pill" style="background:${riskBg};color:${riskCol};border-color:${riskBd};">${riskLabel}</span>
+            <span class="fc-sim-pill" style="background:#EFF7EC;color:#2F7A48;border-color:#C4DDC0;">📅 已撐過 ${simStats.days} 天</span>
+            ${risk > 0 ? `<span class="fc-sim-pill" style="background:#F7F2F2;color:#7A4444;border-color:#DFC4C4;">💥 被開除 ${simStats.fired} 次</span>` : ''}
+          </div>
+          <div class="fc-sim-q">${qText}</div>
+          <div id="fc-sim-area">
+            <div class="fc-sim-choices">
+              <button class="fc-sim-opt" type="button" data-pick="a">${sc.a.label}</button>
+              <button class="fc-sim-opt" type="button" data-pick="b">${sc.b.label}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    simModalEl.querySelector('#fc-sim-close').addEventListener('click', () => {
+      simModalEl.style.display = 'none';
+    });
+
+    simModalEl.querySelectorAll('.fc-sim-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pick;
+        const opt = sc[key];
+        const area = simModalEl.querySelector('#fc-sim-area');
+
+        if (job.band >= 8) {
+          // 80–100 分：絕對不會被開除，反而是你霸氣開除老闆！
+          simStats.days += 1;
+          if (opt.fireBoss) {
+            ctx.sound.firework();
+            ctx.scorePop?.('我開除你！😎', { sub: '想做不做都由我！', theme: 'gold', duration: 2400 });
+          } else {
+            ctx.sound.win();
+            ctx.scorePop?.('全場敬畏！👑', { sub: '實力說話就是爽！', theme: 'gold', duration: 2200 });
+          }
+          area.innerHTML = `
+            <div class="fc-sim-res boss">
+              <div style="font-size:19px;margin-bottom:6px;">${opt.fireBoss ? '😎 霸氣反轉：老闆被你嚇翻！' : '👑 絕對話語權！'}</div>
+              <div>${opt.res}</div>
+            </div>
+            <div class="fc-rev-actions" style="margin-top:12px;">
+              <button id="fc-sim-next" class="fc-btn fc-btn-mint" type="button">🎲 再體驗一天霸氣上班！</button>
+            </div>
+          `;
+          area.querySelector('#fc-sim-next').addEventListener('click', () => openScenarioModal(job));
+          return;
+        }
+
+        // 低～中分區：越低薪越容易被開除！
+        const effectiveRisk = key === 'b' ? Math.min(95, risk + 10) : Math.max(8, risk - 8);
+        const gotFired = Math.random() * 100 < effectiveRisk;
+
+        if (gotFired) {
+          simStats.fired += 1;
+          const extraExcuse = Math.random() < 0.45 ? FIRED_EXCUSES[Math.floor(Math.random() * FIRED_EXCUSES.length)] : opt.fired;
+          ctx.sound.gameOver();
+          ctx.scorePop?.('明天不用來了！💥', { sub: `開除率 ${effectiveRisk}%・第 ${simStats.fired} 次被開除`, theme: 'zero', duration: 2400 });
+          area.innerHTML = `
+            <div class="fc-sim-res fired">
+              <div style="font-size:19px;margin-bottom:6px;">💥 恭喜獲得【原地開除】！（當下開除率 ${effectiveRisk}%）</div>
+              <div>${extraExcuse}</div>
+            </div>
+            <div class="fc-rev-actions" style="margin-top:12px;">
+              <button id="fc-sim-next" class="fc-btn fc-btn-blue" type="button">😅 換間公司再試一次！</button>
+              <button id="fc-sim-rescore" class="fc-btn fc-btn-mint" type="button">🔄 回去衝高分數！</button>
+            </div>
+          `;
+          area.querySelector('#fc-sim-next').addEventListener('click', () => openScenarioModal(job));
+          area.querySelector('#fc-sim-rescore').addEventListener('click', () => {
+            simModalEl.style.display = 'none';
+            popupModalEl.style.display = 'none';
+            selectedJob = null;
+            currentRoll = null;
+            renderCards(false);
+            container.querySelector('#fc-root').scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        } else {
+          simStats.days += 1;
+          ctx.sound.pop();
+          ctx.scorePop?.('安全過關！✨', { sub: `驚險撐過第 ${simStats.days} 天！`, theme: 'mint', duration: 2100 });
+          area.innerHTML = `
+            <div class="fc-sim-res safe">
+              <div style="font-size:19px;margin-bottom:6px;">✨ 驚險存活！成功撐過第 ${simStats.days} 天！</div>
+              <div>${opt.safe}</div>
+            </div>
+            <div class="fc-rev-actions" style="margin-top:12px;">
+              <button id="fc-sim-next" class="fc-btn fc-btn-mint" type="button">🎲 繼續上班（再遇一個狀況）</button>
+            </div>
+          `;
+          area.querySelector('#fc-sim-next').addEventListener('click', () => openScenarioModal(job));
+        }
+      });
     });
   }
 
@@ -2888,6 +3166,7 @@ export function mount(container, ctx) {
           ${showThreeYears ? `<div class="fc-future-box">⏳ ${job.threeYears}</div>` : ''}
 
           <div class="fc-rev-actions">
+            <button id="fc-pop-sim-btn" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FF8E72,#E85D3F);color:#fff;box-shadow:0 4px 0 #B83D22;">🎭 模擬職場情境</button>
             ${job.band >= 8 ? `<button id="fc-pop-fire-boss" class="fc-btn" type="button" style="background:linear-gradient(180deg,#FFD166,#F0A500);color:#5A3500;box-shadow:0 4px 0 #C47E00;">😎 開除老闆！</button>` : ''}
             <button id="fc-pop-odds" class="fc-btn fc-btn-purple" type="button">📊 查看機率表</button>
             ${!showThreeYears ? `<button id="fc-pop-3yr" class="fc-btn fc-btn-blue" type="button">🎰 3 年後發展</button>` : ''}
@@ -2900,6 +3179,9 @@ export function mount(container, ctx) {
     popupModalEl.querySelector('#fc-pop-close').addEventListener('click', () => {
       popupModalEl.style.display = 'none';
     });
+    const popSimBtn = popupModalEl.querySelector('#fc-pop-sim-btn');
+    if (popSimBtn) popSimBtn.addEventListener('click', () => { ctx.sound.click(); openScenarioModal(job); });
+
     const popFireBtn = popupModalEl.querySelector('#fc-pop-fire-boss');
     if (popFireBtn) {
       popFireBtn.addEventListener('click', () => {
@@ -3135,6 +3417,10 @@ export function mount(container, ctx) {
     if (e.target === popupModalEl) {
       popupModalEl.style.display = 'none';
     }
+  });
+
+  simModalEl.addEventListener('click', (e) => {
+    if (e.target === simModalEl) simModalEl.style.display = 'none';
   });
 
   oddsModalEl.addEventListener('click', (e) => {
