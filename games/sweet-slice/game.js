@@ -25,7 +25,10 @@ export function mount(container, ctx) {
         <div style="font-size:52px;line-height:1;">🔪</div>
         <h3 id="sw-ov-title" style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">切水果糖果秀</h3>
         <p id="sw-ov-desc" style="margin:0;max-width:300px;font-size:14px;color:var(--ink-muted);">滑鼠或手指直接劃過飛上來的甜點切開得分！小心避開 💣 炸彈！</p>
-        <button id="sw-start" type="button" class="btn btn-coral btn-lg">開始切切切！</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button id="sw-start" type="button" class="btn btn-coral btn-lg">開始切切切！</button>
+          <button id="sw-exit" type="button" class="btn btn-lg" style="background:#FFFFFF;border:2.5px solid #FF8A6B;color:#C94A2F;box-shadow:0 4px 0 rgba(232,93,63,0.22);font-weight:900;">🏠 回大廳選別款</button>
+        </div>
       </div>
     </div>
   `;
@@ -46,7 +49,7 @@ export function mount(container, ctx) {
     const r = wrap.getBoundingClientRect();
     W = Math.max(300, r.width);
     H = Math.max(300, r.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 1 : 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -263,6 +266,7 @@ export function mount(container, ctx) {
   window.addEventListener('pointercancel', onUp);
   window.addEventListener('resize', resize);
   startBtn.addEventListener('click', start);
+  container.querySelector('#sw-exit')?.addEventListener('click', () => { ctx.clearExitHint?.(); ctx.sound.click(); ctx.exitToLobby?.(); });
 
   lastTime = performance.now();
   rafId = requestAnimationFrame(loop);

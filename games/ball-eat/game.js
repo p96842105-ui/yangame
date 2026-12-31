@@ -86,13 +86,13 @@ export function mount(container, ctx) {
 
   let width = 800;
   let height = 500;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 1 : 1.5);
 
   function resize() {
     const rect = wrap.getBoundingClientRect();
     width = Math.max(300, rect.width);
     height = Math.max(300, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 1 : 1.5);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);

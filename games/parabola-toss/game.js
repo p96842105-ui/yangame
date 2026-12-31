@@ -43,7 +43,7 @@ export function mount(container, ctx) {
     W = Math.max(300, r.width);
     H = Math.max(300, r.height);
     S = clamp(Math.min(W, H) / 560, 0.75, 2.2); // 大螢幕時球、框、重力一起放大
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 1 : 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);

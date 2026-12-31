@@ -31,7 +31,10 @@ export function mount(container, ctx) {
         <p id="rs-ov-desc" style="margin:0;max-width:320px;font-size:13px;color:var(--ink-muted);">
           <strong>下坡時按住螢幕</strong>壓低加速衝刺，<strong>上坡時放開</strong>一飛沖天！30 秒內衝得越遠分數越高！
         </p>
-        <button id="rs-start" type="button" class="btn btn-coral btn-lg">衝刺出發！</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button id="rs-start" type="button" class="btn btn-coral btn-lg">衝刺出發！</button>
+          <button id="rs-exit" type="button" class="btn btn-lg" style="background:#FFFFFF;border:2.5px solid #FF8A6B;color:#C94A2F;box-shadow:0 4px 0 rgba(232,93,63,0.22);font-weight:900;">🏠 回大廳選別款</button>
+        </div>
       </div>
     </div>
   `;
@@ -53,7 +56,7 @@ export function mount(container, ctx) {
     const r = wrap.getBoundingClientRect();
     W = Math.max(300, r.width);
     H = Math.max(300, r.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 1 : 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -319,6 +322,7 @@ export function mount(container, ctx) {
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('resize', resize);
   startBtn.addEventListener('click', start);
+  container.querySelector('#rs-exit')?.addEventListener('click', () => { ctx.clearExitHint?.(); ctx.sound.click(); ctx.exitToLobby?.(); });
 
   reset();
   lastTime = performance.now();

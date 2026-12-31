@@ -35,7 +35,10 @@ export function mount(container, ctx) {
           <strong>2. 放開手指</strong> → 借著速度「往上升飛翔」<br>
           撞到<strong>綠色氣流</strong>或<strong>底下的雲朵</strong>都會彈飛！
         </p>
-        <button id="gl-start" type="button" class="btn btn-coral btn-lg">起飛滑翔！</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button id="gl-start" type="button" class="btn btn-coral btn-lg">起飛滑翔！</button>
+          <button id="gl-exit" type="button" class="btn btn-lg" style="background:#FFFFFF;border:2.5px solid #FF8A6B;color:#C94A2F;box-shadow:0 4px 0 rgba(232,93,63,0.22);font-weight:900;">🏠 回大廳選別款</button>
+        </div>
       </div>
     </div>
   `;
@@ -58,7 +61,7 @@ export function mount(container, ctx) {
     const r = wrap.getBoundingClientRect();
     W = Math.max(300, r.width);
     H = Math.max(300, r.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 1 : 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -451,6 +454,7 @@ export function mount(container, ctx) {
   window.addEventListener('keyup', onKeyUp);
   canvas.addEventListener('pointerdown', onDown);
   startBtn.addEventListener('click', start);
+  container.querySelector('#gl-exit')?.addEventListener('click', () => { ctx.clearExitHint?.(); ctx.sound.click(); ctx.exitToLobby?.(); });
 
   reset();
   lastTime = performance.now();
