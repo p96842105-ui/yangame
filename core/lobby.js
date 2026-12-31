@@ -1,8 +1,8 @@
 // Yangame Lobby Controller — Candy Amusement Park + Fullscreen Stage
-import { CATEGORIES, GAMES } from '../games/registry.js?v=69';
+import { CATEGORIES, GAMES } from '../games/registry.js?v=70';
 import { sound } from './sound.js';
 import { loadJSON, saveJSON, getBestScore, setBestScore, qualifiesTop3, isBetterScore } from './storage.js';
-import { triggerWinFX, triggerLoseFX, triggerFireworksFX, showScorePop } from './effects.js?v=55';
+import { triggerWinFX, triggerLoseFX, triggerFireworksFX, showScorePop } from './effects.js?v=70';
 import { showLeaderboardModal, promptTop3Entry } from './leaderboard-ui.js';
 
 const FAV_KEY = 'yangame_favorites_v1';

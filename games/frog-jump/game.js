@@ -2,7 +2,7 @@
 // 荷葉跳跳樂 (Frog Jump) — 1–4 Player Classic Hold-to-Charge Jump!
 // Hold mouse/screen to squish & charge, release to leap onto the next lily pad!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=67';
+import { createPartyController } from '../../core/party.js?v=70';
 
 function rand(min, max) { return min + Math.random() * (max - min); }
 
@@ -11,7 +11,7 @@ export function mount(container, ctx) {
     <div id="fj-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#CCF3EE;touch-action:none;user-select:none;">
       <canvas id="fj-canvas" style="width:100%;height:100%;display:block;"></canvas>
 
-      <div id="fj-hud" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div id="fj-hud" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
         🐸 荷葉跳跳樂
       </div>
 
@@ -241,7 +241,7 @@ export function mount(container, ctx) {
 
       // Charge power bar underneath frog
       if (phase === 'charging') {
-        g.fillStyle = 'rgba(255,255,255,0.9)';
+        g.fillStyle = 'rgba(255,255,255,0.96)';
         g.beginPath();
         g.roundRect(frog.x - 32, py + 24, 64, 10, 5);
         g.fill();

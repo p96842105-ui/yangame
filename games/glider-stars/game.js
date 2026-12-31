@@ -14,7 +14,7 @@ export function mount(container, ctx) {
     <div id="gl-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#DFF3FF;touch-action:none;user-select:none;">
       <canvas id="gl-canvas" style="width:100%;height:100%;display:block;"></canvas>
 
-      <div style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.88);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.95);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
         <span>⭐ <span id="gl-stars">0</span></span>
         <span style="opacity:0.35">·</span>
         <span><span id="gl-dist">0</span>m</span>
@@ -26,7 +26,7 @@ export function mount(container, ctx) {
         按住俯衝加速 ↘ · 放開借風拉升 ↗
       </div>
 
-      <div id="gl-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.88);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;">
+      <div id="gl-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;">
         <div id="gl-ov-emoji" style="font-size:50px;line-height:1;">🪂</div>
         <h3 id="gl-ov-title" style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">雲端滑翔吃星星</h3>
         <p id="gl-ov-desc" style="margin:0;max-width:330px;font-size:14px;line-height:1.6;color:var(--ink-body);">

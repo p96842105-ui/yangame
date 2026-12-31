@@ -2,14 +2,14 @@
 // 桌上 Q 版冰壺 (Curling Party) — 1–4 Player Turn-Based Elastic Ice Curling!
 // Pure mouse / touch drag-back to slide your stone and knock rivals out!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=67';
+import { createPartyController } from '../../core/party.js?v=70';
 
 export function mount(container, ctx) {
   container.innerHTML = `
     <div id="cp-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#E6F6FF;touch-action:none;user-select:none;">
       <canvas id="cp-canvas" style="width:100%;height:100%;display:block;"></canvas>
 
-      <div id="cp-hud" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div id="cp-hud" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
         🥌 桌上 Q 版冰壺
       </div>
 

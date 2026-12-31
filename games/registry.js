@@ -3,37 +3,37 @@
 // 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 17 款單人物理／益智／知識互動小遊戲
 // ============================================================================
 
-import * as curlingParty from './curling-party/game.js?v=67';
-import * as balloonPump from './balloon-pump/game.js?v=67';
-import * as frogJump from './frog-jump/game.js?v=67';
-import * as pancakeStack from './pancake-stack/game.js?v=67';
-import * as dartWheel from './dart-wheel/game.js?v=67';
-import * as cuteDiving from './cute-diving/game.js?v=67';
-import * as candyBowling from './candy-bowling/game.js?v=67';
-import * as puddingSumo from './pudding-sumo/game.js?v=67';
-import * as clawCatcher from './claw-catcher/game.js?v=67';
-import * as creamPiping from './cream-piping/game.js?v=67';
-import * as molePop from './mole-pop/game.js?v=67';
-import * as cakeDraw from './cake-draw/game.js?v=67';
-import * as cornerTap from './corner-tap/game.js?v=67';
+import * as curlingParty from './curling-party/game.js?v=70';
+import * as balloonPump from './balloon-pump/game.js?v=70';
+import * as frogJump from './frog-jump/game.js?v=70';
+import * as pancakeStack from './pancake-stack/game.js?v=70';
+import * as dartWheel from './dart-wheel/game.js?v=70';
+import * as cuteDiving from './cute-diving/game.js?v=70';
+import * as candyBowling from './candy-bowling/game.js?v=70';
+import * as puddingSumo from './pudding-sumo/game.js?v=70';
+import * as clawCatcher from './claw-catcher/game.js?v=70';
+import * as creamPiping from './cream-piping/game.js?v=70';
+import * as molePop from './mole-pop/game.js?v=70';
+import * as cakeDraw from './cake-draw/game.js?v=70';
+import * as cornerTap from './corner-tap/game.js?v=70';
 
-import * as ballEat from './ball-eat/game.js?v=66';
-import * as gliderStars from './glider-stars/game.js';
-import * as miniGolf from './mini-golf/game.js?v=33';
-import * as parabolaToss from './parabola-toss/game.js?v=33';
-import * as candyBilliards from './candy-billiards/game.js?v=33';
-import * as fruitMerge from './fruit-merge/game.js?v=66';
-import * as slingshotBlocks from './slingshot-blocks/game.js?v=33';
-import * as rainbowSled from './rainbow-sled/game.js?v=30';
-import * as candyPinball from './candy-pinball/game.js';
-import * as drawSlide from './draw-slide/game.js?v=33';
-import * as sweetSlice from './sweet-slice/game.js?v=30';
-import * as bubblePop from './bubble-pop/game.js?v=33';
-import * as game2048 from './game-2048/game.js';
-import * as gameReaction from './game-reaction/game.js?v=33';
-import * as gameMemory from './game-memory/game.js?v=33';
-import * as futureCareer from './future-career/game.js?v=65';
-import * as brainFocus from './brain-focus/game.js?v=69';
+import * as ballEat from './ball-eat/game.js?v=70';
+import * as gliderStars from './glider-stars/game.js?v=70';
+import * as miniGolf from './mini-golf/game.js?v=70';
+import * as parabolaToss from './parabola-toss/game.js?v=70';
+import * as candyBilliards from './candy-billiards/game.js?v=70';
+import * as fruitMerge from './fruit-merge/game.js?v=70';
+import * as slingshotBlocks from './slingshot-blocks/game.js?v=70';
+import * as rainbowSled from './rainbow-sled/game.js?v=70';
+import * as candyPinball from './candy-pinball/game.js?v=70';
+import * as drawSlide from './draw-slide/game.js?v=70';
+import * as sweetSlice from './sweet-slice/game.js?v=70';
+import * as bubblePop from './bubble-pop/game.js?v=70';
+import * as game2048 from './game-2048/game.js?v=70';
+import * as gameReaction from './game-reaction/game.js?v=70';
+import * as gameMemory from './game-memory/game.js?v=70';
+import * as futureCareer from './future-career/game.js?v=70';
+import * as brainFocus from './brain-focus/game.js?v=70';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },

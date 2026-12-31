@@ -64,7 +64,6 @@ body.playing-mode {
   top: 0;
   z-index: 30;
   background: rgba(255, 248, 238, 0.94);
-  backdrop-filter: blur(10px);
   border-bottom: 2px solid var(--border);
 }
 .top-bar-inner {
@@ -692,7 +691,6 @@ body.playing-mode {
   border-radius: 999px;
   border: 2.5px solid #FF8A6B;
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
   color: #C94A2F;
   font-family: var(--font-body);
   font-size: 15px;
@@ -715,14 +713,8 @@ body.playing-mode {
 }
 
 @keyframes ygExitPulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 4px 0 #B83A24, 0 0 0 4px rgba(255, 114, 86, 0.38), 0 10px 22px rgba(232, 93, 63, 0.35);
-  }
-  50% {
-    transform: scale(1.07);
-    box-shadow: 0 4px 0 #B83A24, 0 0 0 11px rgba(255, 114, 86, 0.16), 0 12px 26px rgba(232, 93, 63, 0.48);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
 }
 
 .exit-hint-bubble {
@@ -761,7 +753,6 @@ body.playing-mode {
   border-radius: 999px;
   border: 2.5px solid var(--border-strong);
   background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
   color: var(--ink);
   font-size: 17px;
   font-weight: 700;
@@ -794,7 +785,6 @@ body.playing-mode {
   inset: 0;
   z-index: 70;
   background: rgba(66, 47, 33, 0.42);
-  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -966,7 +956,6 @@ body.playing-mode {
   font-size: 68px;
   line-height: 1;
   transform: translate(-50%, -50%) scale(0.3);
-  filter: drop-shadow(0 8px 16px rgba(66, 47, 33, 0.22));
 }
 .yg-fx-emoji-pop.is-win {
   animation: ygEmojiPopWin 1s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
@@ -1028,7 +1017,6 @@ body.playing-mode {
   inset: 0;
   z-index: 85;
   background: rgba(66, 47, 33, 0.48);
-  backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1203,7 +1191,6 @@ body.playing-mode {
   padding: 6px 14px !important;
   border-radius: 999px !important;
   background: rgba(255, 252, 240, 0.95) !important;
-  backdrop-filter: blur(8px) !important;
   border: 2px solid #F2C55C !important;
   box-shadow: 0 4px 12px rgba(74, 55, 40, 0.14) !important;
   font-family: var(--font-body) !important;
@@ -1359,7 +1346,7 @@ body.playing-mode {
   color: #FF7A59;
   -webkit-text-stroke: 4px #FFFFFF;
   paint-order: stroke fill;
-  filter: drop-shadow(0 8px 16px rgba(46, 64, 46, 0.28));
+  text-shadow: 0 4px 0 rgba(46, 64, 46, 0.22);
   white-space: pre-line;
   word-break: break-word;
 }

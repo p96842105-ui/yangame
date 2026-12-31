@@ -17,7 +17,7 @@ export function mount(container, ctx) {
   container.innerHTML = `
     <div id="ds-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#E8F8F5;touch-action:none;user-select:none;">
       <canvas id="ds-canvas" style="width:100%;height:100%;display:block;"></canvas>
-      <div style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
         <span>🌈 關卡 <span id="ds-lvl">1/${LEVELS.length}</span></span>
         <span style="opacity:0.35">·</span>
         <span>⭐ <span id="ds-stars">0</span></span>
@@ -31,7 +31,7 @@ export function mount(container, ctx) {
         <button id="ds-drop" type="button" class="btn btn-coral">放下布丁！▶</button>
         <button id="ds-clear" type="button" class="btn btn-cream">重畫線條</button>
       </div>
-      <div id="ds-overlay" class="hidden" style="position:absolute;inset:0;background:rgba(255,249,240,0.88);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;z-index:55;">
+      <div id="ds-overlay" class="hidden" style="position:absolute;inset:0;background:rgba(255,249,240,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;z-index:55;">
         <div style="font-size:52px;line-height:1;">🌈</div>
         <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">滑梯大師通關！</h3>
         <p id="ds-ov-desc" style="margin:0;max-width:300px;font-size:14px;color:var(--ink-muted);"></p>

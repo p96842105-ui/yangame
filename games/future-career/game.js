@@ -2704,7 +2704,7 @@ export function mount(container, ctx) {
         .fc-btn-mint { background: #3FC198; color: #fff; box-shadow: 0 4px 0 #238E6B; }
         .fc-btn-cream { background: #FFF; color: #384E38; border: 2.5px solid #C8DFC2; box-shadow: 0 4px 0 #C8DFC2; }
 
-        .fc-modal { position: fixed; inset: 0; z-index: 80; background: rgba(30,45,30,0.48); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 14px; }
+        .fc-modal { position: fixed; inset: 0; z-index: 80; background: rgba(30,45,30,0.48); display: flex; align-items: center; justify-content: center; padding: 14px; }
         .fc-modal-card { width: 100%; max-width: 680px; max-height: 86vh; background: #FFFDF7; border: 3px solid #C8DFC2; border-radius: 26px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.24); }
         .fc-modal-head { padding: 15px 18px; background: #EFF7EC; border-bottom: 2px solid #D4E6CF; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .fc-modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }

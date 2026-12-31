@@ -2,13 +2,13 @@
 // 擠奶油大作戰 (Cream Piping) — 1–4 Player Hold & Release Precision Game!
 // Hold to pipe fluffy cream up to the mint target line; release to score!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=67';
+import { createPartyController } from '../../core/party.js?v=70';
 
 export function mount(container, ctx) {
   container.innerHTML = `
     <div id="cpip-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#FFF7EE;touch-action:none;user-select:none;">
       <canvas id="cpip-canvas" style="width:100%;height:100%;display:block;"></canvas>
-      <div id="cpip-hud" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div id="cpip-hud" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
         🧁 擠奶油大作戰
       </div>
       <div id="cpip-tip" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink-muted);white-space:nowrap;">

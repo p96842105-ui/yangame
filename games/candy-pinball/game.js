@@ -9,17 +9,17 @@ export function mount(container, ctx) {
   container.innerHTML = `
     <div id="pb-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#FFF0F5;touch-action:none;user-select:none;">
       <canvas id="pb-canvas" style="width:100%;height:100%;display:block;"></canvas>
-      <div style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
         <span>🧲 <span id="pb-score">0</span></span>
         <span style="opacity:0.35">·</span>
         <span>珠 <span id="pb-balls">3</span></span>
         <span style="opacity:0.35">·</span>
         <span style="color:var(--coral-shadow)">🏆 <span id="pb-best">${best}</span></span>
       </div>
-      <div id="pb-tip" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.9);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink-muted);white-space:nowrap;">
+      <div id="pb-tip" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.96);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink-muted);white-space:nowrap;">
         按住左半邊彈左檔板 · 按住右半邊彈右檔板！
       </div>
-      <div id="pb-overlay" class="hidden" style="position:absolute;inset:0;background:rgba(255,249,240,0.88);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;z-index:55;">
+      <div id="pb-overlay" class="hidden" style="position:absolute;inset:0;background:rgba(255,249,240,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;z-index:55;">
         <div style="font-size:52px;line-height:1;">🧲</div>
         <h3 style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">糖果彈珠結束！</h3>
         <p id="pb-ov-desc" style="margin:0;max-width:300px;font-size:14px;color:var(--ink-muted);"></p>

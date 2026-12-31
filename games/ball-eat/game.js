@@ -38,7 +38,7 @@ export function mount(container, ctx) {
       <canvas id="be-canvas" style="width:100%;height:100%;display:block;"></canvas>
 
       <!-- Ultra-compact Floating Pill HUD (fits neatly between ☰ and ↻) -->
-      <div style="position:fixed;top:max(12px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.88);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div style="position:fixed;top:max(12px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.95);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
         <span>🫧 <span id="be-size">22</span></span>
         <span style="opacity:0.35">·</span>
         <span>吞 <span id="be-eaten">0</span></span>
@@ -47,12 +47,12 @@ export function mount(container, ctx) {
         <span style="opacity:0.35">·</span>
         <span style="color:var(--coral-shadow)">🏆 <span id="be-best">${bestSize}</span></span>
       </div>
-      <div id="be-tip" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.9);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div id="be-tip" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.96);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;">
         👆 移動滑鼠或拖曳螢幕吃小球、閃大球！
       </div>
 
       <!-- Start / Game Over Overlay -->
-      <div id="be-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.84);backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;">
+      <div id="be-overlay" style="position:absolute;inset:0;background:rgba(255,249,240,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;">
         <div id="be-ov-emoji" style="font-size:50px;line-height:1;">🫧</div>
         <h3 id="be-ov-title" style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--ink);">Q 球大吞噬</h3>
         <p id="be-ov-desc" style="margin:0;max-width:320px;font-size:13px;color:var(--ink-muted);">

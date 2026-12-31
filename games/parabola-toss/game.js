@@ -12,7 +12,7 @@ export function mount(container, ctx) {
     <div id="pt-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#FFF4E0;touch-action:none;user-select:none;">
       <canvas id="pt-canvas" style="width:100%;height:100%;display:block;"></canvas>
 
-      <div style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.96);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
         <span>🏀 <span id="pt-score">0</span></span>
         <span style="opacity:0.35">·</span>
         <span>🔥 <span id="pt-streak">0</span></span>
@@ -22,7 +22,7 @@ export function mount(container, ctx) {
         <span style="color:var(--coral-shadow)">🏆 <span id="pt-best">${best}</span></span>
       </div>
 
-      <div id="pt-tip" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.9);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink-muted);white-space:nowrap;">
+      <div id="pt-tip" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,0.96);border:2px solid var(--border);font-size:12px;font-weight:700;color:var(--ink-muted);white-space:nowrap;">
         向後拖曳拉出拋物線，放手投籃進框！
       </div>
     </div>
@@ -266,7 +266,7 @@ export function mount(container, ctx) {
         }
         // 力道條
         const bw = 70, bh = 10, bx = ball.x - bw / 2, by = ball.y + ball.r + 12;
-        g.fillStyle = 'rgba(255,255,255,0.9)';
+        g.fillStyle = 'rgba(255,255,255,0.96)';
         g.beginPath(); g.roundRect(bx - 2, by - 2, bw + 4, bh + 4, 7); g.fill();
         g.fillStyle = power >= 0.999 ? '#FF4D4D' : power > 0.6 ? '#FF9F5A' : '#38C6A0';
         g.beginPath(); g.roundRect(bx, by, Math.max(4, bw * power), bh, 5); g.fill();

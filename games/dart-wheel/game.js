@@ -2,14 +2,14 @@
 // 轉盤神射手 (Dart Wheel) — 1–4 Player Pure 1-Click Timing Judgment!
 // Crosshair sweeps across the cute target — click 3 times per turn to hit bullseye!
 // ============================================================================
-import { createPartyController } from '../../core/party.js?v=67';
+import { createPartyController } from '../../core/party.js?v=70';
 
 export function mount(container, ctx) {
   container.innerHTML = `
     <div id="dw-wrap" style="position:relative;width:100%;height:100dvh;overflow:hidden;background:#E9F5FF;touch-action:none;user-select:none;">
       <canvas id="dw-canvas" style="width:100%;height:100%;display:block;"></canvas>
 
-      <div id="dw-hud" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
+      <div id="dw-hud" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.92);border:2px solid var(--border-strong);box-shadow:0 3px 10px rgba(74,55,40,0.12);font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;">
         🎯 轉盤神射手
       </div>
 

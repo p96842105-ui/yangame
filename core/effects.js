@@ -32,7 +32,7 @@ export function triggerWinFX() {
 
   // Confetti burst from center-top
   const colors = ['#FF7A59', '#FFD166', '#38C6A0', '#5AB9EA', '#FF8FAB', '#B8A2F2'];
-  const count = 34;
+  const count = 20;
   for (let i = 0; i < count; i++) {
     const p = document.createElement('span');
     p.className = 'yg-fx-confetti';
@@ -124,8 +124,8 @@ export function triggerFireworksFX() {
       layer.appendChild(ring);
       setTimeout(() => ring.remove(), 750);
 
-      // Radial firework sparks
-      const sparks = 22;
+      // Radial firework sparks (lightweight for old GPUs)
+      const sparks = 12;
       for (let i = 0; i < sparks; i++) {
         const s = document.createElement('span');
         s.className = 'yg-fw-spark';
@@ -134,7 +134,6 @@ export function triggerFireworksFX() {
         s.style.left = `${c.x}%`;
         s.style.top = `${c.y}%`;
         s.style.background = colors[i % colors.length];
-        s.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
         s.style.setProperty('--fx', `${Math.cos(angle) * dist}px`);
         s.style.setProperty('--fy', `${Math.sin(angle) * dist}px`);
         layer.appendChild(s);

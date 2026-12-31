@@ -86,7 +86,7 @@ export function createPartyController(hostEl, ctx, opts) {
   let turnIdx = 0;
 
   const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:absolute;inset:0;z-index:55;background:rgba(255,249,240,0.92);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;';
+  overlay.style.cssText = 'position:absolute;inset:0;z-index:55;background:rgba(255,249,240,0.96);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;';
   hostEl.appendChild(overlay);
 
   function currentPlayer() {
