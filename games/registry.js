@@ -1,6 +1,6 @@
 // ============================================================================
-// Yangame Game Registry — 28 Playable Mouse & Touchscreen Games!
-// 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 15 款單人物理／益智／吞噬小遊戲
+// Yangame Game Registry — 30 Playable Mouse & Touchscreen Games!
+// 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 17 款單人物理／益智／知識互動小遊戲
 // ============================================================================
 
 import * as curlingParty from './curling-party/game.js?v=67';
@@ -33,6 +33,7 @@ import * as game2048 from './game-2048/game.js';
 import * as gameReaction from './game-reaction/game.js?v=33';
 import * as gameMemory from './game-memory/game.js?v=33';
 import * as futureCareer from './future-career/game.js?v=65';
+import * as brainFocus from './brain-focus/game.js?v=69';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },
@@ -62,6 +63,25 @@ export const GAMES = [
     description: '輸入 0～100 分抽未來職業！分數越高選擇越多、高薪夢幻職業機率越高，選完還可看機率表！',
     bestFormat: (v) => `圖鑑 ${v}/110`,
     module: futureCareer
+  },
+  {
+    id: 'brain-focus',
+    title: '多巴胺 vs 腦內啡',
+    category: 'puzzle',
+    categoryLabel: '知識互動',
+    stars: '★★★',
+    status: 'playable',
+    featured: true,
+    edgeToEdge: true,
+    coverImg: './assets/cover-brain-focus.jpg',
+    bgColor: '#EEF9F3',
+    borderColor: '#6ED4B4',
+    footerBg: '#FFF4EC',
+    footerColor: '#C8522E',
+    emoji: '🧠',
+    description: '親手按一次秒懂多巴胺快爽與腦內啡慢爽，學會為什麼要培養專注度！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: brainFocus
   },
   // === 1–4 Player Turn-Based Party Games ===
   {

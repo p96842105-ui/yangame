@@ -1,5 +1,5 @@
 // Yangame Lobby Controller — Candy Amusement Park + Fullscreen Stage
-import { CATEGORIES, GAMES } from '../games/registry.js?v=67';
+import { CATEGORIES, GAMES } from '../games/registry.js?v=69';
 import { sound } from './sound.js';
 import { loadJSON, saveJSON, getBestScore, setBestScore, qualifiesTop3, isBetterScore } from './storage.js';
 import { triggerWinFX, triggerLoseFX, triggerFireworksFX, showScorePop } from './effects.js?v=55';
@@ -471,7 +471,7 @@ function launchGame(gameId, keepBrawl = false) {
     const howtoBar = document.getElementById('stage-howto-bar');
     if (howtoBar) {
       const hasOwnTip = Boolean(mountEl.querySelector('[id$="-tip"]'));
-      if (game.id !== 'future-career' && !hasOwnTip && game.description) {
+      if (game.id !== 'future-career' && game.id !== 'brain-focus' && !hasOwnTip && game.description) {
         howtoBar.textContent = `💡 玩法：${game.description}`;
         howtoBar.classList.remove('hidden');
       } else {
