@@ -1,128 +1,350 @@
-// 多巴胺 vs 腦內啡：大腦專注力實驗室
-// 100% 滑鼠／觸控點擊，適合課堂投影與手機隨手玩！
+// 多巴胺 vs 腦內啡：大腦專注力小劇場（學生階段＋未來職場新鮮人）
+// 輕量 SVG + CSS transform 動畫（老舊電腦也超順暢，零影片檔、100% 滑鼠／觸控點擊！）
 
-const COMPARE_ROWS = [
+const DOPA_SCENES = [
   {
-    topic: '怎麼產生？',
-    emoji: '🎁',
-    dopa: '滑短影音、吃甜食、抽卡、等通知跳出來',
-    endo: '專心讀完一段、解出難題、運動流汗、完成目標'
+    id: 'giveup',
+    tag: '學生階段 · 寫考卷／背單字',
+    title: '做什麼都容易放棄',
+    caption: '才剛開始 2 分鐘覺得無聊，大腦就喊「好累！先滑一下手機」，書立刻被丟到旁邊…'
   },
   {
-    topic: '快樂來的速度',
-    emoji: '⚡',
-    dopa: '0.1 秒「秒爽」，完全不用先努力',
-    endo: '前幾分鐘有點累，跨過門檻才慢慢湧出來'
+    id: 'runaway',
+    tag: '學生階段 · 做報告／練球／難題',
+    title: '遇到困難的事情就先跑',
+    caption: '前面出現一座比較難的關卡，沒有想怎麼解決，第一反應就是轉身逃跑去找短影音與零食！'
   },
   {
-    topic: '快樂能撐多久？',
-    emoji: '⏳',
-    dopa: '一下就退光，而且馬上會想「再來一次」',
-    endo: '可以撐很久，心裡會覺得踏實又平靜'
+    id: 'office_stuck',
+    tag: '職場新鮮人 · 上班做專案',
+    title: '進度永遠卡住、越來越焦躁',
+    caption: '訊息通知一直跳，注意力切得碎碎的，重要專案永遠停在 10%，最後快截止才崩潰！'
+  }
+];
+
+const ENDO_SCENES = [
+  {
+    id: 'faceit',
+    tag: '學生階段 · 寫考卷／背單字',
+    title: '遇到問題可以好好面對',
+    caption: '一開始也會流汗覺得難，但深呼吸沒有逃跑，慢慢把題目看懂，解完超有成就感！'
   },
   {
-    topic: '長期會怎樣？',
-    emoji: '📈',
-    dopa: '越滑越麻木、專注時間變短、容易覺得空虛',
-    endo: '大腦耐力變強、越做越有自信、情緒更穩'
+    id: 'complex',
+    tag: '學生＋新鮮人 · 報告／專案',
+    title: '能夠做複雜的事情',
+    caption: '把看起來超可怕的大任務，拆成「① 查資料 → ② 列大綱 → ③ 完成」，一步步拼出大作品！'
   },
   {
-    topic: '一句話口訣',
-    emoji: '💡',
-    dopa: '「先快爽，後空虛」',
-    endo: '「先小苦，後真爽」'
+    id: 'office_win',
+    tag: '職場新鮮人 · 練球／硬任務',
+    title: '越做越穩、獲得踏實自信',
+    caption: '跨過開頭那段小辛苦後，大腦會分泌持久的腦內啡，讓你心平氣和、主管也對你刮目相看！'
   }
 ];
 
 const QUIZ_ITEMS = [
+  // === 🚫 怎麼戒掉過量多巴胺（3 題） ===
   {
-    q: '寫作業寫到第 3 分鐘，突然超想拿手機滑一下短影音，怎麼辦？',
+    group: '🚫 戒掉過量多巴胺',
+    who: '學生階段 · 背單字／寫考卷',
+    q: '剛翻開書第 3 分鐘覺得好無聊，手自動想伸去滑短影音，這時候怎麼辦最有用？',
     opts: [
-      { label: '📱 只滑 1 分鐘應該沒關係吧', ok: false, pts: 10, msg: '多巴胺會讓你「1 分鐘變 30 分鐘」，越滑越不想寫！' },
-      { label: '⏳ 跟自己說：再專心 5 分鐘再看', ok: true, pts: 35, msg: '超棒！跨過開頭那 5 分鐘的門檻，腦內啡就會開始幫忙囉！' },
-      { label: '🙈 乾脆把作業關掉先休息', ok: false, pts: 10, msg: '越逃避越容易焦慮，試著把任務切小一點會輕鬆很多！' }
+      { label: '📵 先把手機丟出伸手摸不到的地方（放抽屜／客廳）', ok: true, pts: 30, msg: '太聰明了！把誘惑「增加一步阻力」，大腦就不會反射性去滑它！' },
+      { label: '📱 邊滑 1 分鐘邊背應該可以吧', ok: false, pts: 8, msg: '多巴胺會讓 1 分鐘變成 40 分鐘，還會把記憶力切得零零碎碎！' },
+      { label: '😮‍💨 今天狀態不好，乾脆明天再開始', ok: false, pts: 8, msg: '逃避一次會更習慣逃避，下次只會覺得更難開始！' }
     ]
   },
   {
-    q: '為什麼滑手機越滑越空虛，但打完一場球或解完一題卻超有成就感？',
+    group: '🚫 戒掉過量多巴胺',
+    who: '學生階段 · 睡前／放學',
+    q: '本來只想放鬆看 10 分鐘影片，結果停不下來已經過了 2 小時…怎麼打破這個循環？',
     opts: [
-      { label: '⚡ 滑手機是來得快去得快的多巴胺', ok: true, pts: 35, msg: '答對了！短暫刺激會遞減；跨過挑戰後的腦內啡才持久又踏實！' },
-      { label: '🔋 因為手機螢幕比較小', ok: false, pts: 10, msg: '不是螢幕大小喔～關鍵是大腦分泌的是快爽多巴胺還是慢爽腦內啡！' },
-      { label: '😴 因為運動比較不會想睡覺', ok: false, pts: 15, msg: '運動除了提神，最重要的是會分泌讓人滿足又減壓的腦內啡！' }
+      { label: '💪 逼自己明天完全不能碰任何娛樂', ok: false, pts: 12, msg: '壓太死很容易反彈暴滑～重要的是「提前設好停損點」喔！' },
+      { label: '⏰ 開始看之前先設鬧鐘，一響就立刻站起來離開位置', ok: true, pts: 30, msg: '正解！用「身體離開螢幕」打斷多巴胺自動駕駛模式，超有效！' },
+      { label: '🎬 覺得浪費時間很後悔，所以滑更多忘記它', ok: false, pts: 5, msg: '這就是多巴胺陷阱：越焦慮越想找快爽麻醉自己！' }
     ]
   },
   {
-    q: '想把「多巴胺」跟「專注力」配合得更好，哪一個做法最聰明？',
+    group: '🚫 戒掉過量多巴胺',
+    who: '職場新鮮人 · 上班做報告',
+    q: '未來上班主管交代一個超難的簡報，你一打開空白頁面就想開購物網站或滑 IG…',
     opts: [
-      { label: '🎲 一邊寫作業一邊開短影音', ok: false, pts: 10, msg: '一直切換只會讓專注電量狂掉，兩邊都做不好又超累！' },
-      { label: '🚫 永遠不能碰手機跟零食', ok: false, pts: 15, msg: '不用這麼痛苦～適當放鬆很健康，重點是「順序」！' },
-      { label: '🏆 先專心完成一小段，再拿來當獎勵', ok: true, pts: 35, msg: '滿分智慧！先享受腦內啡的踏實，再把多巴胺當成完成後的甜點！' }
+      { label: '🏃 跟主管說這太難了我不會，先推掉', ok: false, pts: 6, msg: '遇到困難就先跑，不只容易丟掉信任，自己也永遠學不會！' },
+      { label: '🛒 先逛 15 分鐘等有靈感再做', ok: false, pts: 8, msg: '靈感不會在網購裡出現，只會讓你在下班前瘋狂崩潰！' },
+      { label: '✍️ 關掉無關分頁，先逼自己打上「標題跟 3 行草稿」', ok: true, pts: 30, msg: '超棒！跨出最小的第一步，就不會被「空白頁恐懼」逼去逃避！' }
+    ]
+  },
+  // === 🌱 怎麼培養腦內啡（3 題） ===
+  {
+    group: '🌱 培養腦內啡',
+    who: '學生階段 · 練球／學技能',
+    q: '練球投不進、寫程式或背單字一直卡關，覺得好挫敗想放棄，該怎麼調整？',
+    opts: [
+      { label: '🔄 把它想成「正常門檻」，休息喝口水再練 5 分鐘', ok: true, pts: 30, msg: '答對了！感覺「好難」正是腦內啡啟動前必經的小坡，撐過去就升級！' },
+      { label: '😤 覺得自己沒天份，換一個更簡單的', ok: false, pts: 8, msg: '每次卡關就換跑道，永遠拿不到跨過難題後的踏實成就感！' },
+      { label: '😡 硬熬到半夜不睡覺，越生氣越硬做', ok: false, pts: 12, msg: '累到失控反而效率差，短休息再專注才更能累積腦內啡！' }
+    ]
+  },
+  {
+    group: '🌱 培養腦內啡',
+    who: '職場新鮮人 · 複雜專案',
+    q: '以後進公司遇到「步驟超多、完全沒做過」的複雜任務，哪種做法最能完成？',
+    opts: [
+      { label: '🤯 整包盯著看，期待一口氣突然全部搞懂', ok: false, pts: 8, msg: '大腦看到太大一包會直接想逃跑，這就是為什麼要學會「拆解」！' },
+      { label: '🧩 拆成 3～5 個小步驟，每完成一個就打勾 ✓', ok: true, pts: 30, msg: '滿分！每打一個勾都在給大腦正向回饋，越複雜的事也做得完！' },
+      { label: '🤐 裝忙假裝在做，拖到開會前再說', ok: false, pts: 5, msg: '問題不會自己消失，越拖壓力越大只會更想滑手機逃避！' }
+    ]
+  },
+  {
+    group: '🌱 培養腦內啡',
+    who: '學生＋新鮮人 · 日常習慣',
+    q: '想讓大腦慢慢愛上「專注跟完成」的踏實感，平常最推薦養成哪一個小習慣？',
+    opts: [
+      { label: '🎮 每天先把遊戲打完，有空再看書做事', ok: false, pts: 8, msg: '先拿滿廉價多巴胺，大腦就更沒有動力去碰需要專注的事！' },
+      { label: '🚫 一次訂下「每天讀 5 小時＋跑 10 公里」', ok: false, pts: 12, msg: '門檻設太高 2 天就放棄了，要從「輕鬆能達成」開始疊上去！' },
+      { label: '🏅 先做 10 分鐘難事＋固定運動流汗，再當成獎勵放鬆', ok: true, pts: 30, msg: '完美組合！規律流汗＋先完成小目標，是最天然又持久的腦內啡訓練！' }
     ]
   }
 ];
 
-const INNER_VOICES = [
-  '好想滑一下手機喔…',
-  '前幾步最容易分心，撐住！',
-  '有點無聊…再堅持一下！',
-  '快跨過大腦的門檻了！',
-  '太棒了！開始進入專注狀態✨',
-  '感覺好像沒那麼難了！',
-  '頭腦越來越清楚囉！',
-  '穩穩來，不要被通知拐走！',
-  '只差最後兩顆星星！',
-  '最後一顆！準備迎接腦內啡！'
-];
+function renderDopaSceneSVG(sceneId) {
+  if (sceneId === 'giveup') {
+    return `
+      <svg viewBox="0 0 420 210" class="bf-scene-svg" role="img" aria-label="做什麼都容易放棄動畫">
+        <rect x="0" y="0" width="420" height="210" rx="18" fill="#FFF3EC" />
+        <rect x="0" y="168" width="420" height="42" fill="#FFE0CF" />
+        <!-- 進度條卡在 12% -->
+        <rect x="24" y="18" width="160" height="18" rx="9" fill="#F2DDD2" />
+        <rect x="24" y="18" width="22" height="18" rx="9" fill="#EE5A40" class="anim-stuck-bar" />
+        <text x="192" y="32" font-size="13" font-weight="900" fill="#B83E26">背單字 12%…</text>
 
-const DISTRACTIONS = ['📱 滑短影音', '💬 新訊息', '🎮 再開一局', '🔔 限時通知', '🍿 看一集'];
-const PINGS = ['叮咚！有人按讚', '再看 15 秒就好～', '新影片推播！', '同學傳貼圖來了', '限時優惠倒數！'];
+        <!-- 書本飛出去 -->
+        <g class="anim-toss-book">
+          <rect x="86" y="114" width="52" height="36" rx="5" fill="#5AB9EA" stroke="#2D7DA6" stroke-width="2.5" />
+          <line x1="112" y1="114" x2="112" y2="150" stroke="#FFF" stroke-width="2.5" />
+          <text x="93" y="137" font-size="11" font-weight="900" fill="#FFF">單字</text>
+        </g>
+
+        <!-- 小人 -->
+        <g class="anim-dopa-giveup">
+          <circle cx="170" cy="108" r="24" fill="#FFD9B8" stroke="#8A5A3A" stroke-width="3" />
+          <circle cx="162" cy="105" r="3" fill="#4A3525" />
+          <circle cx="178" cy="105" r="3" fill="#4A3525" />
+          <path d="M 161 118 Q 170 113 179 118" fill="none" stroke="#8A5A3A" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="152" y="132" width="36" height="38" rx="12" fill="#FF8E72" stroke="#B83E26" stroke-width="3" />
+        </g>
+
+        <!-- 思考泡泡 -->
+        <g class="anim-bubble-pop">
+          <rect x="196" y="54" width="110" height="34" rx="17" fill="#FFFFFF" stroke="#EE5A40" stroke-width="2.5" />
+          <text x="251" y="76" text-anchor="middle" font-size="13" font-weight="900" fill="#C93A22">好無聊！放棄～</text>
+        </g>
+
+        <!-- 發光手機吸引 -->
+        <g class="anim-phone-bounce">
+          <rect x="308" y="96" width="44" height="72" rx="10" fill="#3A322C" stroke="#1E1916" stroke-width="2.5" />
+          <rect x="314" y="106" width="32" height="50" rx="5" fill="#FF9E82" />
+          <text x="330" y="137" text-anchor="middle" font-size="20">📱</text>
+          <text x="330" y="88" text-anchor="middle" font-size="12" font-weight="900" fill="#D44830">快爽 +30!</text>
+        </g>
+        <text x="372" y="114" class="anim-heart" font-size="18">💖</text>
+        <text x="288" y="128" class="anim-heart-2" font-size="16">⚡</text>
+      </svg>
+    `;
+  }
+  if (sceneId === 'runaway') {
+    return `
+      <svg viewBox="0 0 420 210" class="bf-scene-svg" role="img" aria-label="遇到困難就先跑動畫">
+        <rect x="0" y="0" width="420" height="210" rx="18" fill="#FFF3EC" />
+        <rect x="0" y="168" width="420" height="42" fill="#FFE0CF" />
+
+        <!-- 巨大的困難高牆 -->
+        <g>
+          <rect x="278" y="54" width="110" height="114" rx="12" fill="#C9B6A6" stroke="#7A6554" stroke-width="3" />
+          <text x="333" y="98" text-anchor="middle" font-size="15" font-weight="900" fill="#4A382B">困難報告</text>
+          <text x="333" y="120" text-anchor="middle" font-size="15" font-weight="900" fill="#4A382B">難題／練球</text>
+          <text x="333" y="148" text-anchor="middle" font-size="22">🧱</text>
+        </g>
+
+        <!-- 氣喘逃跑小人 -->
+        <g class="anim-run-away">
+          <circle cx="205" cy="108" r="24" fill="#FFD9B8" stroke="#8A5A3A" stroke-width="3" />
+          <circle cx="198" cy="105" r="3" fill="#4A3525" />
+          <circle cx="212" cy="105" r="3" fill="#4A3525" />
+          <ellipse cx="205" cy="118" rx="6" ry="5" fill="#C93A22" />
+          <rect x="187" y="132" width="36" height="38" rx="12" fill="#FF8E72" stroke="#B83E26" stroke-width="3" />
+          <text x="234" y="88" font-size="16">💦</text>
+        </g>
+
+        <!-- 速度線 -->
+        <g class="anim-speed-lines">
+          <line x1="210" y1="120" x2="248" y2="120" stroke="#EE5A40" stroke-width="3" stroke-linecap="round" />
+          <line x1="216" y1="138" x2="256" y2="138" stroke="#EE5A40" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <rect x="24" y="54" width="136" height="34" rx="17" fill="#FFFFFF" stroke="#EE5A40" stroke-width="2.5" />
+        <text x="92" y="76" text-anchor="middle" font-size="13" font-weight="900" fill="#C93A22">好難喔…先跑！</text>
+        <text x="58" y="148" font-size="28">🎮</text>
+        <text x="96" y="150" font-size="26">🍿</text>
+      </svg>
+    `;
+  }
+  return `
+    <svg viewBox="0 0 420 210" class="bf-scene-svg" role="img" aria-label="新鮮人進度卡住焦躁動畫">
+      <rect x="0" y="0" width="420" height="210" rx="18" fill="#FFF3EC" />
+      <rect x="0" y="168" width="420" height="42" fill="#FFE0CF" />
+
+      <!-- 辦公桌與筆電 -->
+      <rect x="92" y="128" width="136" height="40" rx="6" fill="#D9B99B" stroke="#8A684C" stroke-width="2.5" />
+      <rect x="116" y="96" width="68" height="42" rx="6" fill="#4A5568" stroke="#2D3748" stroke-width="2.5" />
+      <rect x="122" y="102" width="56" height="30" rx="3" fill="#FFF5F0" />
+      <text x="150" y="121" text-anchor="middle" font-size="12" font-weight="900" fill="#C93A22">專案 10%</text>
+
+      <!-- 焦躁新鮮人 -->
+      <g class="anim-jitter">
+        <circle cx="268" cy="106" r="24" fill="#FFD9B8" stroke="#8A5A3A" stroke-width="3" />
+        <text x="268" y="114" text-anchor="middle" font-size="16">😵</text>
+        <rect x="250" y="130" width="36" height="38" rx="12" fill="#FF8E72" stroke="#B83E26" stroke-width="3" />
+      </g>
+
+      <!-- 狂跳通知 -->
+      <g class="anim-ping-a">
+        <rect x="22" y="24" width="124" height="30" rx="15" fill="#FF5E57" />
+        <text x="84" y="44" text-anchor="middle" font-size="12" font-weight="900" fill="#FFF">🔔 新訊息 99+</text>
+      </g>
+      <g class="anim-ping-b">
+        <rect x="266" y="20" width="130" height="30" rx="15" fill="#FF8E72" />
+        <text x="331" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#FFF">📱 再滑 15 秒！</text>
+      </g>
+      <g class="anim-ping-c">
+        <rect x="306" y="64" width="96" height="28" rx="14" fill="#FFFFFF" stroke="#C93A22" stroke-width="2" />
+        <text x="354" y="83" text-anchor="middle" font-size="12" font-weight="900" fill="#C93A22">⏰ 要截止啦!</text>
+      </g>
+      <text x="35" y="118" font-size="30" class="anim-clock">⏰</text>
+    </svg>
+  `;
+}
+
+function renderEndoSceneSVG(sceneId) {
+  if (sceneId === 'faceit') {
+    return `
+      <svg viewBox="0 0 420 210" class="bf-scene-svg" role="img" aria-label="遇到問題好好面對動畫">
+        <rect x="0" y="0" width="420" height="210" rx="18" fill="#EBFBF3" />
+        <rect x="0" y="168" width="420" height="42" fill="#CCF0DF" />
+
+        <!-- 進度條穩定成長 -->
+        <rect x="24" y="18" width="170" height="18" rx="9" fill="#CBEADF" />
+        <rect x="24" y="18" width="170" height="18" rx="9" fill="#2BA57D" class="anim-grow-bar" />
+        <text x="204" y="32" font-size="13" font-weight="900" fill="#1F7A5B">專心解題中 ✨</text>
+
+        <!-- 穩重書桌與考卷 -->
+        <rect x="234" y="116" width="94" height="52" rx="10" fill="#FFFFFF" stroke="#2BA57D" stroke-width="3" />
+        <text x="281" y="139" text-anchor="middle" font-size="13" font-weight="900" fill="#1F7A5B">考卷／單字</text>
+        <text x="281" y="159" text-anchor="middle" font-size="18">✅ 搞定!</text>
+
+        <!-- 小人冷靜往前一步 -->
+        <g class="anim-step-forward">
+          <circle cx="150" cy="108" r="24" fill="#FFD9B8" stroke="#6E4E34" stroke-width="3" />
+          <circle cx="143" cy="105" r="3" fill="#3D2B1F" />
+          <circle cx="157" cy="105" r="3" fill="#3D2B1F" />
+          <path d="M 141 117 Q 150 125 159 117" fill="none" stroke="#1F7A5B" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="132" y="132" width="36" height="38" rx="12" fill="#4FD1A5" stroke="#1F7A5B" stroke-width="3" />
+        </g>
+
+        <rect x="46" y="54" width="160" height="34" rx="17" fill="#FFFFFF" stroke="#2BA57D" stroke-width="2.5" />
+        <text x="126" y="76" text-anchor="middle" font-size="13" font-weight="900" fill="#1F7A5B">深呼吸，一步步來！</text>
+        <text x="348" y="96" class="anim-sparkle" font-size="24">✨</text>
+        <text x="366" y="134" class="anim-sparkle-2" font-size="20">🌟</text>
+      </svg>
+    `;
+  }
+  if (sceneId === 'complex') {
+    return `
+      <svg viewBox="0 0 420 210" class="bf-scene-svg" role="img" aria-label="能夠做複雜的事情動畫">
+        <rect x="0" y="0" width="420" height="210" rx="18" fill="#EBFBF3" />
+        <rect x="0" y="168" width="420" height="42" fill="#CCF0DF" />
+
+        <!-- 三個依序堆疊完成的步驟積木 -->
+        <g class="anim-stack-1">
+          <rect x="218" y="128" width="142" height="38" rx="10" fill="#5AB9EA" stroke="#2D7DA6" stroke-width="2.5" />
+          <text x="289" y="152" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">① 先查資料</text>
+        </g>
+        <g class="anim-stack-2">
+          <rect x="218" y="84" width="142" height="38" rx="10" fill="#4FD1A5" stroke="#1F7A5B" stroke-width="2.5" />
+          <text x="289" y="108" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">② 列出大綱</text>
+        </g>
+        <g class="anim-stack-3">
+          <rect x="218" y="40" width="142" height="38" rx="10" fill="#FFD166" stroke="#C9961A" stroke-width="2.5" />
+          <text x="289" y="64" text-anchor="middle" font-size="14" font-weight="900" fill="#5C3D00">③ 完成大作品 🏆</text>
+        </g>
+
+        <!-- 自信小人 -->
+        <g class="anim-happy-bob">
+          <circle cx="116" cy="108" r="24" fill="#FFD9B8" stroke="#6E4E34" stroke-width="3" />
+          <circle cx="109" cy="105" r="3" fill="#3D2B1F" />
+          <circle cx="123" cy="105" r="3" fill="#3D2B1F" />
+          <path d="M 106 116 Q 116 126 126 116" fill="none" stroke="#1F7A5B" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="98" y="132" width="36" height="38" rx="12" fill="#4FD1A5" stroke="#1F7A5B" stroke-width="3" />
+        </g>
+
+        <rect x="26" y="48" width="154" height="34" rx="17" fill="#FFFFFF" stroke="#2BA57D" stroke-width="2.5" />
+        <text x="103" y="70" text-anchor="middle" font-size="13" font-weight="900" fill="#1F7A5B">拆成小塊就不難！</text>
+      </svg>
+    `;
+  }
+  return `
+    <svg viewBox="0 0 420 210" class="bf-scene-svg" role="img" aria-label="職場新鮮人獲得踏實自信動畫">
+      <rect x="0" y="0" width="420" height="210" rx="18" fill="#EBFBF3" />
+      <rect x="0" y="168" width="420" height="42" fill="#CCF0DF" />
+
+      <!-- 彩虹光環 -->
+      <path d="M 110 168 A 100 100 0 0 1 310 168" fill="none" stroke="#FFE082" stroke-width="10" opacity="0.7" />
+      <path d="M 126 168 A 84 84 0 0 1 294 168" fill="none" stroke="#6ED4B4" stroke-width="8" opacity="0.7" />
+
+      <!-- 辦公桌完成狀態 -->
+      <rect x="92" y="128" width="128" height="40" rx="6" fill="#D9B99B" stroke="#8A684C" stroke-width="2.5" />
+      <rect x="114" y="96" width="76" height="42" rx="6" fill="#1F7A5B" />
+      <text x="152" y="122" text-anchor="middle" font-size="13" font-weight="900" fill="#FFF">專案 100%!</text>
+
+      <!-- 開心穩重的新鮮人 -->
+      <g class="anim-happy-bob">
+        <circle cx="268" cy="104" r="25" fill="#FFD9B8" stroke="#6E4E34" stroke-width="3" />
+        <text x="268" y="112" text-anchor="middle" font-size="17">😄</text>
+        <rect x="249" y="129" width="38" height="39" rx="12" fill="#4FD1A5" stroke="#1F7A5B" stroke-width="3" />
+      </g>
+
+      <rect x="26" y="28" width="150" height="34" rx="17" fill="#FFFFFF" stroke="#2BA57D" stroke-width="2.5" />
+      <text x="101" y="50" text-anchor="middle" font-size="13" font-weight="900" fill="#1F7A5B">主管：做得超穩 👍🏻</text>
+      <text x="336" y="64" class="anim-sparkle" font-size="28">🌈</text>
+      <text x="342" y="118" class="anim-sparkle-2" font-size="24">🏆</text>
+    </svg>
+  `;
+}
+
+function buildComparisonSVG() {
+  return `
+    <svg viewBox="0 0 380 112" style="width:100%;height:112px;display:block;">
+      <line x1="12" y1="94" x2="368" y2="94" stroke="#DFD2BE" stroke-width="2" />
+      <path d="M 12 90 L 34 22 L 52 88 L 78 36 L 96 89 L 126 52 L 144 90 L 180 66 L 198 91 L 240 74 L 258 92 L 320 80 L 350 92"
+            fill="none" stroke="#F0583F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 12 90 C 60 90, 96 86, 134 62 C 174 36, 224 24, 364 26"
+            fill="none" stroke="#2BA57D" stroke-width="4" stroke-linecap="round" />
+      <text x="18" y="16" fill="#D44830" font-size="12" font-weight="900">⚡ 多巴胺：秒爽急跌、容易放棄</text>
+      <text x="200" y="16" fill="#1F7A5B" font-size="12" font-weight="900">🌈 腦內啡：穩步上升、撐超久！</text>
+    </svg>
+  `;
+}
 
 export function mount(container, ctx) {
-  let step = 'intro'; // 'intro' | 'dopamine' | 'focus' | 'compare' | 'quiz' | 'result'
-  let score = 0;
+  let step = 'intro'; // 'intro' | 'dopa_anim' | 'endo_anim' | 'quiz' | 'result'
+  let dopaSceneIdx = 0;
+  let endoSceneIdx = 0;
+  let animKey = 0; // bump to replay CSS animations
 
-  // Stage 1: Dopamine state
-  let dopaClicks = 0;
-  let dopaLevel = 0;       // 0..100 current spike
-  let focusBattery = 100;  // 0..100 drains per swipe
-  let dopaHistory = [0];   // curve samples
-  let dopaPeak = 0;
-  let dopaTimer = null;
-  let dopaPingText = '';
-
-  // Stage 2: Focus challenge state
-  let starsDone = 0;
-  const STAR_GOAL = 10;
-  let streak = 0;
-  let distractedCount = 0;
-  let focusStartAt = 0;
-  let focusElapsed = 0;
-  let focusCompleted = false;
-  let starPos = { x: 50, y: 52 };
-  let activeDistraction = null; // { id, label, x, y }
-  let distrTimer = null;
-  let distrRemoveTimer = null;
-  let nextDistrId = 1;
-  let focusFeedback = '';
-
-  // Stage 3: Flip cards state
-  let flipped = new Set(); // keys like 'd-0', 'e-0'
-
-  // Stage 4: Quiz state
   let quizIdx = 0;
   let quizPicked = null;
-  let quizScore = 0;
-
-  let destroyed = false;
-
-  function clearAllTimers() {
-    clearInterval(dopaTimer);
-    dopaTimer = null;
-    clearTimeout(distrTimer);
-    distrTimer = null;
-    clearTimeout(distrRemoveTimer);
-    distrRemoveTimer = null;
-  }
+  let score = 0;
 
   container.innerHTML = `
     <div id="bf-root">
@@ -145,7 +367,7 @@ export function mount(container, ctx) {
           margin: 0 auto;
           display: flex;
           flex-direction: column;
-          gap: 14px;
+          gap: 12px;
         }
         .bf-stepper {
           display: flex;
@@ -155,16 +377,14 @@ export function mount(container, ctx) {
         }
         .bf-step-pill {
           border: 2px solid #E5D9C5;
-          background: rgba(255,255,255,0.88);
+          background: #FFFFFF;
           color: #7A6B5C;
           border-radius: 999px;
           padding: 5px 12px;
           font-size: 13px;
-          font-weight: 800;
+          font-weight: 700;
           cursor: pointer;
-          transition: transform 0.12s ease, background 0.15s ease;
         }
-        .bf-step-pill:active { transform: scale(0.95); }
         .bf-step-pill.is-active {
           background: #FF7F66;
           border-color: #E05A40;
@@ -180,17 +400,17 @@ export function mount(container, ctx) {
           background: #FFFFFF;
           border: 3px solid #EADCC8;
           border-radius: 26px;
-          padding: 22px 20px;
-          box-shadow: 0 12px 28px rgba(96, 72, 48, 0.1);
+          padding: 20px 20px;
+          box-shadow: 0 8px 20px rgba(96, 72, 48, 0.08);
           display: flex;
           flex-direction: column;
-          gap: 14px;
+          gap: 12px;
         }
         .bf-title {
           margin: 0;
           text-align: center;
           font-family: var(--font-display);
-          font-size: clamp(22px, 3.2vw, 30px);
+          font-size: clamp(22px, 3vw, 28px);
           color: #2E3A32;
           line-height: 1.25;
         }
@@ -200,7 +420,7 @@ export function mount(container, ctx) {
           font-size: 15px;
           color: #6E6257;
           line-height: 1.5;
-          font-weight: 600;
+          font-weight: 500;
         }
         .bf-hero-duo {
           display: grid;
@@ -209,20 +429,71 @@ export function mount(container, ctx) {
         }
         .bf-duo-box {
           border-radius: 20px;
-          padding: 16px 14px;
+          padding: 15px 14px;
           text-align: center;
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 6px;
         }
-        .bf-duo-dopa {
-          background: #FFF2EC;
-          border: 2.5px solid #FF9E84;
+        .bf-duo-dopa { background: #FFF2EC; border: 2.5px solid #FF9E84; }
+        .bf-duo-endo { background: #E9FAF3; border: 2.5px solid #6ED4B4; }
+        .bf-duo-list {
+          margin: 4px 0 0;
+          padding-left: 0;
+          list-style: none;
+          font-size: 13.5px;
+          line-height: 1.65;
+          font-weight: 700;
         }
-        .bf-duo-endo {
-          background: #E9FAF3;
-          border: 2.5px solid #6ED4B4;
+        .bf-scene-tabs {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
+        .bf-tab-btn {
+          border: 2px solid #E5D9C5;
+          background: #FCF9F4;
+          color: #6E6257;
+          border-radius: 14px;
+          padding: 8px 6px;
+          font-size: 13px;
+          font-weight: 700;
+          cursor: pointer;
+          line-height: 1.3;
+        }
+        .bf-tab-btn.is-dopa-active {
+          background: #FFE6DC;
+          border-color: #EE5A40;
+          color: #B83E26;
+        }
+        .bf-tab-btn.is-endo-active {
+          background: #DDF7EC;
+          border-color: #2BA57D;
+          color: #175C44;
+        }
+        .bf-scene-box {
+          width: 100%;
+          max-width: 540px;
+          margin: 0 auto;
+        }
+        .bf-scene-svg {
+          width: 100%;
+          height: auto;
+          display: block;
+          border: 2.5px solid #E5D9C5;
+          border-radius: 20px;
+        }
+        .bf-caption {
+          text-align: center;
+          background: #FFF9ED;
+          border: 2px solid #F2D69A;
+          border-radius: 14px;
+          padding: 10px 14px;
+          font-size: 14.5px;
+          font-weight: 700;
+          color: #5C4321;
+          line-height: 1.45;
         }
         .bf-btn-row {
           display: flex;
@@ -233,14 +504,13 @@ export function mount(container, ctx) {
         .bf-btn {
           border: none;
           border-radius: 999px;
-          padding: 13px 22px;
+          padding: 12px 22px;
           font-family: var(--font-body);
-          font-size: 16px;
-          font-weight: 900;
+          font-size: 15.5px;
+          font-weight: 700;
           cursor: pointer;
-          transition: transform 0.1s ease;
         }
-        .bf-btn:active { transform: translateY(2px) scale(0.97); }
+        .bf-btn:active { transform: scale(0.96); }
         .bf-btn-coral {
           background: linear-gradient(180deg, #FF8E72, #EE5A40);
           color: #fff;
@@ -257,187 +527,17 @@ export function mount(container, ctx) {
           color: #5C4E41;
           box-shadow: 0 3px 0 #DECBB2;
         }
-        .bf-meters {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px;
-        }
-        .bf-meter-box {
-          background: #FCF9F4;
-          border: 2px solid #E8DCC9;
-          border-radius: 16px;
-          padding: 10px 12px;
-        }
-        .bf-meter-top {
+        .bf-quiz-meta {
           display: flex;
-          justify-content: space-between;
-          font-size: 13.5px;
-          font-weight: 800;
-          margin-bottom: 6px;
-        }
-        .bf-bar-bg {
-          width: 100%;
-          height: 16px;
-          background: #EFE7DA;
-          border-radius: 999px;
-          overflow: hidden;
-        }
-        .bf-bar-fill {
-          height: 100%;
-          border-radius: 999px;
-          transition: width 0.18s ease;
-        }
-        .bf-swipe-btn {
-          width: 100%;
-          max-width: 360px;
-          margin: 2px auto 0;
-          padding: 16px 20px;
-          font-size: 20px;
-          font-weight: 900;
-          border-radius: 22px;
-          border: 3px solid #D94E35;
-          background: linear-gradient(180deg, #FF997A, #F0583F);
-          color: #fff;
-          box-shadow: 0 6px 0 #B83A25;
-          cursor: pointer;
-          transition: transform 0.08s ease;
-        }
-        .bf-swipe-btn:active { transform: translateY(4px) scale(0.97); }
-        .bf-ping {
-          min-height: 28px;
-          text-align: center;
-          font-size: 14px;
-          font-weight: 800;
-          color: #C94A2F;
-        }
-        .bf-chart-box {
-          background: #FAF8F3;
-          border: 2px solid #E6DAC7;
-          border-radius: 16px;
-          padding: 10px 12px;
-        }
-        .bf-arena {
-          position: relative;
-          width: 100%;
-          height: clamp(250px, 42vh, 330px);
-          border-radius: 22px;
-          background: linear-gradient(180deg, #F0FBF6 0%, #FFF9EC 100%);
-          border: 3px solid #9AD8C0;
-          overflow: hidden;
-          user-select: none;
-          touch-action: manipulation;
-        }
-        .bf-arena.is-shake {
-          animation: bfShake 0.28s ease;
-        }
-        @keyframes bfShake {
-          0%,100% { transform: translateX(0); }
-          25% { transform: translateX(-7px); }
-          75% { transform: translateX(7px); }
-        }
-        .bf-star-btn {
-          position: absolute;
-          transform: translate(-50%, -50%);
-          width: 82px;
-          height: 82px;
-          border-radius: 999px;
-          border: 3.5px solid #2BA57D;
-          background: radial-gradient(circle at 35% 30%, #FFFDF0, #FFE885);
-          box-shadow: 0 6px 0 #C9961A, 0 0 0 6px rgba(79, 209, 165, 0.24);
-          font-size: 32px;
-          font-weight: 900;
-          color: #5E4200;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
+          flex-wrap: wrap;
           justify-content: center;
-          line-height: 1;
-          cursor: pointer;
-          transition: left 0.2s ease, top 0.2s ease, transform 0.1s ease;
-        }
-        .bf-star-btn:active { transform: translate(-50%, -50%) scale(0.9); }
-        .bf-star-sub { font-size: 11.5px; font-weight: 900; margin-top: 2px; color: #7A5400; }
-        .bf-distr-btn {
-          position: absolute;
-          transform: translate(-50%, -50%);
-          padding: 9px 14px;
-          border-radius: 999px;
-          border: 2.5px solid #E85A42;
-          background: linear-gradient(180deg, #FF9E82, #F25C43);
-          color: #fff;
-          font-size: 14px;
-          font-weight: 900;
-          white-space: nowrap;
-          box-shadow: 0 4px 0 #B83A24;
-          cursor: pointer;
-          animation: bfPop 0.22s ease;
-        }
-        @keyframes bfPop {
-          from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
-          to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-        }
-        .bf-compare-grid {
-          display: grid;
-          grid-template-columns: 112px 1fr 1fr;
           gap: 8px;
-          align-items: stretch;
         }
-        .bf-ch-head {
-          padding: 10px 8px;
-          border-radius: 14px;
-          text-align: center;
-          font-size: 15px;
-          font-weight: 900;
-        }
-        .bf-topic-cell {
-          background: #F7F2E8;
-          border: 2px solid #E5D8C5;
-          border-radius: 14px;
-          padding: 10px 8px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          text-align: center;
-          font-size: 13.5px;
-          font-weight: 800;
-          color: #4D4237;
-          gap: 2px;
-        }
-        .bf-flip-cell {
-          border-radius: 14px;
-          padding: 10px 12px;
-          font-size: 14px;
+        .bf-tag {
+          padding: 4px 12px;
+          border-radius: 999px;
+          font-size: 12.5px;
           font-weight: 700;
-          line-height: 1.4;
-          text-align: center;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          min-height: 58px;
-          cursor: pointer;
-          transition: transform 0.12s ease, background 0.15s ease;
-        }
-        .bf-flip-cell:active { transform: scale(0.97); }
-        .bf-flip-dopa.is-hidden {
-          background: #FFE5DA;
-          border: 2.5px dashed #F08A6C;
-          color: #B84228;
-        }
-        .bf-flip-dopa.is-open {
-          background: #FFF6F2;
-          border: 2.5px solid #FF9E84;
-          color: #5C281B;
-        }
-        .bf-flip-endo.is-hidden {
-          background: #D7F5EA;
-          border: 2.5px dashed #55BFA0;
-          color: #1A6E53;
-        }
-        .bf-flip-endo.is-open {
-          background: #F1FCF7;
-          border: 2.5px solid #6ED4B4;
-          color: #1A4E3C;
         }
         .bf-quiz-opt {
           width: 100%;
@@ -448,12 +548,11 @@ export function mount(container, ctx) {
           background: #FFFBF4;
           color: #3A322C;
           font-family: var(--font-body);
-          font-size: 15.5px;
-          font-weight: 800;
+          font-size: 15px;
+          font-weight: 700;
           cursor: pointer;
-          transition: transform 0.1s ease, border-color 0.12s ease;
+          line-height: 1.4;
         }
-        .bf-quiz-opt:hover { border-color: #FF9E84; }
         .bf-quiz-opt.is-ok {
           background: #E4F8EF;
           border-color: #2BA57D;
@@ -464,28 +563,112 @@ export function mount(container, ctx) {
           border-color: #E85A42;
           color: #9A2F1C;
         }
-        .bf-tips-grid {
+        .bf-takeaway-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 10px;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
         }
-        .bf-tip-card {
-          background: #F4FCF8;
-          border: 2px solid #9AD8C0;
+        .bf-chart-box {
+          background: #FAF8F3;
+          border: 2px solid #E6DAC7;
           border-radius: 16px;
-          padding: 12px 10px;
-          text-align: center;
-          font-size: 13.5px;
-          font-weight: 700;
-          line-height: 1.45;
+          padding: 8px 12px;
         }
+
+        /* === Lightweight SVG transform/opacity animations (60fps even on old PCs) === */
+        .anim-toss-book { transform-origin: 112px 132px; animation: bfTossBook 2.2s ease-in-out infinite; }
+        @keyframes bfTossBook {
+          0%, 20% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+          65% { transform: translate(-70px, -46px) rotate(-130deg); opacity: 0.25; }
+          100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+        }
+        .anim-dopa-giveup { animation: bfLeanPhone 2.2s ease-in-out infinite; }
+        @keyframes bfLeanPhone {
+          0%, 20% { transform: translateX(0); }
+          55%, 80% { transform: translateX(92px); }
+          100% { transform: translateX(0); }
+        }
+        .anim-bubble-pop { transform-origin: 251px 71px; animation: bfPopInOut 2.2s ease-in-out infinite; }
+        @keyframes bfPopInOut {
+          0%, 10% { transform: scale(0.7); opacity: 0; }
+          30%, 80% { transform: scale(1); opacity: 1; }
+          100% { transform: scale(0.7); opacity: 0; }
+        }
+        .anim-phone-bounce { transform-origin: 330px 132px; animation: bfBounce 0.9s ease-in-out infinite alternate; }
+        @keyframes bfBounce {
+          from { transform: translateY(0) rotate(-3deg); }
+          to { transform: translateY(-7px) rotate(3deg); }
+        }
+        .anim-heart { animation: bfFloatUp 1.5s ease-out infinite; }
+        .anim-heart-2 { animation: bfFloatUp 1.5s ease-out 0.6s infinite; }
+        @keyframes bfFloatUp {
+          0% { transform: translateY(0); opacity: 0; }
+          30% { opacity: 1; }
+          100% { transform: translateY(-34px); opacity: 0; }
+        }
+        .anim-run-away { animation: bfRunAway 2.1s ease-in-out infinite; }
+        @keyframes bfRunAway {
+          0%, 15% { transform: translateX(28px); }
+          75%, 95% { transform: translateX(-118px); }
+          100% { transform: translateX(28px); }
+        }
+        .anim-speed-lines { animation: bfFadePulse 0.6s ease-in-out infinite alternate; }
+        @keyframes bfFadePulse {
+          from { opacity: 0.25; }
+          to { opacity: 1; }
+        }
+        .anim-jitter { animation: bfJitter 0.45s ease-in-out infinite alternate; }
+        @keyframes bfJitter {
+          from { transform: translateX(-4px); }
+          to { transform: translateX(4px); }
+        }
+        .anim-ping-a { animation: bfPopInOut 1.8s ease-in-out infinite; }
+        .anim-ping-b { animation: bfPopInOut 1.8s ease-in-out 0.5s infinite; }
+        .anim-ping-c { animation: bfPopInOut 1.8s ease-in-out 0.9s infinite; }
+        .anim-clock { transform-origin: 48px 110px; animation: bfBounce 0.5s ease-in-out infinite alternate; }
+        .anim-stuck-bar { animation: bfFadePulse 1s ease-in-out infinite alternate; }
+
+        .anim-step-forward { animation: bfStepFwd 2.2s ease-in-out infinite; }
+        @keyframes bfStepFwd {
+          0%, 15% { transform: translateX(-16px); }
+          60%, 88% { transform: translateX(22px); }
+          100% { transform: translateX(-16px); }
+        }
+        .anim-grow-bar { transform-origin: 24px 27px; animation: bfGrowX 2.2s ease-out infinite; }
+        @keyframes bfGrowX {
+          0% { transform: scaleX(0.12); }
+          70%, 100% { transform: scaleX(1); }
+        }
+        .anim-stack-1 { animation: bfStackIn 2.8s ease-out infinite; }
+        .anim-stack-2 { animation: bfStackIn2 2.8s ease-out infinite; }
+        .anim-stack-3 { animation: bfStackIn3 2.8s ease-out infinite; }
+        @keyframes bfStackIn {
+          0% { transform: translateY(-20px); opacity: 0; }
+          20%, 92% { transform: translateY(0); opacity: 1; }
+          100% { transform: translateY(0); opacity: 0; }
+        }
+        @keyframes bfStackIn2 {
+          0%, 22% { transform: translateY(-24px); opacity: 0; }
+          44%, 92% { transform: translateY(0); opacity: 1; }
+          100% { transform: translateY(0); opacity: 0; }
+        }
+        @keyframes bfStackIn3 {
+          0%, 48% { transform: translateY(-28px); opacity: 0; }
+          68%, 92% { transform: translateY(0); opacity: 1; }
+          100% { transform: translateY(0); opacity: 0; }
+        }
+        .anim-happy-bob { animation: bfHappyBob 1.1s ease-in-out infinite alternate; }
+        @keyframes bfHappyBob {
+          from { transform: translateY(0); }
+          to { transform: translateY(-6px); }
+        }
+        .anim-sparkle { animation: bfFadePulse 0.9s ease-in-out infinite alternate; }
+        .anim-sparkle-2 { animation: bfFadePulse 0.9s ease-in-out 0.45s infinite alternate; }
+
         @media (max-width: 640px) {
           #bf-root { padding: max(62px, calc(env(safe-area-inset-top) + 54px)) 10px 28px; }
           .bf-card { padding: 16px 14px; border-radius: 22px; }
-          .bf-hero-duo, .bf-meters, .bf-tips-grid { grid-template-columns: 1fr; }
-          .bf-compare-grid { grid-template-columns: 80px 1fr 1fr; gap: 6px; }
-          .bf-topic-cell { font-size: 12px; padding: 8px 4px; }
-          .bf-flip-cell { font-size: 12.5px; padding: 8px 6px; min-height: 54px; }
+          .bf-hero-duo, .bf-takeaway-grid, .bf-scene-tabs { grid-template-columns: 1fr; }
         }
       </style>
       <div class="bf-wrap">
@@ -499,42 +682,22 @@ export function mount(container, ctx) {
   const stageEl = container.querySelector('#bf-stage');
 
   function go(nextStep) {
-    clearAllTimers();
     ctx.clearExitHint?.();
     step = nextStep;
-    if (step === 'dopamine') {
-      dopaClicks = 0;
-      dopaLevel = 0;
-      focusBattery = 100;
-      dopaHistory = [0];
-      dopaPeak = 0;
-      dopaPingText = '';
-      startDopaDecay();
-    } else if (step === 'focus') {
-      starsDone = 0;
-      streak = 0;
-      distractedCount = 0;
-      focusCompleted = false;
-      focusFeedback = '';
-      activeDistraction = null;
-      focusStartAt = Date.now();
-      moveStar();
-      scheduleDistraction();
-    } else if (step === 'quiz') {
+    if (step === 'quiz') {
       quizIdx = 0;
       quizPicked = null;
-      quizScore = 0;
+      score = 0;
     }
     render();
   }
 
   function renderStepper() {
     const items = [
-      { id: 'intro', label: '開場' },
-      { id: 'dopamine', label: '1. 快感陷阱' },
-      { id: 'focus', label: '2. 專注挑戰' },
-      { id: 'compare', label: '3. 翻牌比較' },
-      { id: 'quiz', label: '4. 小測驗' }
+      { id: 'intro', label: '開場介紹' },
+      { id: 'dopa_anim', label: '1. 多巴胺太多（動畫）' },
+      { id: 'endo_anim', label: '2. 腦內啡影響（動畫）' },
+      { id: 'quiz', label: '3. 怎麼戒＆培養（測驗）' }
     ];
     const order = items.map((i) => i.id);
     const curIdx = step === 'result' ? order.length : order.indexOf(step);
@@ -551,406 +714,136 @@ export function mount(container, ctx) {
     });
   }
 
-  function buildDopaCurveSVG() {
-    const pts = dopaHistory.slice(-24);
-    const w = 320;
-    const h = 76;
-    const stepX = pts.length > 1 ? w / (pts.length - 1) : w;
-    const d = pts.map((v, i) => `${i === 0 ? 'M' : 'L'} ${(i * stepX).toFixed(1)} ${(h - 6 - (v / 100) * (h - 14)).toFixed(1)}`).join(' ');
-    return `
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;display:block;">
-        <line x1="0" y1="${h - 6}" x2="${w}" y2="${h - 6}" stroke="#DFD2BE" stroke-width="2" />
-        <path d="${d}" fill="none" stroke="#F0583F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    `;
-  }
-
-  function buildComparisonSVG() {
-    return `
-      <svg viewBox="0 0 360 110" style="width:100%;height:110px;display:block;">
-        <line x1="12" y1="94" x2="348" y2="94" stroke="#DFD2BE" stroke-width="2" />
-        <path d="M 12 90 L 34 22 L 52 88 L 78 36 L 96 89 L 126 52 L 144 90 L 180 66 L 198 91 L 240 74 L 258 92 L 310 80 L 330 92"
-              fill="none" stroke="#F0583F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M 12 90 C 58 90, 92 86, 128 62 C 165 36, 210 24, 344 26"
-              fill="none" stroke="#2BA57D" stroke-width="4" stroke-linecap="round" />
-        <text x="20" y="16" fill="#D44830" font-size="12" font-weight="900">⚡ 多巴胺：急升急降、越滑越弱</text>
-        <text x="190" y="16" fill="#1F7A5B" font-size="12" font-weight="900">🌈 腦內啡：慢慢上升、撐超久！</text>
-      </svg>
-    `;
-  }
-
-  function startDopaDecay() {
-    clearInterval(dopaTimer);
-    dopaTimer = setInterval(() => {
-      if (destroyed || step !== 'dopamine') return;
-      if (dopaLevel > 0) {
-        dopaLevel = Math.max(0, dopaLevel - 7);
-        dopaHistory.push(dopaLevel);
-        updateDopaDOM();
-      }
-    }, 180);
-  }
-
-  function updateDopaDOM() {
-    const dopaFill = stageEl.querySelector('#bf-dopa-fill');
-    const dopaVal = stageEl.querySelector('#bf-dopa-val');
-    const batFill = stageEl.querySelector('#bf-bat-fill');
-    const batVal = stageEl.querySelector('#bf-bat-val');
-    const chartEl = stageEl.querySelector('#bf-dopa-chart');
-    if (dopaFill) dopaFill.style.width = `${Math.round(dopaLevel)}%`;
-    if (dopaVal) dopaVal.textContent = `${Math.round(dopaLevel)}%`;
-    if (batFill) {
-      batFill.style.width = `${Math.round(focusBattery)}%`;
-      batFill.style.background = focusBattery > 40 ? 'linear-gradient(90deg,#4FD1A5,#2BA57D)' : 'linear-gradient(90deg,#FFB347,#F0583F)';
-    }
-    if (batVal) batVal.textContent = `${Math.round(focusBattery)}%`;
-    if (chartEl) chartEl.innerHTML = buildDopaCurveSVG();
-  }
-
-  function moveStar() {
-    const x = 18 + Math.random() * 64;
-    const y = 24 + Math.random() * 54;
-    starPos = { x, y };
-  }
-
-  function scheduleDistraction() {
-    clearTimeout(distrTimer);
-    if (destroyed || step !== 'focus' || focusCompleted) return;
-    const delay = 1400 + Math.random() * 1100;
-    distrTimer = setTimeout(() => {
-      if (destroyed || step !== 'focus' || focusCompleted) return;
-      let dx = 18 + Math.random() * 64;
-      let dy = 22 + Math.random() * 58;
-      if (Math.hypot(dx - starPos.x, dy - starPos.y) < 22) {
-        dx = starPos.x > 50 ? 22 : 78;
-        dy = starPos.y > 50 ? 28 : 74;
-      }
-      activeDistraction = {
-        id: nextDistrId++,
-        label: DISTRACTIONS[Math.floor(Math.random() * DISTRACTIONS.length)],
-        x: dx,
-        y: dy
-      };
-      renderFocusArena();
-      clearTimeout(distrRemoveTimer);
-      distrRemoveTimer = setTimeout(() => {
-        if (destroyed || step !== 'focus') return;
-        activeDistraction = null;
-        renderFocusArena();
-        scheduleDistraction();
-      }, 2600);
-    }, delay);
-  }
-
-  function renderFocusArena() {
-    const arena = stageEl.querySelector('#bf-arena');
-    if (!arena || focusCompleted) return;
-    arena.innerHTML = `
-      <button id="bf-star-btn" class="bf-star-btn" type="button" style="left:${starPos.x}%;top:${starPos.y}%;">
-        <span>⭐</span>
-        <span class="bf-star-sub">${starsDone + 1}/${STAR_GOAL}</span>
-      </button>
-      ${activeDistraction ? `
-        <button id="bf-distr-btn" class="bf-distr-btn" type="button" style="left:${activeDistraction.x}%;top:${activeDistraction.y}%;">
-          ${activeDistraction.label}
-        </button>
-      ` : ''}
-    `;
-
-    arena.querySelector('#bf-star-btn').addEventListener('click', () => {
-      starsDone += 1;
-      streak += 1;
-      score += 12;
-      ctx.sound.pop();
-      if (starsDone >= STAR_GOAL) {
-        focusCompleted = true;
-        clearTimeout(distrTimer);
-        clearTimeout(distrRemoveTimer);
-        activeDistraction = null;
-        focusElapsed = Math.max(1, Math.round((Date.now() - focusStartAt) / 1000));
-        score += Math.max(10, 60 - distractedCount * 15);
-        ctx.sound.firework();
-        ctx.scorePop?.('腦內啡爆發！✨', { sub: `專注完成！${focusElapsed} 秒達成`, theme: 'gold', duration: 2200 });
-        render();
-        return;
-      }
-      moveStar();
-      const voice = INNER_VOICES[Math.min(starsDone, INNER_VOICES.length - 1)];
-      focusFeedback = `✨ +1 專注力！「${voice}」`;
-      const progEl = stageEl.querySelector('#bf-focus-prog');
-      const fillEl = stageEl.querySelector('#bf-focus-fill');
-      const fbEl = stageEl.querySelector('#bf-focus-fb');
-      if (progEl) progEl.textContent = `${starsDone} / ${STAR_GOAL}`;
-      if (fillEl) fillEl.style.width = `${(starsDone / STAR_GOAL) * 100}%`;
-      if (fbEl) fbEl.textContent = focusFeedback;
-      renderFocusArena();
-    });
-
-    const dBtn = arena.querySelector('#bf-distr-btn');
-    if (dBtn) {
-      dBtn.addEventListener('click', () => {
-        distractedCount += 1;
-        streak = 0;
-        if (starsDone > 0) starsDone -= 1;
-        activeDistraction = null;
-        clearTimeout(distrRemoveTimer);
-        ctx.sound.gameOver();
-        ctx.scorePop?.('被拐走了！+15 快爽', { sub: '但專注被打斷，退回 1 顆星星！', theme: 'coral', duration: 1500 });
-        arena.classList.remove('is-shake');
-        void arena.offsetWidth;
-        arena.classList.add('is-shake');
-        focusFeedback = '📱 唉呀！多巴胺爽了一下，但專注進度退回 1 顆囉！';
-        const progEl = stageEl.querySelector('#bf-focus-prog');
-        const fillEl = stageEl.querySelector('#bf-focus-fill');
-        const fbEl = stageEl.querySelector('#bf-focus-fb');
-        if (progEl) progEl.textContent = `${starsDone} / ${STAR_GOAL}`;
-        if (fillEl) fillEl.style.width = `${(starsDone / STAR_GOAL) * 100}%`;
-        if (fbEl) fbEl.textContent = focusFeedback;
-        renderFocusArena();
-        scheduleDistraction();
-      });
-    }
-  }
-
   function render() {
     renderStepper();
 
     if (step === 'intro') {
       stageEl.innerHTML = `
         <div class="bf-card">
-          <h2 class="bf-title">🧠 多巴胺 vs 腦內啡<br/>為什麼要培養專注度？</h2>
-          <p class="bf-sub">不用死背名詞！用滑鼠親手按 1 分鐘，<br/>立刻感受「快爽」跟「真滿足」的差別！</p>
+          <h2 class="bf-title">🧠 多巴胺 vs 腦內啡<br/>學生與未來新鮮人都要懂的專注力</h2>
+          <p class="bf-sub">透過可愛小動畫，看看這兩種物質怎麼影響你<b>寫考卷、做報告、練球</b>，還有<b>未來上班</b>！</p>
           <div class="bf-hero-duo">
             <div class="bf-duo-box bf-duo-dopa">
-              <div style="font-size:44px;line-height:1;">⚡</div>
-              <div style="font-size:18px;font-weight:900;color:#C94A2F;">多巴胺</div>
-              <div style="font-size:13.5px;font-weight:700;color:#7A3A2C;">秒爽、刺激、想一直再滑一下</div>
+              <div style="font-size:40px;line-height:1;">⚡</div>
+              <div style="font-size:18px;font-weight:700;color:#C94A2F;">多巴胺（快爽）</div>
+              <ul class="bf-duo-list" style="color:#7A3A2C;">
+                <li>• 滑手機、零食、通知</li>
+                <li>• 來得快、去得也快</li>
+                <li>• 太多會讓人容易放棄、遇難就跑</li>
+              </ul>
             </div>
             <div class="bf-duo-box bf-duo-endo">
-              <div style="font-size:44px;line-height:1;">🌈</div>
-              <div style="font-size:18px;font-weight:900;color:#1F7A5B;">腦內啡</div>
-              <div style="font-size:13.5px;font-weight:700;color:#245E4A;">先小累、完成後又久又踏實</div>
+              <div style="font-size:40px;line-height:1;">🌈</div>
+              <div style="font-size:18px;font-weight:700;color:#1F7A5B;">腦內啡（慢爽）</div>
+              <ul class="bf-duo-list" style="color:#245E4A;">
+                <li>• 專注完成、解題、運動流汗</li>
+                <li>• 先小辛苦，完成後撐超久</li>
+                <li>• 讓人好好面對問題、做複雜的事</li>
+              </ul>
             </div>
           </div>
           <div class="bf-btn-row" style="margin-top:4px;">
-            <button id="bf-start" type="button" class="bf-btn bf-btn-coral" style="font-size:19px;padding:15px 30px;">▶ 開始大腦實驗！</button>
-            <button id="bf-jump-cmp" type="button" class="bf-btn bf-btn-cream">⚖️ 直接看翻牌比較表</button>
+            <button id="bf-start" type="button" class="bf-btn bf-btn-coral" style="font-size:19px;padding:14px 30px;">▶ 開始看動畫劇場！</button>
+            <button id="bf-skip-quiz" type="button" class="bf-btn bf-btn-cream">📝 直接做選擇題</button>
           </div>
         </div>
       `;
-      stageEl.querySelector('#bf-start').addEventListener('click', () => {
-        ctx.sound.click();
-        score = 0;
-        go('dopamine');
-      });
-      stageEl.querySelector('#bf-jump-cmp').addEventListener('click', () => {
-        ctx.sound.click();
-        go('compare');
-      });
+      stageEl.querySelector('#bf-start').addEventListener('click', () => { ctx.sound.click(); dopaSceneIdx = 0; go('dopa_anim'); });
+      stageEl.querySelector('#bf-skip-quiz').addEventListener('click', () => { ctx.sound.click(); go('quiz'); });
       return;
     }
 
-    if (step === 'dopamine') {
-      const canAdvance = dopaClicks >= 5;
+    if (step === 'dopa_anim') {
+      const sc = DOPA_SCENES[dopaSceneIdx];
       stageEl.innerHTML = `
         <div class="bf-card">
-          <h2 class="bf-title">⚡ 關卡 1：快感陷阱實驗</h2>
-          <p class="bf-sub">先狂點下面這顆「滑短影音」，看看你的爽感跟專注力發生什麼事！</p>
-          <div class="bf-meters">
-            <div class="bf-meter-box">
-              <div class="bf-meter-top">
-                <span style="color:#C94A2F;">⚡ 當下爽感（多巴胺）</span>
-                <span id="bf-dopa-val">${Math.round(dopaLevel)}%</span>
-              </div>
-              <div class="bf-bar-bg">
-                <div id="bf-dopa-fill" class="bf-bar-fill" style="width:${Math.round(dopaLevel)}%;background:linear-gradient(90deg,#FFB399,#F0583F);"></div>
-              </div>
-            </div>
-            <div class="bf-meter-box">
-              <div class="bf-meter-top">
-                <span style="color:#1F7A5B;">🔋 專注力電量</span>
-                <span id="bf-bat-val">${Math.round(focusBattery)}%</span>
-              </div>
-              <div class="bf-bar-bg">
-                <div id="bf-bat-fill" class="bf-bar-fill" style="width:${Math.round(focusBattery)}%;background:linear-gradient(90deg,#4FD1A5,#2BA57D);"></div>
-              </div>
-            </div>
+          <div style="text-align:center;font-size:13px;font-weight:700;color:#C94A2F;">🔴 動畫劇場 1：${sc.tag}</div>
+          <h2 class="bf-title">⚡ 多巴胺太多：${sc.title}</h2>
+          <div class="bf-scene-tabs">
+            ${DOPA_SCENES.map((item, i) => `
+              <button type="button" class="bf-tab-btn ${i === dopaSceneIdx ? 'is-dopa-active' : ''}" data-ds="${i}">
+                幕 ${i + 1}｜${item.title}
+              </button>
+            `).join('')}
           </div>
-
-          <button id="bf-swipe" type="button" class="bf-swipe-btn">
-            📱 再滑一下短影音！（已滑 ${dopaClicks} 次）
-          </button>
-          <div id="bf-ping" class="bf-ping">${dopaPingText}</div>
-
-          <div class="bf-chart-box">
-            <div style="font-size:12.5px;font-weight:800;color:#6E6257;margin-bottom:4px;">📈 多巴胺即時曲線（注意它有多快掉下來！）</div>
-            <div id="bf-dopa-chart">${buildDopaCurveSVG()}</div>
+          <div class="bf-scene-box" data-ak="${animKey}">
+            ${renderDopaSceneSVG(sc.id)}
           </div>
-
-          ${dopaClicks >= 5 ? `
-            <div style="background:#FFF6D6;border:2px solid #F2C55C;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:800;color:#7A4B00;text-align:center;">
-              💡 發現了嗎？越後面加的爽感越少（耐受度變高），但專注力已經掉光光了！
-            </div>
-          ` : ''}
-
+          <div class="bf-caption">${sc.caption}</div>
           <div class="bf-btn-row">
-            <button id="bf-to-focus" type="button" class="bf-btn ${canAdvance ? 'bf-btn-mint' : 'bf-btn-cream'}">
-              ${canAdvance ? '🧠 換成「專心模式」試試！→' : `再滑 ${Math.max(1, 5 - dopaClicks)} 次看看變化（或直接下一步 →）`}
-            </button>
+            <button id="bf-replay" type="button" class="bf-btn bf-btn-cream">🔄 重播這幕</button>
+            ${dopaSceneIdx + 1 < DOPA_SCENES.length
+              ? `<button id="bf-next-sc" type="button" class="bf-btn bf-btn-coral">看下一幕 →</button>`
+              : `<button id="bf-to-endo" type="button" class="bf-btn bf-btn-mint">🌈 換看「腦內啡影響」動畫！→</button>`}
           </div>
         </div>
       `;
-
-      stageEl.querySelector('#bf-swipe').addEventListener('click', () => {
-        dopaClicks += 1;
-        const gains = [30, 22, 15, 9, 6, 4, 3];
-        const gain = gains[Math.min(dopaClicks - 1, gains.length - 1)];
-        dopaLevel = Math.min(100, Math.max(dopaLevel, 18) + gain * 1.45);
-        dopaPeak = Math.max(dopaPeak, dopaLevel);
-        focusBattery = Math.max(8, focusBattery - (dopaClicks <= 5 ? 16 : 8));
-        dopaHistory.push(dopaLevel);
-        dopaPingText = `🔔 ${PINGS[(dopaClicks - 1) % PINGS.length]}（這次只爽 +${gain}…）`;
-        ctx.sound.pop();
-        ctx.scorePop?.(`多巴胺 +${gain}`, {
-          sub: dopaClicks >= 4 ? '越按越無感，快退掉了…' : '好爽！可是馬上又要掉囉',
-          theme: dopaClicks >= 4 ? 'coral' : 'gold',
-          duration: 950
-        });
-        render();
-      });
-
-      stageEl.querySelector('#bf-to-focus').addEventListener('click', () => {
-        ctx.sound.click();
-        go('focus');
-      });
-      return;
-    }
-
-    if (step === 'focus') {
-      if (focusCompleted) {
-        stageEl.innerHTML = `
-          <div class="bf-card">
-            <h2 class="bf-title">🎉 腦內啡爆發！你跨過門檻了！</h2>
-            <p class="bf-sub">完成時間 <b>${focusElapsed} 秒</b> · 被誘惑拐走 <b>${distractedCount} 次</b><br/>剛開始有點累，但完成後是不是踏實很多？</p>
-            <div class="bf-chart-box">
-              ${buildComparisonSVG()}
-            </div>
-            <div class="bf-hero-duo">
-              <div class="bf-duo-box bf-duo-dopa">
-                <div style="font-size:14px;font-weight:900;color:#C94A2F;">剛剛滑短影音</div>
-                <div style="font-size:20px;font-weight:900;color:#B83A25;">爽 1 秒就空虛</div>
-              </div>
-              <div class="bf-duo-box bf-duo-endo">
-                <div style="font-size:14px;font-weight:900;color:#1F7A5B;">現在專心完成</div>
-                <div style="font-size:20px;font-weight:900;color:#1A6E53;">踏實滿足撐超久</div>
-              </div>
-            </div>
-            <div class="bf-btn-row">
-              <button id="bf-to-cmp" type="button" class="bf-btn bf-btn-coral">⚖️ 看「多巴胺 vs 腦內啡」翻牌整理 →</button>
-            </div>
-          </div>
-        `;
-        stageEl.querySelector('#bf-to-cmp').addEventListener('click', () => {
-          ctx.sound.click();
-          go('compare');
-        });
-        return;
-      }
-
-      stageEl.innerHTML = `
-        <div class="bf-card">
-          <h2 class="bf-title">🎯 關卡 2：專注力挑戰</h2>
-          <p class="bf-sub"><b>只點黃色星星 ⭐</b>（點滿 ${STAR_GOAL} 顆），千萬別被紅色的誘惑泡泡拐走！</p>
-          <div class="bf-meter-box">
-            <div class="bf-meter-top">
-              <span style="color:#1F7A5B;">⭐ 專注進度</span>
-              <span id="bf-focus-prog">${starsDone} / ${STAR_GOAL}</span>
-            </div>
-            <div class="bf-bar-bg">
-              <div id="bf-focus-fill" class="bf-bar-fill" style="width:${(starsDone / STAR_GOAL) * 100}%;background:linear-gradient(90deg,#4FD1A5,#2BA57D);"></div>
-            </div>
-          </div>
-          <div id="bf-arena" class="bf-arena"></div>
-          <div id="bf-focus-fb" style="min-height:24px;text-align:center;font-size:14px;font-weight:800;color:#2C6E58;">
-            ${focusFeedback || `「${INNER_VOICES[0]}」`}
-          </div>
-        </div>
-      `;
-      renderFocusArena();
-      return;
-    }
-
-    if (step === 'compare') {
-      const totalCards = COMPARE_ROWS.length * 2;
-      stageEl.innerHTML = `
-        <div class="bf-card">
-          <h2 class="bf-title">⚖️ 關卡 3：秒懂比較實驗室</h2>
-          <p class="bf-sub">點一下卡片就可以翻開答案！（已翻開 ${flipped.size} / ${totalCards} 張）</p>
-          <div class="bf-compare-grid">
-            <div class="bf-ch-head" style="background:#F3ECE0;color:#5A4E42;">項目</div>
-            <div class="bf-ch-head" style="background:#FFE5DA;color:#B83E26;">⚡ 多巴胺（快爽）</div>
-            <div class="bf-ch-head" style="background:#D8F5EA;color:#1A6E53;">🌈 腦內啡（慢爽）</div>
-            ${COMPARE_ROWS.map((row, idx) => {
-              const dk = `d-${idx}`;
-              const ek = `e-${idx}`;
-              const dOpen = flipped.has(dk);
-              const eOpen = flipped.has(ek);
-              return `
-                <div class="bf-topic-cell"><span>${row.emoji}</span><span>${row.topic}</span></div>
-                <button type="button" class="bf-flip-cell bf-flip-dopa ${dOpen ? 'is-open' : 'is-hidden'}" data-flip="${dk}">
-                  ${dOpen ? row.dopa : '？點我揭曉'}
-                </button>
-                <button type="button" class="bf-flip-cell bf-flip-endo ${eOpen ? 'is-open' : 'is-hidden'}" data-flip="${ek}">
-                  ${eOpen ? row.endo : '？點我揭曉'}
-                </button>
-              `;
-            }).join('')}
-          </div>
-          <div class="bf-btn-row">
-            <button id="bf-open-all" type="button" class="bf-btn bf-btn-cream">✨ 全部翻開</button>
-            <button id="bf-close-all" type="button" class="bf-btn bf-btn-cream">🔄 全部蓋上</button>
-            <button id="bf-to-quiz" type="button" class="bf-btn bf-btn-coral">📝 挑戰 3 題小測驗 →</button>
-          </div>
-        </div>
-      `;
-      stageEl.querySelectorAll('[data-flip]').forEach((b) => {
+      stageEl.querySelectorAll('[data-ds]').forEach((b) => {
         b.addEventListener('click', () => {
-          const k = b.dataset.flip;
-          if (flipped.has(k)) flipped.delete(k);
-          else flipped.add(k);
-          ctx.sound.pop();
+          ctx.sound.click();
+          dopaSceneIdx = Number(b.dataset.ds);
+          animKey += 1;
           render();
         });
       });
-      stageEl.querySelector('#bf-open-all').addEventListener('click', () => {
-        COMPARE_ROWS.forEach((_, idx) => {
-          flipped.add(`d-${idx}`);
-          flipped.add(`e-${idx}`);
+      stageEl.querySelector('#bf-replay').addEventListener('click', () => { ctx.sound.click(); animKey += 1; render(); });
+      stageEl.querySelector('#bf-next-sc')?.addEventListener('click', () => { ctx.sound.click(); dopaSceneIdx += 1; animKey += 1; render(); });
+      stageEl.querySelector('#bf-to-endo')?.addEventListener('click', () => { ctx.sound.click(); endoSceneIdx = 0; go('endo_anim'); });
+      return;
+    }
+
+    if (step === 'endo_anim') {
+      const sc = ENDO_SCENES[endoSceneIdx];
+      stageEl.innerHTML = `
+        <div class="bf-card">
+          <div style="text-align:center;font-size:13px;font-weight:700;color:#1F7A5B;">🟢 動畫劇場 2：${sc.tag}</div>
+          <h2 class="bf-title">🌈 腦內啡影響：${sc.title}</h2>
+          <div class="bf-scene-tabs">
+            ${ENDO_SCENES.map((item, i) => `
+              <button type="button" class="bf-tab-btn ${i === endoSceneIdx ? 'is-endo-active' : ''}" data-es="${i}">
+                幕 ${i + 1}｜${item.title}
+              </button>
+            `).join('')}
+          </div>
+          <div class="bf-scene-box" data-ak="${animKey}">
+            ${renderEndoSceneSVG(sc.id)}
+          </div>
+          <div class="bf-caption" style="background:#EEFBF4;border-color:#8CD4B4;color:#175C44;">${sc.caption}</div>
+          <div class="bf-chart-box">${buildComparisonSVG()}</div>
+          <div class="bf-btn-row">
+            <button id="bf-replay-e" type="button" class="bf-btn bf-btn-cream">🔄 重播這幕</button>
+            ${endoSceneIdx + 1 < ENDO_SCENES.length
+              ? `<button id="bf-next-es" type="button" class="bf-btn bf-btn-mint">看下一幕 →</button>`
+              : `<button id="bf-to-quiz" type="button" class="bf-btn bf-btn-coral">📝 挑戰「怎麼戒＆培養」選擇題 →</button>`}
+          </div>
+        </div>
+      `;
+      stageEl.querySelectorAll('[data-es]').forEach((b) => {
+        b.addEventListener('click', () => {
+          ctx.sound.click();
+          endoSceneIdx = Number(b.dataset.es);
+          animKey += 1;
+          render();
         });
-        ctx.sound.click();
-        render();
       });
-      stageEl.querySelector('#bf-close-all').addEventListener('click', () => {
-        flipped.clear();
-        ctx.sound.click();
-        render();
-      });
-      stageEl.querySelector('#bf-to-quiz').addEventListener('click', () => {
-        ctx.sound.click();
-        go('quiz');
-      });
+      stageEl.querySelector('#bf-replay-e').addEventListener('click', () => { ctx.sound.click(); animKey += 1; render(); });
+      stageEl.querySelector('#bf-next-es')?.addEventListener('click', () => { ctx.sound.click(); endoSceneIdx += 1; animKey += 1; render(); });
+      stageEl.querySelector('#bf-to-quiz')?.addEventListener('click', () => { ctx.sound.click(); go('quiz'); });
       return;
     }
 
     if (step === 'quiz') {
       const q = QUIZ_ITEMS[quizIdx];
+      const isQuit = q.group.includes('戒掉');
       stageEl.innerHTML = `
         <div class="bf-card">
-          <div style="text-align:center;font-size:13.5px;font-weight:900;color:#2BA57D;">
-            📝 關卡 4：日常專注小測驗（第 ${quizIdx + 1} / ${QUIZ_ITEMS.length} 題）
+          <div class="bf-quiz-meta">
+            <span class="bf-tag" style="background:${isQuit ? '#FFE6DC' : '#DDF7EC'};color:${isQuit ? '#B83E26' : '#175C44'};">${q.group}</span>
+            <span class="bf-tag" style="background:#F3ECE0;color:#5A4E42;">${q.who}</span>
+            <span class="bf-tag" style="background:#FFF6D6;color:#7A4B00;">第 ${quizIdx + 1} / ${QUIZ_ITEMS.length} 題</span>
           </div>
-          <h2 class="bf-title" style="font-size:clamp(19px,2.7vw,24px);">${q.q}</h2>
-          <div style="display:flex;flex-direction:column;gap:10px;">
+          <h2 class="bf-title" style="font-size:clamp(19px,2.5vw,23px);">${q.q}</h2>
+          <div style="display:flex;flex-direction:column;gap:9px;">
             ${q.opts.map((o, i) => {
               let cls = '';
               if (quizPicked !== null) {
@@ -961,12 +854,12 @@ export function mount(container, ctx) {
             }).join('')}
           </div>
           ${quizPicked !== null ? `
-            <div style="padding:12px 14px;border-radius:16px;background:${q.opts[quizPicked].ok ? '#E4F8EF' : '#FFF4EC'};border:2px solid ${q.opts[quizPicked].ok ? '#5BC59D' : '#F2997E'};font-size:14.5px;font-weight:800;color:#3A322C;text-align:center;">
+            <div style="padding:12px 14px;border-radius:16px;background:${q.opts[quizPicked].ok ? '#E4F8EF' : '#FFF4EC'};border:2px solid ${q.opts[quizPicked].ok ? '#5BC59D' : '#F2997E'};font-size:14.5px;font-weight:700;color:#3A322C;text-align:center;">
               ${q.opts[quizPicked].ok ? '✅ 答對囉！' : '💡 小提醒：'} ${q.opts[quizPicked].msg}
             </div>
             <div class="bf-btn-row">
               <button id="bf-q-next" type="button" class="bf-btn bf-btn-coral">
-                ${quizIdx + 1 < QUIZ_ITEMS.length ? '下一題 →' : '看我的實驗結果！👑'}
+                ${quizIdx + 1 < QUIZ_ITEMS.length ? '下一題 →' : '看我的總結行動卡！👑'}
               </button>
             </div>
           ` : ''}
@@ -978,10 +871,10 @@ export function mount(container, ctx) {
           const idx = Number(b.dataset.qopt);
           quizPicked = idx;
           const opt = q.opts[idx];
-          quizScore += opt.pts;
+          score += opt.pts;
           if (opt.ok) {
             ctx.sound.win();
-            ctx.scorePop?.(`+${opt.pts} 分！✨`, { sub: '專注觀念超清楚！', theme: 'mint', duration: 1100 });
+            ctx.scorePop?.(`+${opt.pts} 分！✨`, { sub: '這招對學生＆新鮮人都超有用！', theme: 'mint', duration: 1100 });
           } else {
             ctx.sound.click();
           }
@@ -995,12 +888,10 @@ export function mount(container, ctx) {
           quizPicked = null;
           render();
         } else {
-          const totalScore = Math.max(quizScore, score + quizScore);
-          score = totalScore;
           const bestPrev = ctx.getBest(0) || 0;
-          if (totalScore > bestPrev) ctx.setBest(totalScore);
+          if (score > bestPrev) ctx.setBest(score);
           ctx.sound.firework();
-          ctx.showExitHint?.('▲ 實驗完成！點這裡回大廳');
+          ctx.showExitHint?.('▲ 結束了！點這裡回大廳');
           step = 'result';
           render();
         }
@@ -1009,61 +900,47 @@ export function mount(container, ctx) {
     }
 
     if (step === 'result') {
-      const badge = score >= 260 ? '🏆 專注力大師' : score >= 170 ? '🌟 腦內啡玩家' : '🌱 專注力萌新';
+      const badge = score >= 150 ? '🏆 專注力大師' : score >= 100 ? '🌟 腦內啡玩家' : '🌱 專注力萌新';
       stageEl.innerHTML = `
         <div class="bf-card">
-          <div style="text-align:center;font-size:48px;line-height:1;">🎆</div>
+          <div style="text-align:center;font-size:44px;line-height:1;">🎆</div>
           <h2 class="bf-title">${badge}</h2>
-          <p class="bf-sub">本次專注實驗總分：<b style="font-size:24px;color:#E85A42;">${score} 分</b></p>
-          <div class="bf-chart-box">
-            ${buildComparisonSVG()}
-          </div>
-          <div style="font-size:15px;font-weight:900;color:#1F7A5B;text-align:center;">
-            🌱 培養專注度的 3 個超簡單小步
-          </div>
-          <div class="bf-tips-grid">
-            <div class="bf-tip-card">
-              <div style="font-size:24px;margin-bottom:4px;">⏱️</div>
-              <b>先啟動 5 分鐘</b><br/>不用一次讀 1 小時，先撐過開頭門檻就好！
+          <p class="bf-sub">測驗總分：<b style="font-size:24px;color:#E85A42;">${score} 分</b>（滿分 180 分）</p>
+          <div class="bf-chart-box">${buildComparisonSVG()}</div>
+          <div class="bf-takeaway-grid">
+            <div class="bf-duo-box bf-duo-dopa" style="text-align:left;align-items:flex-start;">
+              <div style="font-size:15.5px;font-weight:700;color:#C94A2F;">🚫 戒掉過量多巴胺 3 招</div>
+              <ul class="bf-duo-list" style="color:#6A3022;">
+                <li>1. 手機放遠，增加「滑一下」的難度</li>
+                <li>2. 看影片前先設鬧鐘，響了就起身</li>
+                <li>3. 空白頁面先寫 3 行，不給大腦逃跑機會</li>
+              </ul>
             </div>
-            <div class="bf-tip-card">
-              <div style="font-size:24px;margin-bottom:4px;">📵</div>
-              <b>手機放遠一點</b><br/>眼不見為淨，減少通知偷走專注電量！
-            </div>
-            <div class="bf-tip-card">
-              <div style="font-size:24px;margin-bottom:4px;">🍨</div>
-              <b>順序反過來</b><br/>先專心拿腦內啡，再把滑手機當獎勵！
+            <div class="bf-duo-box bf-duo-endo" style="text-align:left;align-items:flex-start;">
+              <div style="font-size:15.5px;font-weight:700;color:#1F7A5B;">🌱 培養腦內啡 3 招</div>
+              <ul class="bf-duo-list" style="color:#1E5442;">
+                <li>1. 把複雜報告／專案拆成小步驟打勾 ✓</li>
+                <li>2. 卡關時當成正常門檻，撐過前 5 分鐘</li>
+                <li>3. 固定運動流汗，先完成小事再獎勵自己</li>
+              </ul>
             </div>
           </div>
           <div class="bf-btn-row" style="margin-top:4px;">
-            <button id="bf-again" type="button" class="bf-btn bf-btn-coral">↻ 再玩一次</button>
-            <button id="bf-review" type="button" class="bf-btn bf-btn-cream">⚖️ 重看比較表</button>
+            <button id="bf-again" type="button" class="bf-btn bf-btn-coral">↻ 再看一次動畫</button>
+            <button id="bf-re-quiz" type="button" class="bf-btn bf-btn-cream">📝 重測選擇題</button>
             <button id="bf-exit" type="button" class="bf-btn bf-btn-cream" style="border-color:#FF8A6B;color:#C94A2F;">🏠 回大廳選別款</button>
           </div>
         </div>
       `;
-      stageEl.querySelector('#bf-again').addEventListener('click', () => {
-        ctx.sound.click();
-        score = 0;
-        flipped.clear();
-        go('intro');
-      });
-      stageEl.querySelector('#bf-review').addEventListener('click', () => {
-        ctx.sound.click();
-        go('compare');
-      });
-      stageEl.querySelector('#bf-exit').addEventListener('click', () => {
-        ctx.sound.click();
-        ctx.exitToLobby?.();
-      });
+      stageEl.querySelector('#bf-again').addEventListener('click', () => { ctx.sound.click(); dopaSceneIdx = 0; go('dopa_anim'); });
+      stageEl.querySelector('#bf-re-quiz').addEventListener('click', () => { ctx.sound.click(); go('quiz'); });
+      stageEl.querySelector('#bf-exit').addEventListener('click', () => { ctx.sound.click(); ctx.exitToLobby?.(); });
     }
   }
 
   render();
 
   return () => {
-    destroyed = true;
-    clearAllTimers();
     ctx.clearExitHint?.();
   };
 }

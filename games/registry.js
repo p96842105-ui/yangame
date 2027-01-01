@@ -33,7 +33,7 @@ import * as game2048 from './game-2048/game.js?v=71';
 import * as gameReaction from './game-reaction/game.js?v=71';
 import * as gameMemory from './game-memory/game.js?v=71';
 import * as futureCareer from './future-career/game.js?v=71';
-import * as brainFocus from './brain-focus/game.js?v=71';
+import * as brainFocus from './brain-focus/game.js?v=72';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },
