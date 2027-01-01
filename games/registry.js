@@ -1,6 +1,6 @@
 // ============================================================================
-// Yangame Game Registry — 30 Playable Mouse & Touchscreen Games!
-// 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 17 款單人物理／益智／知識互動小遊戲
+// Yangame Game Registry — 31 Playable Mouse & Touchscreen Games!
+// 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 18 款單人物理／益智／知識互動小遊戲
 // ============================================================================
 
 import * as curlingParty from './curling-party/game.js?v=71';
@@ -34,6 +34,7 @@ import * as gameReaction from './game-reaction/game.js?v=71';
 import * as gameMemory from './game-memory/game.js?v=71';
 import * as futureCareer from './future-career/game.js?v=71';
 import * as brainFocus from './brain-focus/game.js?v=72';
+import * as cogDissonance from './cog-dissonance/game.js?v=73';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },
@@ -82,6 +83,25 @@ export const GAMES = [
     description: '親手按一次秒懂多巴胺快爽與腦內啡慢爽，學會為什麼要培養專注度！',
     bestFormat: (v) => `最高 ${v} 分`,
     module: brainFocus
+  },
+  {
+    id: 'cog-dissonance',
+    title: '認知失調：大腦護航法庭',
+    category: 'puzzle',
+    categoryLabel: '知識互動',
+    stars: '★★★',
+    status: 'playable',
+    featured: true,
+    edgeToEdge: true,
+    coverImg: './assets/cover-cog-dissonance.jpg',
+    bgColor: '#FFF4F7',
+    borderColor: '#F28DAA',
+    footerBg: '#FFF1F5',
+    footerColor: '#A62B4E',
+    emoji: '😎',
+    description: '看看大腦怎麼努力騙自己「不讀書沒關係」！敲破粉紅濾鏡、抓出日常藉口！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    module: cogDissonance
   },
   // === 1–4 Player Turn-Based Party Games ===
   {
