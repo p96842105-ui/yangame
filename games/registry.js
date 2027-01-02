@@ -34,7 +34,7 @@ import * as gameReaction from './game-reaction/game.js?v=71';
 import * as gameMemory from './game-memory/game.js?v=71';
 import * as futureCareer from './future-career/game.js?v=71';
 import * as brainFocus from './brain-focus/game.js?v=72';
-import * as cogDissonance from './cog-dissonance/game.js?v=73';
+import * as cogDissonance from './cog-dissonance/game.js?v=74';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },
