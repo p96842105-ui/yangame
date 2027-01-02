@@ -1,40 +1,7 @@
 // ============================================================================
-// Yangame Game Registry — 31 Playable Mouse & Touchscreen Games!
-// 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 18 款單人物理／益智／知識互動小遊戲
+// Yangame Game Registry — 36 Playable Mouse & Touchscreen Games! (Lazy-loaded for old PCs!)
+// 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 23 款單人物理／動作生存／益智／知識互動小遊戲
 // ============================================================================
-
-import * as curlingParty from './curling-party/game.js?v=75';
-import * as balloonPump from './balloon-pump/game.js?v=71';
-import * as frogJump from './frog-jump/game.js?v=71';
-import * as pancakeStack from './pancake-stack/game.js?v=71';
-import * as dartWheel from './dart-wheel/game.js?v=75';
-import * as cuteDiving from './cute-diving/game.js?v=71';
-import * as candyBowling from './candy-bowling/game.js?v=75';
-import * as puddingSumo from './pudding-sumo/game.js?v=71';
-import * as clawCatcher from './claw-catcher/game.js?v=71';
-import * as creamPiping from './cream-piping/game.js?v=71';
-import * as molePop from './mole-pop/game.js?v=71';
-import * as cakeDraw from './cake-draw/game.js?v=71';
-import * as cornerTap from './corner-tap/game.js?v=71';
-
-import * as ballEat from './ball-eat/game.js?v=71';
-import * as gliderStars from './glider-stars/game.js?v=71';
-import * as miniGolf from './mini-golf/game.js?v=71';
-import * as parabolaToss from './parabola-toss/game.js?v=71';
-import * as candyBilliards from './candy-billiards/game.js?v=71';
-import * as fruitMerge from './fruit-merge/game.js?v=71';
-import * as slingshotBlocks from './slingshot-blocks/game.js?v=71';
-import * as rainbowSled from './rainbow-sled/game.js?v=71';
-import * as candyPinball from './candy-pinball/game.js?v=71';
-import * as drawSlide from './draw-slide/game.js?v=71';
-import * as sweetSlice from './sweet-slice/game.js?v=71';
-import * as bubblePop from './bubble-pop/game.js?v=71';
-import * as game2048 from './game-2048/game.js?v=71';
-import * as gameReaction from './game-reaction/game.js?v=71';
-import * as gameMemory from './game-memory/game.js?v=71';
-import * as futureCareer from './future-career/game.js?v=71';
-import * as brainFocus from './brain-focus/game.js?v=72';
-import * as cogDissonance from './cog-dissonance/game.js?v=74';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部卡牌' },
@@ -63,7 +30,7 @@ export const GAMES = [
     emoji: '🔮',
     description: '輸入 0～100 分抽未來職業！分數越高選擇越多、高薪夢幻職業機率越高，選完還可看機率表！',
     bestFormat: (v) => `圖鑑 ${v}/110`,
-    module: futureCareer
+    loadModule: () => import('./future-career/game.js?v=76')
   },
   {
     id: 'brain-focus',
@@ -82,7 +49,7 @@ export const GAMES = [
     emoji: '🧠',
     description: '親手按一次秒懂多巴胺快爽與腦內啡慢爽，學會為什麼要培養專注度！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: brainFocus
+    loadModule: () => import('./brain-focus/game.js?v=76')
   },
   {
     id: 'cog-dissonance',
@@ -101,8 +68,102 @@ export const GAMES = [
     emoji: '😎',
     description: '看看大腦怎麼努力騙自己「不讀書沒關係」！敲破粉紅濾鏡、抓出日常藉口！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: cogDissonance
+    loadModule: () => import('./cog-dissonance/game.js?v=76')
   },
+  {
+    id: 'candy-snake',
+    title: '糖果貪吃蛇派對',
+    category: 'action',
+    categoryLabel: '動作生存',
+    stars: '★★★',
+    status: 'playable',
+    featured: true,
+    edgeToEdge: true,
+    coverImg: './assets/cover-candy-snake.jpg',
+    bgColor: '#FFF7E8',
+    borderColor: '#6ED4B4',
+    footerBg: '#EBFBF3',
+    footerColor: '#1F7A5B',
+    emoji: '🐛',
+    description: '滑鼠指哪游向哪！吃糖果變超長，撞牆或咬到自己尾巴就爆開！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    loadModule: () => import('./candy-snake/game.js?v=76')
+  },
+  {
+    id: 'meteor-dodge',
+    title: '隕石閃閃躲',
+    category: 'action',
+    categoryLabel: '動作生存',
+    stars: '★★★',
+    status: 'playable',
+    featured: true,
+    edgeToEdge: true,
+    coverImg: './assets/cover-meteor-dodge.jpg',
+    bgColor: '#EDE8FF',
+    borderColor: '#B892F5',
+    footerBg: '#F4EEFF',
+    footerColor: '#6E38A6',
+    emoji: '☄️',
+    description: '移動小星星閃開糖果隕石！擦邊閃過加分，極限走位超刺激！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    loadModule: () => import('./meteor-dodge/game.js?v=76')
+  },
+  {
+    id: 'magnet-rush',
+    title: '磁力吸糖王',
+    category: 'action',
+    categoryLabel: '動作生存',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-magnet-rush.jpg',
+    bgColor: '#FFF4F7',
+    borderColor: '#FF9E82',
+    footerBg: '#FFF0EC',
+    footerColor: '#C94A2F',
+    emoji: '🧲',
+    description: '移動小磁鐵吸糖果金幣！閃開越追越快的紫色小怪，吃閃電吸全場！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    loadModule: () => import('./magnet-rush/game.js?v=76')
+  },
+  {
+    id: 'ocean-dodge',
+    title: '小魚躲大魚',
+    category: 'action',
+    categoryLabel: '動作生存',
+    stars: '★★★',
+    status: 'playable',
+    edgeToEdge: true,
+    coverImg: './assets/cover-ocean-dodge.jpg',
+    bgColor: '#CFF4F2',
+    borderColor: '#67C6CF',
+    footerBg: '#E7F9F8',
+    footerColor: '#1E6F78',
+    emoji: '🐟',
+    description: '游來游去搶吃黃金珍珠！閃開大鯊魚與膨脹河豚，當海底存活王！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    loadModule: () => import('./ocean-dodge/game.js?v=76')
+  },
+  {
+    id: 'ring-escape',
+    title: '彈跳球逃生圈',
+    category: 'action',
+    categoryLabel: '動作生存',
+    stars: '★★★',
+    status: 'playable',
+    featured: true,
+    edgeToEdge: true,
+    coverImg: './assets/cover-ring-escape.jpg',
+    bgColor: '#FCEEF5',
+    borderColor: '#F28FB3',
+    footerBg: '#FFF0F6',
+    footerColor: '#B83B6C',
+    emoji: '🍩',
+    description: '甜點圓盤越縮越小、彈跳軟糖球越來越多！吃薄荷泡泡撐大場地！',
+    bestFormat: (v) => `最高 ${v} 分`,
+    loadModule: () => import('./ring-escape/game.js?v=76')
+  },
+
   // === 1–4 Player Turn-Based Party Games ===
   {
     id: 'curling-party',
@@ -121,7 +182,7 @@ export const GAMES = [
     emoji: '🥌',
     description: '1～4 人輪流滑冰壺搶紅心，還可以直接把對手撞出圈外！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: curlingParty
+    loadModule: () => import('./curling-party/game.js?v=76')
   },
   {
     id: 'balloon-pump',
@@ -140,7 +201,7 @@ export const GAMES = [
     emoji: '🎈',
     description: '按住充氣越脹越高分，放手收分、充爆直接 0 分的心理戰！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: balloonPump
+    loadModule: () => import('./balloon-pump/game.js?v=76')
   },
   {
     id: 'frog-jump',
@@ -158,7 +219,7 @@ export const GAMES = [
     emoji: '🐸',
     description: '按住蓄力、放開起跳！跳中荷葉正中央連擊加倍！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: frogJump
+    loadModule: () => import('./frog-jump/game.js?v=76')
   },
   {
     id: 'pancake-stack',
@@ -176,7 +237,7 @@ export const GAMES = [
     emoji: '🥞',
     description: '一人一口氣無限往上疊！偏掉會切細，只剩一點點或掉下去就換下一位！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: pancakeStack
+    loadModule: () => import('./pancake-stack/game.js?v=76')
   },
   {
     id: 'dart-wheel',
@@ -194,7 +255,7 @@ export const GAMES = [
     emoji: '🎯',
     description: '準心經過紅心時點一下發射，每人 3 鏢拼神射手！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: dartWheel
+    loadModule: () => import('./dart-wheel/game.js?v=76')
   },
   {
     id: 'cute-diving',
@@ -212,7 +273,7 @@ export const GAMES = [
     emoji: '🤿',
     description: '1～4 人輪流跳台！空中按住翻滾、放開筆直壓水花！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: cuteDiving
+    loadModule: () => import('./cute-diving/game.js?v=76')
   },
 
   // === Action & Physics Solo Games (100% Mouse/Touch!) ===
@@ -233,7 +294,7 @@ export const GAMES = [
     emoji: '🫧',
     description: '吃掉小球球慢慢長大，閃開超大球，長大後把全場吸光！',
     bestFormat: (v) => `最大尺寸 ${v}`,
-    module: ballEat
+    loadModule: () => import('./ball-eat/game.js?v=76')
   },
   {
     id: 'glider-stars',
@@ -251,7 +312,7 @@ export const GAMES = [
     emoji: '🪂',
     description: '按住俯衝加速、放開滑翔拉升，乘著氣流吃滿星星糖！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: gliderStars
+    loadModule: () => import('./glider-stars/game.js?v=76')
   },
   {
     id: 'mini-golf',
@@ -269,7 +330,7 @@ export const GAMES = [
     emoji: '⛳',
     description: '向後拉線蓄力反彈牆壁，挑戰 5 洞最少桿數進洞！',
     bestFormat: (v) => `最佳 ${v} 桿`,
-    module: miniGolf
+    loadModule: () => import('./mini-golf/game.js?v=76')
   },
   {
     id: 'parabola-toss',
@@ -287,7 +348,7 @@ export const GAMES = [
     emoji: '🏀',
     description: '拉線瞄準拋物線、注意風向，拼空心刷網連擊高分！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: parabolaToss
+    loadModule: () => import('./parabola-toss/game.js?v=76')
   },
   {
     id: 'candy-billiards',
@@ -305,7 +366,7 @@ export const GAMES = [
     emoji: '🎱',
     description: '拉線撞擊糖果球連鎖進袋，挑戰最少出桿清台！',
     bestFormat: (v) => `最佳 ${v} 桿`,
-    module: candyBilliards
+    loadModule: () => import('./candy-billiards/game.js?v=76')
   },
   {
     id: 'fruit-merge',
@@ -323,7 +384,7 @@ export const GAMES = [
     emoji: '🍉',
     description: '丟下 Q 彈水果球滾動碰撞，相同水果啵一聲合成大西瓜！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: fruitMerge
+    loadModule: () => import('./fruit-merge/game.js?v=76')
   },
   {
     id: 'slingshot-blocks',
@@ -341,7 +402,7 @@ export const GAMES = [
     emoji: '🎯',
     description: '拉動彈弓發射小黃雞，撞倒積木塔打破全部氣球目標！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: slingshotBlocks
+    loadModule: () => import('./slingshot-blocks/game.js?v=76')
   },
   {
     id: 'rainbow-sled',
@@ -359,7 +420,7 @@ export const GAMES = [
     emoji: '🛷',
     description: '下坡按住俯衝加速、上坡放開飛高，30 秒衝出最遠距離！',
     bestFormat: (v) => `最遠 ${v}m`,
-    module: rainbowSled
+    loadModule: () => import('./rainbow-sled/game.js?v=76')
   },
   {
     id: 'game-2048',
@@ -376,7 +437,7 @@ export const GAMES = [
     emoji: '🧁',
     description: '滑鼠或觸控拖曳合併數字方塊，挑戰合成 2048！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: game2048
+    loadModule: () => import('./game-2048/game.js?v=76')
   },
   {
     id: 'game-reaction',
@@ -393,7 +454,7 @@ export const GAMES = [
     emoji: '⚡',
     description: '變薄荷綠的瞬間立刻點下去，測出你的毫秒極限！',
     bestFormat: (v) => `最快 ${v} ms`,
-    module: gameReaction
+    loadModule: () => import('./game-reaction/game.js?v=76')
   },
   {
     id: 'game-memory',
@@ -410,7 +471,7 @@ export const GAMES = [
     emoji: '🍓',
     description: '翻開甜點找出全部成對夥伴，挑戰最少步數！',
     bestFormat: (v) => `最佳 ${v} 步`,
-    module: gameMemory
+    loadModule: () => import('./game-memory/game.js?v=76')
   },
   // === New Candy Park Party & Solo Games ===
   {
@@ -430,7 +491,7 @@ export const GAMES = [
     emoji: '🍬',
     description: '輪流滑出糖果球撞倒餅乾瓶，全倒還有超爽加分！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: candyBowling
+    loadModule: () => import('./candy-bowling/game.js?v=76')
   },
   {
     id: 'pudding-sumo',
@@ -448,7 +509,7 @@ export const GAMES = [
     emoji: '🍮',
     description: '在奶油盤上彈射對撞，把對手布丁全部撞出盤外！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: puddingSumo
+    loadModule: () => import('./pudding-sumo/game.js?v=76')
   },
   {
     id: 'claw-catcher',
@@ -466,7 +527,7 @@ export const GAMES = [
     emoji: '🎣',
     description: '點一下停夾抓取小熊與甜點，小心閃開炸彈！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: clawCatcher
+    loadModule: () => import('./claw-catcher/game.js?v=76')
   },
   {
     id: 'cream-piping',
@@ -484,7 +545,7 @@ export const GAMES = [
     emoji: '🧁',
     description: '按住擠奶油對準薄荷虛線，擠太滿會塌掉變 0 分！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: creamPiping
+    loadModule: () => import('./cream-piping/game.js?v=76')
   },
   {
     id: 'candy-pinball',
@@ -502,7 +563,7 @@ export const GAMES = [
     emoji: '🧲',
     description: '點左／右半邊操控雙檔板，撞爆糖果鈴鐺拿高分！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: candyPinball
+    loadModule: () => import('./candy-pinball/game.js?v=76')
   },
   {
     id: 'draw-slide',
@@ -520,7 +581,7 @@ export const GAMES = [
     emoji: '🌈',
     description: '直接畫出奶油滑梯，讓小布丁順著滾進終點杯！',
     bestFormat: (v) => `最高 ${v} 星`,
-    module: drawSlide
+    loadModule: () => import('./draw-slide/game.js?v=76')
   },
   {
     id: 'sweet-slice',
@@ -538,7 +599,7 @@ export const GAMES = [
     emoji: '🔪',
     description: '滑鼠或手指直接劃開飛起來的甜點，別切到炸彈！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: sweetSlice
+    loadModule: () => import('./sweet-slice/game.js?v=76')
   },
   {
     id: 'bubble-pop',
@@ -556,7 +617,7 @@ export const GAMES = [
     emoji: '🫧',
     description: '移動瞄準、點一下發射泡泡，3 顆同色立刻消除！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: bubblePop
+    loadModule: () => import('./bubble-pop/game.js?v=76')
   },
   // === Instant-Fun Party Additions ===
   {
@@ -575,7 +636,7 @@ export const GAMES = [
     emoji: '🐰',
     description: '10 秒狂點冒出來的小兔兔，金兔 +30、小心炸彈！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: molePop
+    loadModule: () => import('./mole-pop/game.js?v=76')
   },
   {
     id: 'cake-draw',
@@ -593,7 +654,7 @@ export const GAMES = [
     emoji: '🍰',
     description: '純運氣 4 選 1 掀蛋糕蓋，小心抽到芥末蛋糕 0 分！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: cakeDraw
+    loadModule: () => import('./cake-draw/game.js?v=76')
   },
   {
     id: 'corner-tap',
@@ -612,6 +673,6 @@ export const GAMES = [
     emoji: '⚡',
     description: '4 人同螢幕！畫面一變綠搶拍自己角落的大按鈕！',
     bestFormat: (v) => `最高 ${v} 分`,
-    module: cornerTap
+    loadModule: () => import('./corner-tap/game.js?v=76')
   }
 ];

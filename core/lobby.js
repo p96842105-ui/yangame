@@ -1,5 +1,5 @@
 // Yangame Lobby Controller — Candy Amusement Park + Fullscreen Stage
-import { CATEGORIES, GAMES } from '../games/registry.js?v=75';
+import { CATEGORIES, GAMES } from '../games/registry.js?v=76';
 import { sound } from './sound.js';
 import { loadJSON, saveJSON, getBestScore, setBestScore, qualifiesTop3, isBetterScore } from './storage.js';
 import { triggerWinFX, triggerLoseFX, triggerFireworksFX, showScorePop } from './effects.js?v=70';
@@ -367,9 +367,9 @@ function startPartyBrawl() {
   launchGame(state.brawl.queue[0], true);
 }
 
-function launchGame(gameId, keepBrawl = false) {
+async function launchGame(gameId, keepBrawl = false) {
   const game = GAMES.find((g) => g.id === gameId);
-  if (!game || game.status !== 'playable' || !game.module) return;
+  if (!game || game.status !== 'playable' || (!game.module && !game.loadModule)) return;
 
   if (!keepBrawl) {
     state.brawl = null;
@@ -466,7 +466,15 @@ function launchGame(gameId, keepBrawl = false) {
       markSessionSaved: () => { state.sessionSaved = true; },
       exitToLobby
     };
-    const cleanup = game.module.mount(mountEl, ctx);
+    let mod = game.module;
+    if (!mod && game.loadModule) {
+      mountEl.innerHTML = '<div style="width:100%;height:100%;display:grid;place-items:center;font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--ink-muted);">⏳ 載入遊戲中…</div>';
+      mod = await game.loadModule();
+      game.module = mod;
+    }
+    if (state.activeGameId !== gameId) return;
+    mountEl.innerHTML = '';
+    const cleanup = mod.mount(mountEl, ctx);
     state.destroyActiveGame = typeof cleanup === 'function' ? cleanup : null;
     const howtoBar = document.getElementById('stage-howto-bar');
     if (howtoBar) {
