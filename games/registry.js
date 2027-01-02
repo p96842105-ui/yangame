@@ -3,13 +3,13 @@
 // 包含 13 款 1–4 人輪流／同螢幕派對遊戲 ＋ 18 款單人物理／益智／知識互動小遊戲
 // ============================================================================
 
-import * as curlingParty from './curling-party/game.js?v=71';
+import * as curlingParty from './curling-party/game.js?v=75';
 import * as balloonPump from './balloon-pump/game.js?v=71';
 import * as frogJump from './frog-jump/game.js?v=71';
 import * as pancakeStack from './pancake-stack/game.js?v=71';
-import * as dartWheel from './dart-wheel/game.js?v=71';
+import * as dartWheel from './dart-wheel/game.js?v=75';
 import * as cuteDiving from './cute-diving/game.js?v=71';
-import * as candyBowling from './candy-bowling/game.js?v=71';
+import * as candyBowling from './candy-bowling/game.js?v=75';
 import * as puddingSumo from './pudding-sumo/game.js?v=71';
 import * as clawCatcher from './claw-catcher/game.js?v=71';
 import * as creamPiping from './cream-piping/game.js?v=71';

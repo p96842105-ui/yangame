@@ -236,52 +236,158 @@ export function mount(container, ctx) {
   }
 
   function render() {
-    g.fillStyle = '#FFF4E6';
+    // Retro pastel candy bowling alley background
+    const bgGrad = g.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, '#FFE8D8');
+    bgGrad.addColorStop(0.5, '#FFF5EA');
+    bgGrad.addColorStop(1, '#FCE7F0');
+    g.fillStyle = bgGrad;
     g.fillRect(0, 0, W, H);
 
-    // Candy bowling lane
-    g.fillStyle = '#FFE4C4';
-    g.strokeStyle = '#DFC4A4';
-    g.lineWidth = 4;
-    g.beginPath();
-    g.roundRect(lane.x, lane.y, lane.w, lane.h, 24);
-    g.fill();
-    g.stroke();
+    // Subtle diagonal alley wall stripes
+    g.save();
+    g.fillStyle = 'rgba(255, 255, 255, 0.32)';
+    for (let x = -H; x < W + H; x += 84) {
+      g.beginPath();
+      g.moveTo(x, 0);
+      g.lineTo(x + 30, 0);
+      g.lineTo(x + 30 + H * 0.28, H);
+      g.lineTo(x + H * 0.28, H);
+      g.closePath();
+      g.fill();
+    }
+    g.restore();
 
-    // Soft pastel lane stripes
-    g.fillStyle = 'rgba(255,255,255,0.45)';
-    g.fillRect(lane.x + 14, lane.y + 8, lane.w - 28, lane.h - 16);
-    g.fillStyle = 'rgba(255, 182, 193, 0.25)';
-    g.fillRect(lane.x + lane.w * 0.28, lane.y + 8, lane.w * 0.44, lane.h - 16);
+    // Soft outer alley frame shadow & gutter rails
+    g.fillStyle = 'rgba(122, 82, 48, 0.16)';
+    g.beginPath();
+    g.roundRect(lane.x - 16, lane.y - 6, lane.w + 32, lane.h + 22, 28);
+    g.fill();
+
+    // Outer bumper rails
+    const railGrad = g.createLinearGradient(lane.x - 14, 0, lane.x + lane.w + 14, 0);
+    railGrad.addColorStop(0, '#FF9EB8');
+    railGrad.addColorStop(0.15, '#FFD3DE');
+    railGrad.addColorStop(0.5, '#FFF4E8');
+    railGrad.addColorStop(0.85, '#FFD3DE');
+    railGrad.addColorStop(1, '#FF9EB8');
+    g.fillStyle = railGrad;
+    g.beginPath();
+    g.roundRect(lane.x - 14, lane.y - 10, lane.w + 28, lane.h + 20, 26);
+    g.fill();
+
+    // Side gutters
+    g.fillStyle = '#E8D1BE';
+    g.beginPath();
+    g.roundRect(lane.x - 4, lane.y - 2, lane.w + 8, lane.h + 4, 20);
+    g.fill();
+
+    // Varnished maple bowling lane surface
+    const laneGrad = g.createLinearGradient(lane.x, lane.y, lane.x, lane.y + lane.h);
+    laneGrad.addColorStop(0, '#FFE4BE');
+    laneGrad.addColorStop(0.5, '#FFF4E0');
+    laneGrad.addColorStop(1, '#FDE3BE');
+    g.fillStyle = laneGrad;
+    g.beginPath();
+    g.roundRect(lane.x, lane.y, lane.w, lane.h, 18);
+    g.fill();
+
+    // Clip lane planks & chevrons
+    g.save();
+    g.beginPath();
+    g.roundRect(lane.x, lane.y, lane.w, lane.h, 18);
+    g.clip();
+
+    // Pin deck soft backdrop
+    g.fillStyle = 'rgba(255, 158, 184, 0.16)';
+    g.fillRect(lane.x, lane.y, lane.w, lane.h * 0.28);
+
+    // Subtle wooden plank lines
+    g.strokeStyle = 'rgba(196, 146, 94, 0.18)';
+    g.lineWidth = 1.4;
+    const planks = 7;
+    for (let i = 1; i < planks; i++) {
+      const px = lane.x + (lane.w / planks) * i;
+      g.beginPath();
+      g.moveTo(px, lane.y);
+      g.lineTo(px, lane.y + lane.h);
+      g.stroke();
+    }
+
+    // Center pastel runner stripe
+    g.fillStyle = 'rgba(255, 255, 255, 0.34)';
+    g.fillRect(lane.x + lane.w * 0.36, lane.y, lane.w * 0.28, lane.h);
+
+    // Aiming chevron arrows on lane
+    const arrY = lane.y + lane.h * 0.56;
+    g.strokeStyle = 'rgba(232, 93, 63, 0.32)';
+    g.lineWidth = 2.6;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    for (const off of [-2, -1, 0, 1, 2]) {
+      const ax = lane.x + lane.w / 2 + off * (lane.w * 0.14);
+      const ay = arrY + Math.abs(off) * 14;
+      g.beginPath();
+      g.moveTo(ax - 7, ay + 6);
+      g.lineTo(ax, ay - 6);
+      g.lineTo(ax + 7, ay + 6);
+      g.stroke();
+    }
 
     // Foul line
-    g.strokeStyle = 'rgba(255, 122, 89, 0.45)';
+    g.strokeStyle = 'rgba(232, 93, 63, 0.55)';
     g.lineWidth = 3;
-    g.setLineDash([7, 7]);
+    g.setLineDash([8, 6]);
     g.beginPath();
-    g.moveTo(lane.x + 16, lane.y + lane.h * 0.74);
-    g.lineTo(lane.x + lane.w - 16, lane.y + lane.h * 0.74);
+    g.moveTo(lane.x + 8, lane.y + lane.h * 0.74);
+    g.lineTo(lane.x + lane.w - 8, lane.y + lane.h * 0.74);
     g.stroke();
     g.setLineDash([]);
+    g.restore();
 
-    // Pins
+    // Pins with shadows & red collar accent
     for (const p of pins) {
       g.save();
       g.translate(p.x, p.y);
       g.rotate(p.rot);
-      g.globalAlpha = p.down ? 0.45 : 1;
+      g.globalAlpha = p.down ? 0.42 : 1;
+
+      // Shadow
+      g.beginPath();
+      g.ellipse(0, p.r * 0.26, p.r * 0.98, p.r * 0.85, 0, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(110, 74, 48, 0.18)';
+      g.fill();
+
+      // Glossy pin body
+      const pg = g.createRadialGradient(-p.r * 0.3, -p.r * 0.35, 2, 0, 0, p.r);
+      pg.addColorStop(0, '#FFFFFF');
+      pg.addColorStop(0.8, '#FFF4E8');
+      pg.addColorStop(1, '#F2C9D6');
       g.beginPath();
       g.arc(0, 0, p.r, 0, Math.PI * 2);
-      g.fillStyle = '#FFFDF7';
+      g.fillStyle = pg;
       g.fill();
       g.lineWidth = 2.6;
-      g.strokeStyle = '#FF9EB8';
+      g.strokeStyle = '#FF7E9F';
       g.stroke();
-      // Cute face
+
+      // Inner red ring
+      g.beginPath();
+      g.arc(0, 0, p.r * 0.68, 0, Math.PI * 2);
+      g.strokeStyle = 'rgba(255, 94, 120, 0.35)';
+      g.lineWidth = 2;
+      g.stroke();
+
+      // Cute eyes & rosy cheeks
       g.fillStyle = '#4A3728';
       g.beginPath();
-      g.arc(-p.r * 0.28, -p.r * 0.1, 1.8, 0, Math.PI * 2);
-      g.arc(p.r * 0.28, -p.r * 0.1, 1.8, 0, Math.PI * 2);
+      g.arc(-p.r * 0.26, -p.r * 0.08, 1.9, 0, Math.PI * 2);
+      g.arc(p.r * 0.26, -p.r * 0.08, 1.9, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = 'rgba(255, 130, 155, 0.5)';
+      g.beginPath();
+      g.arc(-p.r * 0.42, p.r * 0.16, 2.5, 0, Math.PI * 2);
+      g.arc(p.r * 0.42, p.r * 0.16, 2.5, 0, Math.PI * 2);
       g.fill();
       g.restore();
     }

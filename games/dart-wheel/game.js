@@ -106,63 +106,182 @@ export function mount(container, ctx) {
   }
 
   function render() {
-    const bg = g.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#E3F4FF');
-    bg.addColorStop(1, '#FFF0F5');
+    // Carnival sunburst pastel background
+    const bg = g.createRadialGradient(W / 2, H * 0.48, 20, W / 2, H * 0.48, Math.max(W, H) * 0.8);
+    bg.addColorStop(0, '#FFFDF5');
+    bg.addColorStop(0.55, '#E4F3FF');
+    bg.addColorStop(1, '#FCE7F0');
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
 
     const c = boardCenter();
     const R = boardRadius();
 
-    // Cute pastel dartboard rings
+    // Soft rotating-style sunburst rays behind the board
+    g.save();
+    g.translate(c.x, c.y);
+    const rayCount = 16;
+    const maxR = Math.hypot(W, H);
+    for (let i = 0; i < rayCount; i++) {
+      if (i % 2 !== 0) continue;
+      const a0 = (i / rayCount) * Math.PI * 2;
+      const a1 = a0 + (Math.PI * 2) / rayCount;
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.arc(0, 0, maxR, a0, a1);
+      g.closePath();
+      g.fillStyle = 'rgba(255, 255, 255, 0.34)';
+      g.fill();
+    }
+    g.restore();
+
+    // Soft cabinet drop shadow under dartboard
+    g.beginPath();
+    g.arc(c.x, c.y + 10, R + 16, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(92, 62, 42, 0.16)';
+    g.fill();
+
+    // Glossy outer wood/brass rim
+    const rimGrad = g.createLinearGradient(c.x - R, c.y - R, c.x + R, c.y + R);
+    rimGrad.addColorStop(0, '#F7D294');
+    rimGrad.addColorStop(0.5, '#D99E57');
+    rimGrad.addColorStop(1, '#B37835');
+    g.beginPath();
+    g.arc(c.x, c.y, R + 14, 0, Math.PI * 2);
+    g.fillStyle = rimGrad;
+    g.fill();
+    g.lineWidth = 3;
+    g.strokeStyle = '#FFF4DC';
+    g.stroke();
+
+    // 6 crisp pastel target rings (outer -> inner)
     const rings = [
-      { r: R, col: '#FFFFFF', stroke: '#E4C9A8' },
-      { r: R * 0.88, col: '#72C8F0' },
-      { r: R * 0.64, col: '#FFFFFF' },
-      { r: R * 0.40, col: '#FF8FAB' },
-      { r: R * 0.17, col: '#FFD166', stroke: '#D99B26' }
+      { r: R,        pts: '15', fill: '#E3F2FF', stroke: '#8ABBF2', textCol: '#2D6099' },
+      { r: R * 0.80, pts: '25', fill: '#FFFFFF', stroke: '#DCE6F0', textCol: '#5B6E80' },
+      { r: R * 0.62, pts: '40', fill: '#E0F9F0', stroke: '#62CBA6', textCol: '#176E50' },
+      { r: R * 0.44, pts: '60', fill: '#FFE7EE', stroke: '#F28AA8', textCol: '#A62B50' },
+      { r: R * 0.28, pts: '80', fill: '#FFF5D6', stroke: '#F0BC4D', textCol: '#996400' },
+      { r: R * 0.14, pts: '100', fill: '#FF6B7D', stroke: '#C9384D', textCol: '#FFFFFF' }
     ];
     for (const rg of rings) {
       g.beginPath();
       g.arc(c.x, c.y, rg.r, 0, Math.PI * 2);
-      g.fillStyle = rg.col;
+      g.fillStyle = rg.fill;
       g.fill();
-      if (rg.stroke) {
-        g.lineWidth = 4;
-        g.strokeStyle = rg.stroke;
-        g.stroke();
-      }
-    }
-
-    // Stuck darts from this turn
-    for (const s of shots) {
-      g.beginPath();
-      g.arc(s.x, s.y, 9, 0, Math.PI * 2);
-      g.fillStyle = s.color;
-      g.fill();
-      g.lineWidth = 2.5;
-      g.strokeStyle = '#FFFFFF';
+      g.lineWidth = 2.2;
+      g.strokeStyle = rg.stroke;
       g.stroke();
     }
 
-    // Moving crosshair
+    // Subtle wedge spokes
+    g.save();
+    g.translate(c.x, c.y);
+    g.strokeStyle = 'rgba(74, 55, 40, 0.08)';
+    g.lineWidth = 1.5;
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      g.beginPath();
+      g.moveTo(Math.cos(a) * R * 0.14, Math.sin(a) * R * 0.14);
+      g.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+      g.stroke();
+    }
+    g.restore();
+
+    // Score labels right inside rings
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = '700 11px Fredoka, sans-serif';
+    for (let i = 0; i < rings.length; i++) {
+      const cur = rings[i];
+      const next = rings[i + 1];
+      g.fillStyle = cur.textCol;
+      if (!next) {
+        g.font = '700 12px Fredoka, sans-serif';
+        g.fillText('100', c.x, c.y);
+      } else {
+        const midR = (cur.r + next.r) / 2;
+        g.fillText(cur.pts, c.x, c.y + midR);
+      }
+    }
+
+    // Cute brass studs around outer rim
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      g.beginPath();
+      g.arc(c.x + Math.cos(a) * (R + 7), c.y + Math.sin(a) * (R + 7), 3, 0, Math.PI * 2);
+      g.fillStyle = '#FFF3D1';
+      g.fill();
+    }
+
+    // Stuck 3D feathered darts from this turn
+    for (const s of shots) {
+      g.save();
+      g.translate(s.x, s.y);
+      // Contact shadow
+      g.beginPath();
+      g.ellipse(4, 6, 7, 4, 0.3, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(74, 55, 40, 0.22)';
+      g.fill();
+      // Dart pin shaft
+      g.strokeStyle = '#5A4A3E';
+      g.lineWidth = 3;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(14, -14);
+      g.stroke();
+      // Feathered tail fins
+      g.fillStyle = s.color;
+      g.strokeStyle = '#FFFFFF';
+      g.lineWidth = 1.8;
+      g.beginPath();
+      g.moveTo(11, -11);
+      g.lineTo(22, -16);
+      g.lineTo(18, -8);
+      g.closePath();
+      g.fill();
+      g.stroke();
+      g.beginPath();
+      g.moveTo(11, -11);
+      g.lineTo(16, -22);
+      g.lineTo(8, -18);
+      g.closePath();
+      g.fill();
+      g.stroke();
+      // Tip dot
+      g.beginPath();
+      g.arc(0, 0, 4.5, 0, Math.PI * 2);
+      g.fillStyle = '#FFFFFF';
+      g.fill();
+      g.fillStyle = s.color;
+      g.beginPath();
+      g.arc(0, 0, 2.8, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+
+    // Crisp moving crosshair
     if (phase === 'aiming') {
       const ch = crosshairPos();
       g.save();
       g.translate(ch.x, ch.y);
-      g.strokeStyle = '#4A3728';
+      g.strokeStyle = '#FFFFFF';
+      g.lineWidth = 5.5;
+      g.beginPath();
+      g.arc(0, 0, 17, 0, Math.PI * 2);
+      g.stroke();
+      g.strokeStyle = '#3E2E22';
       g.lineWidth = 3;
       g.beginPath();
-      g.arc(0, 0, 16, 0, Math.PI * 2);
-      g.moveTo(-24, 0); g.lineTo(-8, 0);
-      g.moveTo(8, 0); g.lineTo(24, 0);
-      g.moveTo(0, -24); g.lineTo(0, -8);
-      g.moveTo(0, 8); g.lineTo(0, 24);
+      g.arc(0, 0, 17, 0, Math.PI * 2);
+      g.moveTo(-26, 0); g.lineTo(-9, 0);
+      g.moveTo(9, 0); g.lineTo(26, 0);
+      g.moveTo(0, -26); g.lineTo(0, -9);
+      g.moveTo(0, 9); g.lineTo(0, 26);
       g.stroke();
       g.beginPath();
-      g.arc(0, 0, 4, 0, Math.PI * 2);
-      g.fillStyle = '#FF7A59';
+      g.arc(0, 0, 4.5, 0, Math.PI * 2);
+      g.fillStyle = '#FF5E48';
       g.fill();
       g.restore();
     }
@@ -180,7 +299,10 @@ export function mount(container, ctx) {
       g.globalAlpha = Math.max(0, floatMsg.life);
       g.font = '700 22px Fredoka, Noto Sans TC, sans-serif';
       g.textAlign = 'center';
-      g.fillStyle = '#FF7A59';
+      g.lineWidth = 4;
+      g.strokeStyle = '#FFFFFF';
+      g.strokeText(floatMsg.text, floatMsg.x, floatMsg.y);
+      g.fillStyle = '#FF5E48';
       g.fillText(floatMsg.text, floatMsg.x, floatMsg.y);
       g.globalAlpha = 1;
     }
@@ -203,9 +325,11 @@ export function mount(container, ctx) {
 
     let pts = 10;
     let label = '+10';
-    if (d <= R * 0.17) { pts = 100; label = '🎯 +100 紅心!!'; ctx.sound.win(); }
-    else if (d <= R * 0.40) { pts = 60; label = '+60 漂亮！'; ctx.sound.bigEat(); }
-    else if (d <= R * 0.64) { pts = 35; label = '+35'; ctx.sound.pop(); }
+    if (d <= R * 0.14) { pts = 100; label = '🎯 +100 紅心!!'; ctx.sound.win(); }
+    else if (d <= R * 0.28) { pts = 80; label = '+80 超準！'; ctx.sound.win(); }
+    else if (d <= R * 0.44) { pts = 60; label = '+60 漂亮！'; ctx.sound.bigEat(); }
+    else if (d <= R * 0.62) { pts = 40; label = '+40'; ctx.sound.pop(); }
+    else if (d <= R * 0.80) { pts = 25; label = '+25'; ctx.sound.click(); }
     else { pts = 15; label = '+15'; ctx.sound.click(); }
 
     const p = party.currentPlayer();
